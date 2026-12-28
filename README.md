@@ -75,5 +75,6 @@ This spends money, or what your subscription has left. No round begins that coul
 | `runs.jsonl` | each run behind the numbers above |
 | `measured.py` | draws the chart and the table above from these runs |
 | `long.py`, `judge/` | play and judge a round of long tasks, which has no numbers here yet |
+| `marathon.py` | plays one task of eight hours, to learn what such a task costs, and has no numbers here yet |
 | `texts.py`, `texts.toml` | hold a changed text of furb against the one before it, on what only a real model shows |
 | `tokens.py` | say what the replies of your own sessions of furb cost, on which texts it went, and why the cache missed |
