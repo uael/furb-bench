@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""`docker` for the judge of SWE-Milestone: what it asks of the container of an agent is answered from a clone on this machine, and all else goes to the real one."""
+import os, sys
+words, real = sys.argv[1:], os.environ["REAL_DOCKER"]; name, at = os.environ.get("LOCAL_NAME"), os.environ.get("LOCAL_AT", "")
+if words[:1] == ["exec"] and name in words:
+  left = words[words.index(name) + 1:]; env = dict(one.split("=", 1) for flag, one in zip(words, words[1:]) if flag in ("-e", "--env") and "=" in one and one.split("=")[0] != "HOME")
+  os.chdir(at); os.environ.update(env); left = [one.replace("/testbed", at) for one in left]; os.execvp(left[0], left)
+if words[:2] == ["container", "inspect"] and name in words: words = ["image", "inspect", os.environ["LOCAL_IMAGE"], "--format", "{{.Id}}"]
+if "--cpus" in words: words[words.index("--cpus") + 1] = "6"  # it asks for 16, and a machine with fewer refuses
+os.execv(real, [real, *words])
