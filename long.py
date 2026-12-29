@@ -7,9 +7,10 @@
   long.py round <n> <harness,..> [repository,..]  until each harness carried each repository so many times. One that was stopped goes on at the feature at which it stood
   long.py judge [session,..]                    the verdict on each feature of each session that has none yet
   long.py again [session,..]                    each verdict once more, without the files that the known solution left there
-  long.py table                                 what each feature cost, what it solved, and what that says
+  long.py table [arm,arm]                       what each feature cost, what it solved, and what that says, for the two harnesses of --label or for two arms, each as harness@label
 
 It takes --model, --furb, --root, --label, --token and --at-once as bench.py does. With --model known furb alone plays, by the known solutions and at no cost. That and what has --label try stands in no table. LONG_BOUND names the dollars that all of it may cost, 10 when nothing does.
+LONG_LIMIT names the tokens above which either harness shortens its past, by its own setting for that. Without it each does so as it ships.
 
 The round of 28 December 2026, as it was written down before its first run:
 - The benchmark is SWE-Milestone v1.0.2 (MIT, https://arxiv.org/abs/2603.13428): the features between two releases of seven repositories, each with a specification, what it rests on, and hidden tests. Its own judge gives each verdict, in its own images.
@@ -30,11 +31,18 @@ The round of 28 December 2026, as it was written down before its first run:
   `validate` of go-zero and a migration of navidrome ended six features of furb so. The benchmark wrote a step against this fault, docs/maintainers/residue-prune-spec.md of its judge, and has it off in its settings.
   `again` judges each feature with that step. The rule above goes by the first count.
 - It says nothing of other models, of furb with all its kits, or of minutes: other work ran on this Mac beside it.
+
+The second round, of 29 December 2026, as it was written down before its first run:
+- In the first one furb shortened its past above 250,000 tokens, as it ships, and Pi never did, since it does so 16,384 tokens below what the model reads, a million. So nobody could say how much of the difference is furb and how much is that one number.
+- The two halves that were missing, with all else as in the first round: Pi with LONG_LIMIT=250000, label 0ee7b7f56-250k, and furb with LONG_LIMIT=1000000, label 0ee7b7f56-600k, since furb never passes 0.6 of what its model reads. Two sessions of each on each repository, on the same versions of furb and of Pi.
+- First question: does furb save when both shorten above 250,000? `table furb@0ee7b7f56,pi@0ee7b7f56-250k`. Second: does it when neither does so early? `table furb@0ee7b7f56-600k,pi@0ee7b7f56`. Each is judged as the first question above, by the interval and by the features solved.
+- What the number alone does to each harness is told beside them, by its two arms, and decides nothing.
+- Its price is some 70 dollars at list price, and it stops before 75.
 """
 import concurrent.futures, csv, fcntl, importlib.util, json, math, os, pathlib, re, shutil, signal, statistics, subprocess, sys, threading, time
 
 TOP = pathlib.Path(__file__).resolve().parent; spec = importlib.util.spec_from_file_location("bench", TOP / "bench.py"); bench = importlib.util.module_from_spec(spec); spec.loader.exec_module(bench)
-HERE, BOUND, LONGEST = bench.STORE / "milestone", float(os.environ.get("LONG_BOUND", 10)), 3600
+HERE, BOUND, LONGEST, LIMIT = bench.STORE / "milestone", float(os.environ.get("LONG_BOUND", 10)), 3600, int(os.environ.get("LONG_LIMIT", 0))
 RELEASE, HARNESS, RUST = "v1.0.2", "17a8f1593e172e26b36cea15e2b30fb9536c93f5", "1.88.0"  # the version of the benchmark, the commit of its judge, and the Rust of its image
 FEW = ("providers", "memory", "compact", "agents")  # the kits of furb in this round
 REPOS = {  # the name of each at the benchmark, what of it is judged, and what stands there with no network
@@ -63,12 +71,13 @@ def near(task, home, tmp, app=None):
 def few(run):
   """furb with the kits of FEW alone, and the one that plays a script when no model is asked."""
   words, env = bench.furb(run); at = run.home / "furb/furb.toml"; off = sorted({path.parent.name for path in pathlib.Path(bench.given["root"] or pathlib.Path(bench.given["furb"]).parent, "kits").glob("*/kit.toml")} - {*FEW})
-  bench.put(at, at.read_text() + "".join(f"[kits.{name}]\non = false\n" for name in off)); return words, env
+  bench.put(at, at.read_text() + "".join(f"[kits.{name}]\non = false\n" for name in off) + f"[kits.compact]\nlimit = {LIMIT}\nrest = {LIMIT}\n" * bool(LIMIT)); return words, env
 
 
 def newer(run):
   """Pi on the Node that the other repositories give it. navidrome puts an older one first for its own tests, on which Pi does not start: the commands of Pi keep that one."""
   words, env = bench.pi(run)
+  if LIMIT: bench.put(run.home / ".pi/agent/settings.json", {"compaction": {"reserveTokens": 1_000_000 - LIMIT}})  # it counts from the end of what the model reads
   if run.task != "navidrome": return words, env
   path = plain(run.task, run.home, run.room / "tmp", run.room / "app")["PATH"]; at = pathlib.Path(shutil.which("pi", path=path)).resolve().parents[1] / "install"
   return [shutil.which("node", path=path), str(at / "releases" / (at / "current-version").read_text().strip() / "node_modules/.bin/pi"), *words[1:]], env
@@ -337,8 +346,8 @@ def change95(points):
 def says(ends, also=True): return "HOLDS" if ends[2] < 1 and also else "is REFUTED" if ends[1] > 1 else "is NOT SHOWN"
 
 
-def table():
-  rows = steps(model=bench.given["model"], label=bench.given["label"]); told = {(row["run"], row["step"]): row for row in bench.lines(place()) if "solved" in row}; names = ["furb", "pi"]; ratios, points, solved = [], [], dict.fromkeys(names, 0); mean = lambda these, key: statistics.mean(row[key] for row in these)
+def table(arms=""):
+  names = arms.split(",") if arms else [f"{one}@{bench.given['label']}" for one in ("furb", "pi")]; rows = [row | {"harness": f"{row['harness']}@{row['label']}"} for row in steps(model=bench.given["model"])]; rows = [row for row in rows if row["harness"] in names]; told = {(row["run"], row["step"]): row for row in bench.lines(place()) if "solved" in row}; ratios, points, solved = [], [], dict.fromkeys(names, 0); mean = lambda these, key: statistics.mean(row[key] for row in these)
   asks = {(row["repo"], row["id"]): row["of"] for row in bench.lines(PROOF) if row["side"] == "end"}  # what does not build says nothing of how many were asked
   for repo in REPOS:
     print(f"\n| {repo} | " + " | ".join(f"{one}: dollars | context | solved | hidden tests" for one in names) + " |\n|---|" + "---|" * 4 * len(names)); own, free = [], ungraded(repo)
@@ -347,14 +356,14 @@ def table():
       for name, runs in these.items():
         ends = [told[key] for row in runs if (key := (row["run"], n)) in told]; solved[name] += sum(end["solved"] for end in ends) * (one not in free)
         cells += [f"{mean(runs, 'usd'):.2f}", f"{mean(runs, 'context') / 1000:.0f} k" + "*" * sum(row["packs"] for row in runs), "not graded" if one in free else f"{sum(end['solved'] for end in ends)} of {len(ends)}", f"{sum(end['own'] for end in ends)} of {len(ends) * asks.get((repo, one), 0)}"] if runs else [""] * 4
-      if all(these.values()): own.append(((n - 1) / (len(chosen(repo)) - 1), math.log(mean(these["furb"], "usd") / mean(these["pi"], "usd"))))
+      if all(these.values()): own.append(((n - 1) / (len(chosen(repo)) - 1), math.log(mean(these[names[0]], "usd") / mean(these[names[1]], "usd"))))
       print(f"| {one} | " + " | ".join(cells) + " |")
     ratios += [y for _, y in own]; points += [(x, y - statistics.mean(y for _, y in own)) for x, y in own]
     for name in names:
       if whole := [these for run in {row["run"] for row in rows if (row["repo"], row["harness"]) == (repo, name)} if len(these := steps(run=run)) == len(chosen(repo))]: print(f"{name} on {repo}: {len(whole)} whole sessions, {', '.join(f'{sum(row['usd'] for row in these):.2f}' for these in whole)} dollars")
   print("\n* a compaction\n")
   if len(ratios) > 5:
-    first, second = mean95(ratios), change95(points); print(f"furb over pi in dollars: {first[0]:.2f} [{first[1]:.2f} {first[2]:.2f}] on {len(ratios)} features. Solved: furb {solved['furb']}, pi {solved['pi']}. That furb saves on long work {says(first, solved['furb'] >= solved['pi'] - 3)}")
+    first, second = mean95(ratios), change95(points); print(f"{names[0]} over {names[1]} in dollars: {first[0]:.2f} [{first[1]:.2f} {first[2]:.2f}] on {len(ratios)} features. Solved: {solved[names[0]]} and {solved[names[1]]}. That the first saves on long work {says(first, solved[names[0]] >= solved[names[1]] - 3)}")
     print(f"From the first feature of a session to its last that becomes {second[0]:.2f} times as much [{second[1]:.2f} {second[2]:.2f}]. That it grows with length {says(second)}")
   swept = {(row["run"], row["step"]): row["swept"]["solved"] for row in bench.lines(place()) if "swept" in row}; graded = [row for row in rows if row["id"] not in ungraded(row["repo"])]
   if graded and all((row["run"], row["step"]) in swept for row in graded): print("Without the files that the known solution left there: " + ", ".join(f"{name} {sum(swept[row['run'], row['step']] for row in graded if row['harness'] == name)}" for name in names))
