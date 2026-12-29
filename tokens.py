@@ -14,6 +14,7 @@ ENOUGH, LEAST, LIFE = 0.95, 20, 300  # of the input from the cache, replies that
 def size(used): return used["read"] + used["written"] + used["new"]
 
 
+# Of its rows `program replyN` is what an agent wrote, a statement each, and `you ran replyN` only what a cut kept: whoever counts use takes the first alone.
 def whole(db, said):
   """The words of a row. A long text stands apart from it, once for all rows that say it."""
   return json.loads(re.sub(r'{"the text":"(\w{64})"}', lambda one: json.dumps(*db.execute("select text from text where sha = ?", one.groups()).fetchone()), said))
