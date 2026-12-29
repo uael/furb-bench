@@ -3,6 +3,7 @@
 
   board.py go <way> [task,..] [--machines 8] [--tries 1] [--beside 2] [--furb v0.6.0] [--bound 0]   deals the tasks to machines of GitHub, and prints the run
   board.py take <run>                                                                                brings what a run of GitHub gave into board/<run>
+  board.py table <run,..>                                                                            judges these runs of furb and of Pi by the plan below
   board.py play <way> <task,..> ..                                                                    what each machine does: it needs Docker, Harbor and x86
 
 A way is `oracle`, the known solution by Harbor itself, `nop`, which does nothing, `furb`, `pi`, or `known-furb` and `known-pi`: the harness itself, whose model is this file and lays the known solution, at no cost.
@@ -11,8 +12,17 @@ A real model is asked only with a --bound above 0, the dollars of all machines t
 What is the same as on the board: the tasks, their commits, their boxes with processors, memory and time, the model with its host, its effort, its window and its longest reply, and the price of a token. A new trial takes the place of one that the machine or the network ended, and of no other.
 What is not: the machines, so no seconds are compared but beside the control, which is Pi in the version of the board.
 All 195 tasks count. On 29 December 2026 the known solution passed 192 of them in these boxes. Those of build-cython-ext, mcmc-sampling-stan and protein-assembly fetch what has changed since, but their judges still run, and agents of the board solved each. Where nothing was done, the judge passed none of the 195.
+
+The plan, as it was written down before the first run with a real model:
+- All 195 tasks, twice by furb and twice by Pi, in the same hours and on one host of the model. That takes 41 dollars at the price of Pi, and the bound is 50.
+- Ten tasks come before it, once by each, to see that both work here with a real model. They stand in no table. What they teach may still change furb, and from then on it is one release.
+- First question: does furb cost less? Its dollars over those of Pi, by the mean over the tasks of what the logs differ. It HOLDS when the 95 % interval lies below 1, is REFUTED when it lies above, and is NOT SHOWN else.
+- Second question: does furb solve no fewer? It is REFUTED when the interval of what it solves more, in points of 100, lies below 0, HOLDS when it lies above -8, and is NOT SHOWN else.
+  By the tries of the 28 others this round leaves 5.4 points to each side, and 8 percent of the dollars. So where both solve the same, eight of ten such rounds show it with 8 points.
+- The public runs of Pi decide nothing, they say whether Pi does here what it did there. The board moved between hosts, and at DeepSWE the same harness cost 1.20 times as much [1.11 1.29] at the same task on one of them as on ours.
+- It says nothing of minutes, of other models or of long work.
 """
-import argparse, base64, collections, concurrent.futures, datetime, http.server, io, json, os, pathlib, re, shutil, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request
+import argparse, base64, collections, concurrent.futures, csv, datetime, gzip, http.server, io, json, math, os, pathlib, re, shutil, statistics, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request
 
 TOP = pathlib.Path(__file__).resolve().parent
 STORE = pathlib.Path(os.environ.get("BOARD_STORE", TOP / "board"))
@@ -137,15 +147,69 @@ def play(way, names, tries, beside, bound):
   print(f"{sum(row['reward'] == 1 for some in rows for row in some)} of {sum(map(len, rows))} solved")
 
 
+def public():
+  """What each harness of the board did with this model at this effort: for each task its tries, each as whether it solved the task and its dollars. The board takes out a try that a machine ended, and so three are left."""
+  if not (at := STORE / "trials.csv.gz").exists(): STORE.mkdir(exist_ok=True); urllib.request.urlretrieve("https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/trials.csv.gz", at)
+  found = collections.defaultdict(lambda: collections.defaultdict(list))
+  for row in csv.DictReader(gzip.open(at, "rt")):
+    if row["model"].lower().endswith(MODEL.split("/")[1]) and row["effort"] == EFFORT and row["verdict"] in ("pass", "fail"): found[row["harness"]][row["task"]].append((row["verdict"] == "pass", float(row["cost_usd"] or 0)))
+  return found
+
+
+def ours(runs):
+  """The same of what our own runs gave, each harness by its way. A try with no verdict was ended by the machine, and one more was played for it."""
+  found = collections.defaultdict(lambda: collections.defaultdict(list))
+  for path in (path for run in runs for path in sorted((STORE / run).glob("share-*/share.tgz"))):
+    with tarfile.open(path) as tar:
+      for row in map(json.loads, tar.extractfile("rows.jsonl") if "rows.jsonl" in tar.getnames() else ()):
+        if row["reward"] is not None: found[row["way"]][row["task"]].append((row["reward"] >= 1, row["usd"]))
+  return found
+
+
+def ends(values):
+  """Their mean with the ends of its 95 % interval, by the t of so many values."""
+  free, z = len(values) - 1, 1.96
+  half = (z + (z**3 + z) / 4 / free + (5 * z**5 + 16 * z**3 + 3 * z) / 96 / free**2) * statistics.stdev(values) / math.sqrt(len(values))
+  return [statistics.mean(values) + side * half for side in (0, -1, 1)]
+
+
+def against(one, other):
+  """Two harnesses on the tasks that both played: how many points more the first solves, and its dollars over those of the other. A task counts once, whatever its tries. Dollars go by the mean of the logs of the tries, since the log of a mean of three lies above that of one."""
+  both, of = sorted(one.keys() & other.keys()), lambda tries, what: statistics.mean(map(what, tries))
+  solved = lambda row: 100 * row[0]
+  paid = [task for task in both if all(row[1] > 0 for row in one[task] + other[task])]
+  logs = ends([of(one[task], lambda row: math.log(row[1])) - of(other[task], lambda row: math.log(row[1])) for task in paid])
+  return ends([of(one[task], solved) - of(other[task], solved) for task in both]), [math.exp(end) for end in logs], len(both), len(paid)
+
+
+def table(runs):
+  """The plan of the head, judged on these runs, and beside it where the board has the others."""
+  own, there = ours(runs), public()
+  if missing := [way for way in ("furb", "pi") if len(own[way]) < 2]: sys.exit(f"these runs hold no two tasks with a verdict of {' and of '.join(missing)}. `board.py take <run>` brings one")
+  def told(what, one, two):
+    points, dollars, count, paid = against(one, two)
+    print(f"{what}: {points[0]:+.1f} points [{points[1]:+.1f} {points[2]:+.1f}] on {count} tasks, dollars {dollars[0]:.2f} [{dollars[1]:.2f} {dollars[2]:.2f}] on {paid}")
+    return points, dollars
+  for way in "furb", "pi":
+    tries = [row for rows in own[way].values() for row in rows]
+    print(f"{way}: {sum(row[0] for row in tries)} of {len(tries)} solved for ${sum(row[1] for row in tries):.2f}. Without two tries: {' '.join(task for task in sorted(there['pi']) if len(own[way].get(task, ())) != 2) or 'none'}")
+  told("Pi here beside Pi on the board, the control", own["pi"], there["pi"])
+  points, dollars = told("furb beside Pi, both here", own["furb"], own["pi"])
+  print("furb costs less:", "HOLDS" if dollars[2] < 1 else "is REFUTED" if dollars[1] > 1 else "is NOT SHOWN")
+  print("furb solves no fewer:", "is REFUTED" if points[2] < 0 else "HOLDS" if points[1] > -8 else "is NOT SHOWN")
+  for name, tasks in sorted(there.items()): name != "pi" and told(f"  {name} beside Pi, both on the board", tasks, there["pi"])
+
+
 def when(text): return datetime.datetime.fromisoformat(text).timestamp()
 
 
 def main():
   parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-  parser.add_argument("do", choices=("go", "take", "play")); parser.add_argument("what"); parser.add_argument("names", nargs="?", default="")
+  parser.add_argument("do", choices=("go", "take", "table", "play")); parser.add_argument("what"); parser.add_argument("names", nargs="?", default="")
   for name, kind, value in ("machines", int, 8), ("tries", int, 1), ("beside", int, 2), ("furb", str, "v0.5.0"), ("bound", float, 0): parser.add_argument("--" + name, type=kind, default=value)
   given = parser.parse_args(); names = given.names.split(",") if given.names else []
   if given.do == "take": return print(sh("gh", "run", "download", given.what, "-R", "uael/furb-bench", "-D", STORE / given.what, check=True).stdout, STORE / given.what)
+  if given.do == "table": return table(given.what.split(","))
   if given.do == "play": return play(given.what, names, given.tries, given.beside, given.bound)
   all_ = tasks()
   if wrong := set(names) - set(all_): sys.exit(f"no tasks of the board: {', '.join(sorted(wrong))}")
