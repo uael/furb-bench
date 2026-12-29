@@ -14,10 +14,10 @@ class Furb(BaseInstalledAgent):
 
   async def install(self, environment):
     """The program of a release and its settings, as somebody has them who gave his key of OpenRouter. It starts once here, as the npm of Pi runs here: the first start of all compiles its Python."""
-    await environment.upload_file(os.environ["BOARD_FURB"], "/usr/local/bin/furb")
+    await environment.upload_dir(os.environ["BOARD_FURB"], "/opt/furb")
     settings = 'model = "openrouter/%s/%s"\n[kits.providers]\naccounts = [{ name = "bench", of = "openrouter", url = "%s" }]\n' % (os.environ["BOARD_MODEL"], os.environ["BOARD_EFFORT"], os.environ["BOARD_URL"])
-    await self.exec_as_root(environment, "chmod 755 /usr/local/bin/furb")
-    await self.exec_as_agent(environment, f"mkdir -p {HOME} && printf %s {shlex.quote(settings)} > {HOME}/furb.toml && time (FURB_HOME={HOME}-first furb run first 'print(40 + 2)' && FURB_HOME={HOME}-first furb end first); rm -rf {HOME}-first")
+    await self.exec_as_root(environment, "chmod -R a+rX /opt/furb && ln -sf /opt/furb/furb /usr/local/bin/furb")
+    await self.exec_as_agent(environment, f"mkdir -p {HOME} && printf %s {shlex.quote(settings)} > {HOME}/furb.toml && time (FURB_HOME={HOME}-first furb begin first && FURB_HOME={HOME}-first furb run first 'print(40 + 2)' && FURB_HOME={HOME}-first furb end first) && rm -rf {HOME}-first")
 
   @with_prompt_template
   async def run(self, instruction, environment, context):
