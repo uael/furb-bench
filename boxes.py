@@ -13,11 +13,11 @@ class Furb(BaseInstalledAgent):
   def get_version_command(self): return "furb --version"
 
   async def install(self, environment):
-    """The program of a release and its settings, as somebody has them who gave his key of OpenRouter. It starts once here, as the npm of Pi runs here: the first start of all compiles its Python."""
+    """The program of a release and its settings, as somebody has them who gave his key of OpenRouter, and Python for the 18 boxes of a bare Ubuntu, as Harbor brings Node for Pi. It starts once here, as the npm of Pi runs here: the first start of all compiles its Python. That home stays in /tmp, since a slow box still writes into it when its session is over."""
     await environment.upload_dir(os.environ["BOARD_FURB"], "/opt/furb")
     settings = 'model = "openrouter/%s/%s"\n[kits.providers]\naccounts = [{ name = "bench", of = "openrouter", url = "%s" }]\n' % (os.environ["BOARD_MODEL"], os.environ["BOARD_EFFORT"], os.environ["BOARD_URL"])
-    await self.exec_as_root(environment, "chmod -R a+rX /opt/furb && ln -sf /opt/furb/furb /usr/local/bin/furb")
-    await self.exec_as_agent(environment, f"mkdir -p {HOME} && printf %s {shlex.quote(settings)} > {HOME}/furb.toml && time (FURB_HOME={HOME}-first furb begin first && FURB_HOME={HOME}-first furb run first 'print(40 + 2)' && FURB_HOME={HOME}-first furb end first) && rm -rf {HOME}-first")
+    await self.exec_as_root(environment, "chmod -R a+rX /opt/furb && ln -sf /opt/furb/furb /usr/local/bin/furb && { command -v python3 || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3; }; }")
+    await self.exec_as_agent(environment, f"mkdir -p {HOME} && printf %s {shlex.quote(settings)} > {HOME}/furb.toml && export FURB_HOME=$(mktemp -d) && time (furb begin first && furb run first 'print(40 + 2)' && furb end first && furb restart)")
 
   @with_prompt_template
   async def run(self, instruction, environment, context):
