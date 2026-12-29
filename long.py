@@ -302,7 +302,8 @@ def verdict(repo, one, at, start, out):
       judge_.wait(); subprocess.run(["docker", "rm", "-f", *took], stdout=subprocess.DEVNULL)
       print(f"{repo} {one}: its judge stood still and begins anew", flush=True)
   if not (out / "verdict.json").exists(): raise RuntimeError(f"the judge gave no verdict on {one}: {(out / 'said.txt').read_text()[-600:]}")
-  return json.loads((out / "verdict.json").read_text())
+  if not (got := json.loads((out / "verdict.json").read_text()))["stood"]: raise RuntimeError(f"the judge ran no test on {one}: {(out / 'said.txt').read_text()[-3000:]}")
+  return got
 
 
 def alone(repo, side):
