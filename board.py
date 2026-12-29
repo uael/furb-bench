@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""furb on the tasks of the Harness Leaderboard, whose runs of 28 other harnesses are public: https://huggingface.co/spaces/harness-hub/harness-leaderboard
+
+  board.py go <way> [task,..] [--machines 8] [--tries 1] [--beside 2] [--furb v0.6.0] [--bound 0]   deals the tasks to machines of GitHub, and prints the run
+  board.py take <run>                                                                                brings what a run of GitHub gave into board/<run>
+  board.py play <way> <task,..> ..                                                                    what each machine does: it needs Docker, Harbor and x86
+
+A way is `oracle`, the known solution by Harbor itself, `nop`, which does nothing, `furb`, `pi`, or `known-furb` and `known-pi`: the harness itself, whose model is this file and lays the known solution, at no cost.
+A real model is asked only with a --bound above 0, the dollars of all machines together, and the key OPENROUTER_API_KEY in the secrets of the repository. The meter alone holds it: a box knows the address of the meter and nothing else.
+
+What is the same as on the board: the tasks, their commits, their boxes with processors, memory and time, the model with its host, its effort, its window and its longest reply, and the price of a token. A new trial takes the place of one that the machine or the network ended, and of no other.
+What is not: the machines, so no seconds are compared but beside the control, which is Pi in the version of the board.
+"""
+import argparse, base64, collections, concurrent.futures, datetime, http.server, io, json, os, pathlib, re, shutil, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request
+
+TOP = pathlib.Path(__file__).resolve().parent
+STORE = pathlib.Path(os.environ.get("BOARD_STORE", TOP / "board"))
+SETS = {  # each set at the commit of the board, and what the board left out: tasks whose judge it could not trust, and two that need a processor in the processor
+  "deepswe": ("https://github.com/datacurve-ai/deep-swe.git", "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea", "helm-unified-manifest-stream vulture-persistent-analysis-cache langchain-request-coalescing narwhals-rolling-window-suite skrub-duration-encoding"),
+  "terminal": ("https://github.com/harbor-framework/terminal-bench-2-1.git", "d49e28f1e4ddd13d289e85a5f312a66750951932", "qemu-startup qemu-alpine-ssh"),
+}
+MODEL, HOST, EFFORT, WINDOW, LONGEST = "deepseek/deepseek-v4.1-flash", "deepinfra/fp8", "low", 1048576, 393216
+PRICE = (0.2, 0.006, 0.6)  # dollars for a million tokens as the board counts them: new, from the cache, written
+GATE = "172.17.0.1"  # the machine, as each box of Docker sees it
+PI, BEFORE = "1.2.0", "2026-11-21"  # the Pi of the board, with the packages of the day of its last runs
+LOCK = threading.Lock()
+
+
+def sh(*words, **more): return subprocess.run([str(word) for word in words], text=True, **{"capture_output": True, **more})
+def note(name, row):
+  with LOCK, open(STORE / name, "a") as file: file.write(json.dumps(row) + "\n")
+
+
+def tasks():
+  """Each task of the board by its name: its folder."""
+  found = {}
+  for name, (source, commit, without) in SETS.items():
+    at = STORE / name
+    if not (at / "tasks").exists():
+      at.mkdir(parents=True, exist_ok=True)
+      for words in ("init", "-q"), ("fetch", "-q", "--depth", "1", source, commit), ("checkout", "-q", "FETCH_HEAD"): sh("git", "-C", at, *words, check=True)
+    found.update({one.parent.name: one.parent for one in sorted(at.glob("tasks/*/task.toml")) if one.parent.name not in without.split()})
+  return found
+
+
+def known(harness, task, asked):
+  """What the model of a known way says at its n-th reply: it lays the folder of the known solution where Harbor puts it, runs it, and ends."""
+  file = io.BytesIO()
+  with tarfile.open(fileobj=file, mode="w:gz") as tar: tar.add(tasks()[task] / "solution", "solution")
+  packed, runs = base64.b64encode(file.getvalue()).decode(), "tar xzf - -C /; export DEBIAN_FRONTEND=noninteractive; bash /solution/solve.sh"
+  if harness == "furb": return [("python", {"program": f"print(await bash('echo $PATH; id; command -v python python3 pip node go cargo git; base64 -d | {runs}', stdin={packed!r}, timeout=11000, ok=None))\n[answer('It is done', id) for id in [*asks]]\n"})][asked:] or [("python", {"program": "[answer('It is done', id) for id in [*asks]]"})]
+  return [("write", {"path": "/tmp/known.b64", "content": packed}), ("bash", {"command": f"echo $PATH; id; command -v python python3 pip node go cargo git; base64 -d /tmp/known.b64 | {runs}"})][asked:]
+
+
+class Meter(http.server.BaseHTTPRequestHandler):
+  """Stands between the boxes and the model at /<trial>/v1. It gives each harness the same model, host and effort, counts what each reply took, and lets nothing through above the bound."""
+  protocol_version, way, bound, spent, count = "HTTP/1.1", "", 0, 0, collections.Counter()
+  def log_message(self, *_): pass
+
+  def says(self, status, value):
+    data = json.dumps(value).encode(); self.send_response(status); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data)
+
+  def do_GET(self):
+    if not self.path.endswith("/v1/models"): return self.says(404, {"error": {"message": "only /models and /chat/completions are here"}})
+    self.says(200, {"data": [{"id": MODEL, "name": MODEL, "context_length": WINDOW, "top_provider": {"context_length": WINDOW, "max_completion_tokens": LONGEST}, "architecture": {"input_modalities": ["text", "image"]}, "supported_parameters": ["reasoning", "tools", "tool_choice"],
+      "pricing": dict(zip(("prompt", "input_cache_read", "completion"), (f"{one / 1e6:.10f}" for one in PRICE)))}]})
+
+  def streams(self, chunks):
+    self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Connection", "close"); self.end_headers()
+    for chunk in chunks: self.wfile.write(chunk); self.wfile.flush()
+    self.close_connection = True
+
+  def do_POST(self):
+    trial, body = self.path.split("/")[1], json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+    if not self.path.endswith("/v1/chat/completions"): return self.says(404, {"error": {"message": "only /models and /chat/completions are here"}})
+    with LOCK: asked = self.count[trial]; self.count[trial] += 1
+    if Meter.way.startswith("known"):
+      calls = known(Meter.way.removeprefix("known-"), trial.split(".")[0], asked)[:1]
+      delta = {"role": "assistant", "content": None, "tool_calls": [{"index": 0, "id": f"call_{asked}", "type": "function", "function": {"name": name, "arguments": json.dumps(given)}} for name, given in calls]} if calls else {"role": "assistant", "content": "It is done."}
+      note("calls.jsonl", {"trial": trial, "t": time.time(), "said": calls[0][0] if calls else "the end", "asked": {key: value for key, value in body.items() if key not in ("messages", "tools")}, "letters": len(json.dumps(body["messages"]))})
+      base = {"id": f"known-{asked}", "object": "chat.completion.chunk", "created": int(time.time()), "model": MODEL}
+      return self.streams([b"data: " + json.dumps({**base, "choices": [{"index": 0, "delta": delta, "finish_reason": None}]}).encode() + b"\n\n",
+        b"data: " + json.dumps({**base, "choices": [{"index": 0, "delta": {}, "finish_reason": "tool_calls" if calls else "stop"}], "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}).encode() + b"\n\n", b"data: [DONE]\n\n"])
+    if Meter.spent >= Meter.bound: return self.says(402, {"error": {"message": f"the bound of this machine, {Meter.bound} dollars, is reached"}})
+    body.update(model=MODEL, provider={"order": [HOST], "allow_fallbacks": False}, reasoning={"effort": EFFORT}, usage={"include": True}); body.pop("reasoning_effort", 0); body.pop("stream_options", 0)
+    row = {"trial": trial, "t": time.time(), "status": 0}
+    try:
+      with urllib.request.urlopen(urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"]}), timeout=900) as answer:
+        row["status"] = answer.status
+        def heard():
+          for line in answer:
+            row.setdefault("first", round(time.time() - row["t"], 3))
+            if line.startswith(b"data: {"):
+              said = json.loads(line[6:]); used = said.get("usage"); row["host"] = said.get("provider") or row.get("host")
+              row["why"] = next((one["finish_reason"] for one in said.get("choices") or [] if one.get("finish_reason")), row.get("why"))
+              if used: row.update(input=used["prompt_tokens"], cached=(used.get("prompt_tokens_details") or {}).get("cached_tokens") or 0, output=used["completion_tokens"], thought=(used.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0, billed=used.get("cost"))
+              if said.get("error"): row["error"] = said["error"]
+            yield line
+        self.streams(heard())
+    except urllib.error.HTTPError as no: row["status"] = no.code; data = no.read(); row["error"] = data.decode(errors="replace")[:500]; self.says(no.code, {"error": {"message": row["error"], "code": no.code}})
+    except OSError as no:  # the harness let its reply go, or the host did
+      row["error"] = repr(no)
+      if not row["status"]: self.says(502, {"error": {"message": row["error"]}})
+    finally:
+      row["took"] = round(time.time() - row["t"], 3); row["usd"] = ((row.get("input", 0) - row.get("cached", 0)) * PRICE[0] + row.get("cached", 0) * PRICE[1] + row.get("output", 0) * PRICE[2]) / 1e6
+      with LOCK: Meter.spent += row.get("billed") or row["usd"]
+      note("calls.jsonl", row)
+
+
+def play(way, names, tries, beside, bound):
+  """Each task so many times, some beside each other, and a row for each with the verdict of its judge."""
+  Meter.way, Meter.bound, all_ = way, bound, tasks(); STORE.mkdir(exist_ok=True)
+  server = http.server.ThreadingHTTPServer(("0.0.0.0", 0), Meter); server.daemon_threads = True; threading.Thread(target=server.serve_forever, daemon=True).start()
+  harness = way.removeprefix("known-")
+
+  def one(name, n):
+    trial, began = f"{name}.{way}.{n}", time.time()
+    url = f"http://{GATE}:{server.server_port}/{trial}/v1"
+    words = {"furb": ["boxes:Furb", "--model", MODEL], "pi": ["boxes:Pi", "--model", "openai/" + MODEL, "--base-url", url, "--api-key-name", "BOARD_KEY", "--ak", "version=" + PI, "--ak", "model_api=openai-completions", "--ak", "thinking=" + EFFORT, "--ak", f"context_window={WINDOW}", "--ak", f"max_output_tokens={LONGEST}", "--ae", f"npm_config_before={BEFORE}"]}.get(harness, [harness])
+    env = {key: value for key, value in os.environ.items() if key != "OPENROUTER_API_KEY"} | {"PYTHONPATH": str(TOP), "BOARD_URL": url, "BOARD_KEY": "none", "BOARD_MODEL": MODEL, "BOARD_EFFORT": EFFORT}
+    said = sh("harbor", "run", "-p", all_[name], "-o", STORE / "jobs", "--job-name", trial, "-n", 1, "-q", "-y", "--skip-credential-checks", "--agent-setup-timeout-multiplier", 3, "--environment-build-timeout-multiplier", 3, "--allow-agent-host", GATE, "--agent", *words, env=env)
+    (STORE / "jobs" / trial).mkdir(parents=True, exist_ok=True); (STORE / "jobs" / trial / "said.txt").write_text(said.stdout + said.stderr)
+    row = {"task": name, "set": all_[name].parent.parent.name, "way": way, "try": n, "wall": round(time.time() - began), "reward": None}
+    for path in (STORE / "jobs" / trial).glob("*/result.json"):
+      got = json.loads(path.read_text()); part = lambda key: (lambda at: at.get("started_at") and at.get("finished_at") and round((when(at["finished_at"]) - when(at["started_at"])), 1))(got.get(key) or {})
+      row.update(reward=((got.get("verifier_result") or {}).get("rewards") or {}).get("reward"), setup=part("agent_setup"), seconds=part("agent_execution"), judge=part("verifier"), no=(got.get("exception_info") or {}).get("exception_type"), why=((got.get("exception_info") or {}).get("exception_message") or "")[-300:])
+    calls = [call for call in map(json.loads, open(STORE / "calls.jsonl"))] if (STORE / "calls.jsonl").exists() else []
+    mine = [call for call in calls if call["trial"] == trial]
+    row.update(calls=len(mine), **{key: sum(call.get(key) or 0 for call in mine) for key in ("input", "cached", "output", "usd", "billed")})
+    image = re.search(r'^docker_image = "(.+)"', (all_[name] / "task.toml").read_text(), re.M)
+    if n == tries: sh("docker", "image", "rm", "-f", image[1]); sh("docker", "image", "prune", "-f"); sh("docker", "builder", "prune", "-f")
+    note("rows.jsonl", row); print(json.dumps(row), f"{shutil.disk_usage('/').free >> 30} GB free", flush=True)
+    return row
+
+  with concurrent.futures.ThreadPoolExecutor(beside) as pool: rows = list(pool.map(lambda name: [one(name, n) for n in range(1, tries + 1)], names))
+  print(f"{sum(row['reward'] == 1 for some in rows for row in some)} of {sum(map(len, rows))} solved")
+
+
+def when(text): return datetime.datetime.fromisoformat(text).timestamp()
+
+
+def main():
+  parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+  parser.add_argument("do", choices=("go", "take", "play")); parser.add_argument("what"); parser.add_argument("names", nargs="?", default="")
+  for name, kind, value in ("machines", int, 8), ("tries", int, 1), ("beside", int, 2), ("furb", str, "v0.5.0"), ("bound", float, 0): parser.add_argument("--" + name, type=kind, default=value)
+  given = parser.parse_args(); names = given.names.split(",") if given.names else []
+  if given.do == "take": return print(sh("gh", "run", "download", given.what, "-R", "uael/furb-bench", "-D", STORE / given.what, check=True).stdout, STORE / given.what)
+  if given.do == "play": return play(given.what, names, given.tries, given.beside, given.bound)
+  all_ = tasks()
+  if wrong := set(names) - set(all_): sys.exit(f"no tasks of the board: {', '.join(sorted(wrong))}")
+  if given.what in ("furb", "pi") and not given.bound: sys.exit("a real model needs --bound, the dollars that all machines together may take")
+  most = lambda name: float(re.search(r"\[agent\][^\[]*?timeout_sec = ([\d.]+)", (all_[name] / "task.toml").read_text())[1])
+  order = sorted(names or all_, key=lambda name: (all_[name].parent.parent.name, -most(name), name)); shares = [",".join(order[n::given.machines]) for n in range(min(given.machines, len(order)))]
+  sh("gh", "workflow", "run", "board.yml", "-R", "uael/furb-bench", *[word for key, value in {"way": given.what, "shares": json.dumps(shares), "tries": given.tries, "beside": given.beside, "furb": given.furb, "bound": given.bound / len(shares)}.items() for word in ("-f", f"{key}={value}")], check=True); time.sleep(6)
+  print(sh("gh", "run", "list", "-R", "uael/furb-bench", "-w", "board.yml", "-L", "1", "--json", "databaseId", "--jq", ".[0].databaseId").stdout.strip())
+
+
+if __name__ == "__main__": main()
