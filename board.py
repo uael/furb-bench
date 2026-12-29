@@ -10,7 +10,7 @@ A real model is asked only with a --bound above 0, the dollars of all machines t
 
 What is the same as on the board: the tasks, their commits, their boxes with processors, memory and time, the model with its host, its effort, its window and its longest reply, and the price of a token. A new trial takes the place of one that the machine or the network ended, and of no other.
 What is not: the machines, so no seconds are compared but beside the control, which is Pi in the version of the board.
-All 195 tasks count. On 29 December 2026 the known solution passed 192 of them in these boxes. Those of build-cython-ext, mcmc-sampling-stan and protein-assembly fetch what has changed since, but their judges still run, and agents of the board solved each.
+All 195 tasks count. On 29 December 2026 the known solution passed 192 of them in these boxes. Those of build-cython-ext, mcmc-sampling-stan and protein-assembly fetch what has changed since, but their judges still run, and agents of the board solved each. Where nothing was done, the judge passed none of the 195.
 """
 import argparse, base64, collections, concurrent.futures, datetime, http.server, io, json, os, pathlib, re, shutil, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request
 
