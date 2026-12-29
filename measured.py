@@ -13,8 +13,8 @@ MODELS = {"sonnet": ("Claude Sonnet 5.6", "v0.5.0", "claude", "pi"), "opus": ("C
 AGENTS = {"furb": "furb", "claude": "Claude Code", "pi": "Pi", "codex": "Codex"}
 MARKS = "<!-- made by measured.py -->\n", "<!-- end of what measured.py makes -->"
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
-INKS = {"": dict(text="#1f2328", quiet="#59636e", empty="#d1d9e0", furb="#bc4c00", other="#818b98"),
-        "-dark": dict(text="#f0f6fc", quiet="#9198a1", empty="#3d444d", furb="#f0883e", other="#8b949e")}
+INKS = {"": dict(text="#1f2328", quiet="#59636e", empty="#d1d9e0", furb="#7c3aed", other="#818b98"),
+        "-dark": dict(text="#f0f6fc", quiet="#9198a1", empty="#3d444d", furb="#a78bfa", other="#8b949e")}
 
 
 def measured():
