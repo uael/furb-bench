@@ -35,6 +35,28 @@ What these numbers do not say:
 
 With Sonnet and Opus furb, Claude Code and Pi played side by side, in the same hours of 28 December 2026. We named this round before its first run, and it counts however it ended. With Astra furb played on 27 December and Codex on 24 December. `./bench.py table --model opus --label v0.5.0` counts the numbers again from `runs.jsonl`, which also holds the 65 runs of Claude Code and Pi from 23 to 25 December: in many of those the Mac was so busy that the agent ran into its limit of 30 minutes.
 
+## Long work in one session
+
+Real work goes on in one session for hours. So here one session carries a real repository through 9 to 11 of its next features, one after the other, with no reset. The repositories, the specifications, the hidden tests and the judge are those of [SWE-Milestone](https://github.com/DeepCommit-ai/SWE-Milestone). furb and Pi 1.10.0 each did every repository twice, with Claude Sonnet 5.6 at medium effort. Cost is at list price, for one session:
+
+| Repository | Features | furb | Pi | Largest context of furb | Largest context of Pi |
+|---|---|---|---|---|---|
+| ripgrep, in Rust | 11 | $2.92 | $4.99 | 240k tokens | 446k tokens |
+| navidrome, in Go and React | 9 | $6.16 | $10.00 | 241k tokens | 860k tokens |
+| go-zero, in Go | 11 | $3.37 | $5.13 | 229k tokens | 462k tokens |
+
+**furb cost 38% less for each feature**, with a 95% interval from 31% to 44%. **It saves more the longer a session gets**: 23% on the first three features of a session, and 54% on the last three. A past that grows is read again with each request. furb makes it shorter on the way, and Pi had no reason to, since this model holds 1 million tokens.
+
+What these numbers do not say:
+
+- **Who solves more.** The benchmark's judge says 21 of 46 for furb and 24 of 46 for Pi. It lays the work of a session over the known solution, so a file with another name stands there twice and nothing builds. The benchmark has a step against that, which is off by default. With it the count is 24 for furb and 22 for Pi, but we decided on that count after we had seen the first one. Both differences are too small to mean anything.
+- **How each feature was judged.** For 8 of the 31 features the judge refuses the benchmark's own solution, or accepts the code from before it. Their cost counts, their verdict does not.
+- **That furb had never seen this work.** An earlier build of furb had played go-zero. No session of it is counted here.
+- **What another model or a first start of furb would cost.** This is one model, two sessions for each repository, and a furb with four of its kits: [this commit](https://github.com/uael/furb/commit/0ee7b7f56), one day after 0.5.0.
+- **Who is faster.** The Mac had other work beside them.
+
+We wrote down the plan before the first run, with what would refute it: it is the head of `long.py`, which also names the two repairs that we made while it ran. `./long.py table --model sonnet --label 0ee7b7f56` counts everything again from `long.jsonl`.
+
 ## Play it for nothing
 
 You need a Mac with git, uv, npm and go, and an installed furb:
@@ -74,7 +96,8 @@ This spends money, or what your subscription has left. No round begins that coul
 | `bench.py` | prepares the tasks, plays them, judges them and counts |
 | `runs.jsonl` | each run behind the numbers above |
 | `measured.py` | draws the chart and the table above from these runs |
-| `long.py`, `judge/` | play and judge a round of long tasks, which has no numbers here yet |
+| `long.py`, `judge/` | play and judge the long work in one session |
+| `long.jsonl` | each feature of it, with both verdicts |
 | `marathon.py` | plays one task of eight hours, to learn what such a task costs, and has no numbers here yet |
 | `texts.py`, `texts.toml` | hold a changed text of furb against the one before it, on what only a real model shows |
 | `tokens.py` | say what the replies of your own sessions of furb cost, on which texts it went, and why the cache missed |

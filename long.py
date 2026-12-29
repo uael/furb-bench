@@ -6,6 +6,7 @@
   long.py prove [repository,..]                 the judge on each feature by itself, as the benchmark gives it: a feature counts when its end is taken and its start refused
   long.py round <n> <harness,..> [repository,..]  until each harness carried each repository so many times. One that was stopped goes on at the feature at which it stood
   long.py judge [session,..]                    the verdict on each feature of each session that has none yet
+  long.py again [session,..]                    each verdict once more, without the files that the known solution left there
   long.py table                                 what each feature cost, what it solved, and what that says
 
 It takes --model, --furb, --root, --label, --token and --at-once as bench.py does. With --model known furb alone plays, by the known solutions and at no cost. That and what has --label try stands in no table. LONG_BOUND names the dollars that all of it may cost, 10 when nothing does.
@@ -25,9 +26,12 @@ The round of 28 December 2026, as it was written down before its first run:
 - Its price is some 85 dollars at list price, by what go-zero had cost both on an older furb. Before it passes 110 a person is asked.
 - Repaired after it had begun, and nothing else of it: the first session of Pi on navidrome ended before its first request and cost nothing, since the Node 20 of that repository stood first in its PATH. Pi starts there on the Node of the two others since then, and its commands keep the 20.
   A judge whose tests take no processor for five minutes begins anew since then: one of ripgrep stood for an hour at a lock of the layer that runs x86 programs on a Mac, with no test at fault.
+- Counted a second time after its end, for both alike. The judge lays the work of a session over the known solution, so what a session wrote into a file of another name stands there twice, and nothing builds.
+  `validate` of go-zero and a migration of navidrome ended six features of furb so. The benchmark wrote a step against this fault, docs/maintainers/residue-prune-spec.md of its judge, and has it off in its settings.
+  `again` judges each feature with that step. The rule above goes by the first count.
 - It says nothing of other models, of furb with all its kits, or of minutes: other work ran on this Mac beside it.
 """
-import concurrent.futures, csv, importlib.util, json, math, os, pathlib, re, shutil, signal, statistics, subprocess, sys, threading, time
+import concurrent.futures, csv, fcntl, importlib.util, json, math, os, pathlib, re, shutil, signal, statistics, subprocess, sys, threading, time
 
 TOP = pathlib.Path(__file__).resolve().parent; spec = importlib.util.spec_from_file_location("bench", TOP / "bench.py"); bench = importlib.util.module_from_spec(spec); spec.loader.exec_module(bench)
 HERE, BOUND, LONGEST = bench.STORE / "milestone", float(os.environ.get("LONG_BOUND", 10)), 3600
@@ -264,7 +268,9 @@ def takes(pids):
 
 
 def verdict(repo, one, at, start, out):
-  """The words of the public judge on the tag of a feature in a clone, by judge/verdict.py. The layer that runs an image for x86 on a Mac can stand for ever at a lock of its own, with every test in it: such a judge says nothing and begins anew, three times at most."""
+  """The words of the public judge on the tag of a feature in a clone, by judge/verdict.py. The layer that runs an image for x86 on a Mac can stand for ever at a lock of its own, with every test in it: such a judge says nothing and begins anew, three times at most.
+  One at a time on this machine, since each takes six cores: two at once held up all other work here."""
+  turn = open(HERE / "judging", "w"); fcntl.flock(turn, fcntl.LOCK_EX)
   for _ in range(3):
     shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); still = 0
     with open(out / "said.txt", "w") as said:
@@ -305,6 +311,14 @@ def judge(names=""):
     bench.note(place(), {"run": row["run"], "step": row["step"], "id": row["id"], **got}); print(row["run"], row["step"], row["id"], json.dumps(got), flush=True)
 
 
+def again(names=""):
+  os.environ["SWE_MILESTONE_RESIDUE_PRUNE"] = "1"; told = {(row["run"], row["step"]) for row in bench.lines(place()) if "swept" in row}
+  for row in steps(model=bench.given["model"], label=bench.given["label"]):
+    if (row["run"], row["step"]) in told or names and row["run"] not in names.split(","): continue
+    at = HERE / "kept" / row["run"]; got = verdict(row["repo"], row["id"], at, git(at, "rev-parse", "begun"), HERE / "verdicts" / f"{row['run']}-swept" / row["id"])
+    bench.note(place(), {"run": row["run"], "step": row["step"], "id": row["id"], "swept": got}); print(row["run"], row["step"], row["id"], json.dumps(got), flush=True)
+
+
 T95 = {30: 2.042, 29: 2.045, 28: 2.048, 27: 2.052, 20: 2.086, 10: 2.228}  # of Student, by the degrees of freedom
 
 
@@ -342,6 +356,8 @@ def table():
   if len(ratios) > 5:
     first, second = mean95(ratios), change95(points); print(f"furb over pi in dollars: {first[0]:.2f} [{first[1]:.2f} {first[2]:.2f}] on {len(ratios)} features. Solved: furb {solved['furb']}, pi {solved['pi']}. That furb saves on long work {says(first, solved['furb'] >= solved['pi'] - 3)}")
     print(f"From the first feature of a session to its last that becomes {second[0]:.2f} times as much [{second[1]:.2f} {second[2]:.2f}]. That it grows with length {says(second)}")
+  swept = {(row["run"], row["step"]): row["swept"]["solved"] for row in bench.lines(place()) if "swept" in row}; graded = [row for row in rows if row["id"] not in ungraded(row["repo"])]
+  if graded and all((row["run"], row["step"]) in swept for row in graded): print("Without the files that the known solution left there: " + ", ".join(f"{name} {sum(swept[row['run'], row['step']] for row in graded if row['harness'] == name)}" for name in names))
   print(f"{sum(row['usd'] for row in steps()):.2f} of {BOUND:g} dollars are spent")
 
 
@@ -353,4 +369,4 @@ if __name__ == "__main__":
     if one[:2] == "--" and one[2:] in bench.given and todo: bench.given[one[2:]] = todo.pop(0)
     else: words.append(one)
   bench.given |= {one: os.path.realpath(os.path.expanduser(bench.given[one])) for one in ("furb", "root") if bench.given[one]}
-  {"prepare": prepare, "tools": tools, "prove": prove, "round": round_, "judge": judge, "table": table}.get(words[0] if words else "", lambda *_: sys.exit(__doc__))(*words[1:])
+  {"prepare": prepare, "tools": tools, "prove": prove, "round": round_, "judge": judge, "again": again, "table": table}.get(words[0] if words else "", lambda *_: sys.exit(__doc__))(*words[1:])
