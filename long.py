@@ -291,7 +291,7 @@ def verdict(repo, one, at, start, out):
   for _ in range(3):
     shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); still = 0
     with open(out / "said.txt", "w") as said:
-      judge_ = subprocess.Popen(["uv", "run", "-q", "python", TOP / "judge/verdict.py", HERE, REPOS[repo][0], image(repo, "base-offline"), one, at, start, out], cwd=HERE / "harness", stdout=said, stderr=subprocess.STDOUT)
+      judge_ = subprocess.Popen(["uv", "run", "-q", "--extra", "dev", "python", TOP / "judge/verdict.py", HERE, REPOS[repo][0], image(repo, "base-offline"), one, at, start, out], cwd=HERE / "harness", stdout=said, stderr=subprocess.STDOUT)
       while still < STANDS:
         try: judge_.wait(WAITS); break
         except subprocess.TimeoutExpired: pass
@@ -339,7 +339,11 @@ def again(names="", only=""):
 
 def there(feature, names):
   """What one machine does: each session as nobody judged it yet, so one of an older round shows whether the machine says the same."""
-  repo, one = feature.split(":"); brought(repo, "base-offline", one); place().write_text("".join(json.dumps(row) + "\n" for row in steps())); judge(names, one); again(names, one)
+  repo, one = feature.split(":"); brought(repo, "base-offline", one); place().write_text("".join(json.dumps(row) + "\n" for row in steps())); lost = []
+  for name in names.split(","):
+    try: judge(name, one); again(name, one)
+    except RuntimeError as why: lost.append(name); print(name, why, flush=True)
+  if lost: sys.exit(f"No verdict on {one} of {lost}")
 
 
 T95 = {30: 2.042, 29: 2.045, 28: 2.048, 27: 2.052, 20: 2.086, 10: 2.228}  # of Student, by the degrees of freedom
