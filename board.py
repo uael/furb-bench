@@ -76,7 +76,7 @@ class Meter(http.server.BaseHTTPRequestHandler):
     if not self.path.endswith("/v1/chat/completions"): return self.says(404, {"error": {"message": "only /models and /chat/completions are here"}})
     with LOCK: asked = self.count[trial]; self.count[trial] += 1
     if Meter.way.startswith("known"):
-      calls = known(Meter.way.removeprefix("known-"), trial.split(".")[0], asked)[:1]
+      calls = known(Meter.way.removeprefix("known-"), trial.rsplit(".", 2)[0], asked)[:1]  # a task can have a dot in its name
       delta = {"role": "assistant", "content": None, "tool_calls": [{"index": 0, "id": f"call_{asked}", "type": "function", "function": {"name": name, "arguments": json.dumps(given)}} for name, given in calls]} if calls else {"role": "assistant", "content": "It is done."}
       note("calls.jsonl", {"trial": trial, "t": time.time(), "said": calls[0][0] if calls else "the end", "asked": {key: value for key, value in body.items() if key not in ("messages", "tools")}, "letters": len(json.dumps(body["messages"]))})
       base = {"id": f"known-{asked}", "object": "chat.completion.chunk", "created": int(time.time()), "model": MODEL}
