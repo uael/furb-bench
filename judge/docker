@@ -6,5 +6,5 @@ if words[:1] == ["exec"] and name in words:
   left = words[words.index(name) + 1:]; env = dict(one.split("=", 1) for flag, one in zip(words, words[1:]) if flag in ("-e", "--env") and "=" in one and one.split("=")[0] != "HOME")
   os.chdir(at); os.environ.update(env); left = [one.replace("/testbed", at) for one in left]; os.execvp(left[0], left)
 if words[:2] == ["container", "inspect"] and name in words: words = ["image", "inspect", os.environ["LOCAL_IMAGE"], "--format", "{{.Id}}"]
-if "--cpus" in words: words[words.index("--cpus") + 1] = "6"  # it asks for 16, and a machine with fewer refuses
+if "--cpus" in words: words[words.index("--cpus") + 1] = str(min(6, os.cpu_count()))  # it asks for 16, and a machine with fewer refuses
 os.execv(real, [real, *words])

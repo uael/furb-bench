@@ -1,0 +1,36 @@
+# The verdicts of the long round, on machines of the kind that the images of its judge were made for: one for each feature, which `long.py there` judges in each session.
+# The clone of each session stands at refs/judge/SESSION/ meanwhile, by `git push origin 'refs/tags/*:refs/judge/SESSION/*'` in it.
+name: judge
+run-name: ${{ inputs.sessions }}
+on:
+  workflow_dispatch:
+    inputs:
+      sessions: {required: true, description: "furb-gozero-s9,pi-gozero-s9"}
+      features: {required: true, description: '["gozero:M001"]'}
+      wide: {default: "6", description: "How many machines at once"}
+permissions: {contents: read}
+jobs:
+  judge:
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.wide) }}
+      matrix:
+        feature: ${{ fromJSON(inputs.features) }}
+    name: ${{ matrix.feature }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env: {BENCH_STORE: "${{ github.workspace }}/../store", SESSIONS: "${{ inputs.sessions }}", FEATURE: "${{ matrix.feature }}"}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"; df -h / | tail -1; nproc
+          for one in ${SESSIONS//,/ }; do
+            at="$BENCH_STORE/milestone/kept/$one"; mkdir -p "$at"; git init -q "$at"
+            git -C "$at" fetch -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "refs/judge/$one/*:refs/tags/*"
+          done
+          ./long.py there "$FEATURE" "$SESSIONS"
+      - if: always()
+        run: grep -v '"usd"' long.jsonl > verdicts.jsonl; wc -l verdicts.jsonl; df -h / | tail -1
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: "verdicts-${{ strategy.job-index }}", path: verdicts.jsonl}

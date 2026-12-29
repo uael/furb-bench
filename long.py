@@ -7,6 +7,7 @@
   long.py round <n> <harness,..> [repository,..]  until each harness carried each repository so many times. One that was stopped goes on at the feature at which it stood
   long.py judge [session,..]                    the verdict on each feature of each session that has none yet
   long.py again [session,..]                    each verdict once more, without the files that the known solution left there
+  long.py there <repository:feature> <session,..>  both verdicts on one feature, on a machine that .github/workflows/judge.yml begins: of the kind that the images were made for, so ten hours of a Mac are some minutes for each
   long.py table [arm,arm]                       what each feature cost, what it solved, and what that says, for the two harnesses of --label or for two arms, each as harness@label
 
 It takes --model, --furb, --root, --label, --token and --at-once as bench.py does. With --model known furb alone plays, by the known solutions and at no cost. That and what has --label try stands in no table. LONG_BOUND names the dollars that all of it may cost, 10 when nothing does.
@@ -143,17 +144,24 @@ def merged(repo):
   git(at, "checkout", "-q", "-f", now)
 
 
-def prepare(names=""):
-  run = lambda words, **more: subprocess.run(words, shell=isinstance(words, str), check=True, **more); HERE.mkdir(parents=True, exist_ok=True); repos = names.split(",") if names else [*REPOS]
+def brought(repo, *names):
+  """The judge of the benchmark, its data, and these images of a repository."""
+  run = lambda words, **more: subprocess.run(words, shell=isinstance(words, str), check=True, **more); HERE.mkdir(parents=True, exist_ok=True)
   if not (HERE / "harness").exists(): run(f"git clone -q https://github.com/DeepCommit-ai/SWE-Milestone.git harness && git -C harness checkout -q {HARNESS}", cwd=HERE)
   if not (HERE / "data").exists(): run(f"git clone -q --depth 1 -b {RELEASE} https://huggingface.co/datasets/DeepCommit-ai/SWE-Milestone-data data", cwd=HERE, env=os.environ | {"GIT_LFS_SKIP_SMUDGE": "1"})
-  plan = {own.lower(): hub for hub, own in (row.split() for row in run(["uv", "run", "-q", "python", "-m", "harness.e2e.image_version", "pull-plan"], cwd=HERE / "harness", capture_output=True, text=True).stdout.splitlines() if len(row.split()) == 2)}
+  plan = {own.lower(): hub for hub, own in (row.split() for row in run(["uv", "run", "-q", "python", "-m", "harness.e2e.image_version", "pull-plan"], cwd=HERE / "harness", capture_output=True, text=True).stdout.splitlines() if len(row.split()) == 2)} if names else {}
+  for own in (image(repo, name) for name in names):
+    if subprocess.run(["docker", "image", "inspect", own], capture_output=True).returncode: run(["docker", "pull", "-q", "--platform", "linux/amd64", plan[own]]); run(["docker", "tag", plan[own], own])
+
+
+def prepare(names=""):
+  run = lambda words, **more: subprocess.run(words, check=True, capture_output=True, text=True, **more)
   def out_of(repo, name, path, to):
     if to.exists(): return
-    own = image(repo, name); to.parent.mkdir(parents=True, exist_ok=True)
-    if subprocess.run(["docker", "image", "inspect", own], capture_output=True).returncode: run(["docker", "pull", "-q", "--platform", "linux/amd64", plan[own]]); run(["docker", "tag", plan[own], own])
-    one = run(["docker", "create", "--platform", "linux/amd64", own], capture_output=True, text=True).stdout.strip(); run(["docker", "cp", "-q", f"{one}:{path}", to]); run(["docker", "rm", one], capture_output=True)
-  for repo in repos:
+    brought(repo, name); to.parent.mkdir(parents=True, exist_ok=True)
+    one = run(["docker", "create", "--platform", "linux/amd64", image(repo, name)]).stdout.strip(); run(["docker", "cp", "-q", f"{one}:{path}", to]); run(["docker", "rm", one])
+  for repo in names.split(",") if names else REPOS:
+    brought(repo)
     out_of(repo, "base-offline", "/testbed", HERE / "starts" / repo)
     for one in chosen(repo): out_of(repo, one, "/testbed/.git", HERE / "gits" / repo / one)
     merged(repo); based(repo); bench.put(bench.SPECS / repo / "instruction.md", asked(repo)[0][1]); print(f"{repo}: {len(chosen(repo))} features stand ready", flush=True)
@@ -312,20 +320,25 @@ def prove(names=""):
     print(f"{repo} {one}, {'its end' if side == 'end' else 'its start'}: {json.dumps(got)}" + ("" if got["solved"] == (side == "end") else "   JUDGES NOBODY"), flush=True)
 
 
-def judge(names=""):
+def judge(names="", only=""):
   told = {(row["run"], row["step"]) for row in bench.lines(place()) if "solved" in row}
   for row in steps():
-    if (row["run"], row["step"]) in told or names and row["run"] not in names.split(","): continue
+    if (row["run"], row["step"]) in told or names and row["run"] not in names.split(",") or only and row["id"] != only: continue
     at = HERE / "kept" / row["run"]; got = verdict(row["repo"], row["id"], at, git(at, "rev-parse", "begun"), HERE / "verdicts" / row["run"] / row["id"])
     bench.note(place(), {"run": row["run"], "step": row["step"], "id": row["id"], **got}); print(row["run"], row["step"], row["id"], json.dumps(got), flush=True)
 
 
-def again(names=""):
+def again(names="", only=""):
   os.environ["SWE_MILESTONE_RESIDUE_PRUNE"] = "1"; told = {(row["run"], row["step"]) for row in bench.lines(place()) if "swept" in row}
-  for row in steps(model=bench.given["model"], label=bench.given["label"]):
-    if (row["run"], row["step"]) in told or names and row["run"] not in names.split(","): continue
+  for row in steps() if names else steps(model=bench.given["model"], label=bench.given["label"]):
+    if (row["run"], row["step"]) in told or names and row["run"] not in names.split(",") or only and row["id"] != only: continue
     at = HERE / "kept" / row["run"]; got = verdict(row["repo"], row["id"], at, git(at, "rev-parse", "begun"), HERE / "verdicts" / f"{row['run']}-swept" / row["id"])
     bench.note(place(), {"run": row["run"], "step": row["step"], "id": row["id"], "swept": got}); print(row["run"], row["step"], row["id"], json.dumps(got), flush=True)
+
+
+def there(feature, names):
+  """What one machine does: each session as nobody judged it yet, so one of an older round shows whether the machine says the same."""
+  repo, one = feature.split(":"); brought(repo, "base-offline", one); place().write_text("".join(json.dumps(row) + "\n" for row in steps())); judge(names, one); again(names, one)
 
 
 T95 = {30: 2.042, 29: 2.045, 28: 2.048, 27: 2.052, 20: 2.086, 10: 2.228}  # of Student, by the degrees of freedom
@@ -378,4 +391,4 @@ if __name__ == "__main__":
     if one[:2] == "--" and one[2:] in bench.given and todo: bench.given[one[2:]] = todo.pop(0)
     else: words.append(one)
   bench.given |= {one: os.path.realpath(os.path.expanduser(bench.given[one])) for one in ("furb", "root") if bench.given[one]}
-  {"prepare": prepare, "tools": tools, "prove": prove, "round": round_, "judge": judge, "again": again, "table": table}.get(words[0] if words else "", lambda *_: sys.exit(__doc__))(*words[1:])
+  {"prepare": prepare, "tools": tools, "prove": prove, "round": round_, "judge": judge, "again": again, "there": there, "table": table}.get(words[0] if words else "", lambda *_: sys.exit(__doc__))(*words[1:])
