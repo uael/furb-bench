@@ -680,6 +680,7 @@ def online(held):
 def play(rounds, harnesses):
   names, tasks, cannot = harnesses.split(","), asked(), CANNOT.get(given["model"], {}); had = collections.Counter((row["harness"], row["task"]) for row in shown(tasks)); todo = [(name, task) for n in range(int(rounds)) for task in tasks for name in names if had[name, task] <= n]; cost, paid = dearest([name for name, _ in todo]), spent()
   if never := [f"{name}: {cannot[name]}" for name in names if name in cannot]: sys.exit(f"no run on {given['model']} of " + "; ".join(never))
+  if gone := [task for task in tasks if (python := BASE / (task.split("-")[0] + "-venv") / "bin/python").is_symlink() and not python.exists()]: sys.exit(f"the Python of {', '.join(gone)} is gone, so no test of them would run: `uv python install 3.13` brings it back")
   if given["model"] == "known": cost = 0
   if cost and paid + cost > BOUND: sys.exit(f"{len(todo)} runs cost {cost:.2f} dollars at most, and {paid:.2f} of {BOUND:g} are spent: play fewer, or let BENCH_BOUND name another bound")
   print(f"{len(todo)} runs cost {cost:.2f} dollars at most, and {paid:.2f} of {BOUND:g} are spent", flush=True); os.nice(int(os.environ.get("BENCH_NICE", 19))); port = served(names)  # a round of hours gives way to who builds here. At a load of 290 it gave way so far that tests stood still, tasks ended at their limit and a judge at his: one that somebody waits for takes 0
