@@ -37,25 +37,40 @@ With Sonnet and Opus furb, Claude Code and Pi played side by side, in the same h
 
 ## Long work in one session
 
-Real work goes on in one session for hours. So here one session carries a real repository through 9 to 11 of its next features, one after the other, with no reset. The repositories, the specifications, the hidden tests and the judge are those of [SWE-Milestone](https://github.com/DeepCommit-ai/SWE-Milestone). furb and Pi 1.10.0 each did every repository twice, with Claude Sonnet 5.6 at medium effort. Cost is at list price, for one session:
+Here one session carries a real repository through 9 to 11 of its next features, one after the other, with no reset. The repositories, the specifications, the hidden tests and the judge are those of [SWE-Milestone](https://github.com/DeepCommit-ai/SWE-Milestone). furb and Pi 1.10.0 each did every repository twice, with Claude Sonnet 5.6 at medium effort. A session worked for 17 to 59 minutes. This is what one session cost at list price, and the largest context that it reached:
 
-| Repository | Features | furb | Pi | Largest context of furb | Largest context of Pi |
-|---|---|---|---|---|---|
-| ripgrep, in Rust | 11 | $2.92 | $4.99 | 240k tokens | 446k tokens |
-| navidrome, in Go and React | 9 | $6.16 | $10.00 | 241k tokens | 860k tokens |
-| go-zero, in Go | 11 | $3.37 | $5.13 | 229k tokens | 462k tokens |
+| Repository | furb | Pi |
+|---|---|---|
+| ripgrep, in Rust, 11 features | $2.92, 256k tokens | $4.99, 446k tokens |
+| navidrome, in Go and React, 9 features | $6.16, 324k tokens | $10.00, 860k tokens |
+| go-zero, in Go, 11 features | $3.37, 258k tokens | $5.13, 462k tokens |
 
-**furb cost 38% less for each feature**, with a 95% interval from 31% to 44%. **It saves more the longer a session gets**: 23% on the first three features of a session, and 54% on the last three. A past that grows is read again with each request. furb makes it shorter on the way, and Pi had no reason to, since this model holds 1 million tokens.
+**furb cost 38% less for each feature on average**, with a 95% interval from 31% to 44%, and it was cheaper at each of the 31. The gap grows with the session: 25% on its first three features, and 55% on its last three. The whole past is read again with each request, and the past of Pi keeps growing.
+
+Three quarters of the dollars saved come from one setting. Both agents can shorten their past. furb does it above 250k tokens, and Pi when the model is nearly full, which for this model means 1 million. So we played every repository twice more with Pi at 250k, and twice more with furb at 600k:
+
+| Where the past is shortened | furb for each feature | furb for whole sessions |
+|---|---|---|
+| each where it ships: furb 250k, Pi 1 million | 38% less than Pi (31% to 44%) | 38% less |
+| both above 250k | 21% less (14% to 28%) | 13% less |
+| furb above 600k, Pi above 1 million | 31% less (23% to 38%) | 31% less |
+
+In the middle column each feature counts the same, and the brackets hold the 95% interval. The last column adds up the dollars, so the dear features weigh more.
+
+At the same limit furb was cheaper at 27 of the 31 features, and we could not see the gap grow with the session. It was 30% for each feature of ripgrep, 19% for go-zero and 12% for navidrome, where whole sessions cost the same. The dollars of Pi at this limit leave out the 11 requests that wrote its summaries, because nothing logged them. We estimate at least $0.50 for all of them, beside the $28.74 that we counted, so furb saved slightly more than this row says.
+
+If you stay with Pi, you can have much of this. We put `{"compaction": {"reserveTokens": 750000}}` into its `settings.json`, and a session then cost $4.19 for ripgrep, $6.16 for navidrome and $4.03 for go-zero, 29% less than before.
 
 What these numbers do not say:
 
-- **Who solves more.** The benchmark's judge says 21 of 46 for furb and 24 of 46 for Pi. It lays the work of a session over the known solution, so a file with another name stands there twice and nothing builds. The benchmark has a step against that, which is off by default. With it the count is 24 for furb and 22 for Pi, but we decided on that count after we had seen the first one. Both differences are too small to mean anything.
-- **How each feature was judged.** For 8 of the 31 features the judge refuses the benchmark's own solution, or accepts the code from before it. Their cost counts, their verdict does not.
-- **That furb had never seen this work.** An earlier build of furb had played go-zero. No session of it is counted here.
-- **What another model or a first start of furb would cost.** This is one model, two sessions for each repository, and a furb with four of its kits: [this commit](https://github.com/uael/furb/commit/0ee7b7f56), one day after 0.5.0.
+- **Who solves more.** On the 25 features that count, in two sessions each, furb solved 22 of 50 and Pi 24. With both above 250k it was 22 and 21, and with furb at 600k 22 and 24. That is too close to tell them apart: the whole gap of two is one feature of go-zero. The judge lays the work of a session over the benchmark's own solution, so when both define the same thing in files of different names, that part no longer builds. The benchmark has a step against this and ships with it off. We judged with it on as well, after we had seen a first count: furb 25, Pi 23, Pi at 250k 23, furb at 600k 23. The step is no cleaner judge: one solution of Pi passes without it and fails with it. Our plan goes by the judge as it ships, and asked that furb solve at most three fewer than Pi. That holds in each row.
+- **That another repository would show the same.** The intervals are over 31 features, and these come from three repositories. The rows of the second table share sessions, so they are not three separate proofs.
+- **How each feature was judged.** Of the 31 features 25 count. For four of go-zero the judge cannot build the benchmark's own solution, and two of ripgrep pass before anybody worked on them. The cost of these six counts, their verdict does not: `proof.jsonl` holds the checks. Machines of GitHub judged each of the 25 twice in each session, and a third time where the two verdicts differed.
+- **That furb had never seen this work.** An earlier build of furb had played go-zero, and furb with a smaller model had tried ten features of ripgrep shortly before the round. None of these sessions is counted here.
+- **What another model or a first start of furb would cost.** This is one model, two sessions for each repository and limit, and a furb with four of its kits: [this commit](https://github.com/uael/furb/commit/0ee7b7f56), one day after 0.5.0. Pi asked Claude through [pi-claude-session](https://github.com/uael/pi-claude-session), which comes from the author of furb.
 - **Who is faster.** The Mac had other work beside them.
 
-We wrote down the plan before the first run, with what would refute it: it is the head of `long.py`, which also names the two repairs that we made while it ran. `./long.py table --model sonnet --label 0ee7b7f56` counts everything again from `long.jsonl`.
+We wrote down the plan of each round before its first run, with what would refute it. Both are in the head of `long.py`, with each repair that we made since. The first plan came online after its round, the second one before. Once `./long.py prepare` ran, `./long.py table --model sonnet furb@0ee7b7f56,pi@0ee7b7f56-250k` counts the second row again from `long.jsonl`, and the other two in the same way.
 
 ## Play it for nothing
 
@@ -97,7 +112,8 @@ This spends money, or what your subscription has left. No round begins that coul
 | `runs.jsonl` | each run behind the numbers above |
 | `measured.py` | draws the chart and the table above from these runs |
 | `long.py`, `judge/` | play and judge the long work in one session |
-| `long.jsonl` | each feature of it, with both verdicts |
+| `long.jsonl` | each feature of it with its cost, and both verdicts on those that count |
+| `proof.jsonl` | what the judge says of the benchmark's own solutions, and of the code before them |
 | `marathon.py` | plays one task of eight hours, to learn what such a task costs, and has no numbers here yet |
 | `texts.py`, `texts.toml` | hold a changed text of furb against the one before it, on what only a real model shows |
 | `tokens.py` | say what the replies of your own sessions of furb cost, on which texts it went, and why the cache missed |

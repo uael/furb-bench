@@ -117,259 +117,11 @@
 {"run": "pi-gozero-s8", "t": 1798455694, "harness": "pi", "repo": "gozero", "model": "sonnet", "label": "0ee7b7f56", "version": "1.10.0", "step": 11, "of": 11, "id": "M020", "s": 171.6, "calls": 9, "input": 3808677, "cached": 3769075, "output": 14018, "usd": 0.6160925, "context": 431946, "packs": 0, "total": {"calls": 83, "input": 20292221, "cached": 19862157, "output": 161228, "usd": 4.6736557, "first_input": 6653, "most_input": 431946}}
 {"run": "pi-navidrome-s4", "t": 1798455711, "harness": "pi", "repo": "navidrome", "model": "sonnet", "label": "0ee7b7f56", "version": "1.10.0", "step": 3, "of": 9, "id": "milestone_002", "s": 146.9, "calls": 20, "input": 3018568, "cached": 2935194, "output": 18162, "usd": 0.6835744, "context": 172774, "packs": 0, "total": {"calls": 35, "input": 3828634, "cached": 3657854, "output": 35095, "usd": 1.1436854, "first_input": 5141, "most_input": 172774}}
 {"run": "pi-navidrome-s4", "t": 1798455995, "harness": "pi", "repo": "navidrome", "model": "sonnet", "label": "0ee7b7f56", "version": "1.10.0", "step": 4, "of": 9, "id": "milestone_001", "s": 242.6, "calls": 11, "input": 2591525, "cached": 2510484, "output": 24525, "usd": 0.6989009, "context": 253791, "packs": 0, "total": {"calls": 46, "input": 6420159, "cached": 6168338, "output": 59620, "usd": 1.8425863, "first_input": 5141, "most_input": 253791}}
-{"run": "furb-navidrome-s1", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}
-{"run": "furb-navidrome-s1", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}
 {"run": "pi-navidrome-s4", "t": 1798456592, "harness": "pi", "repo": "navidrome", "model": "sonnet", "label": "0ee7b7f56", "version": "1.10.0", "step": 5, "of": 9, "id": "milestone_003_sub-01", "s": 537.2, "calls": 20, "input": 8718396, "cached": 8497617, "output": 63382, "usd": 2.0355292, "context": 474528, "packs": 0, "total": {"calls": 66, "input": 15138555, "cached": 14665955, "output": 123002, "usd": 3.8781155, "first_input": 5141, "most_input": 474528}}
-{"run": "furb-navidrome-s1", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}
 {"run": "pi-navidrome-s4", "t": 1798457164, "harness": "pi", "repo": "navidrome", "model": "sonnet", "label": "0ee7b7f56", "version": "1.10.0", "step": 6, "of": 9, "id": "milestone_003_sub-02", "s": 497.1, "calls": 16, "input": 9353574, "cached": 9217105, "output": 59791, "usd": 1.860793, "context": 610963, "packs": 0, "total": {"calls": 82, "input": 24492129, "cached": 23883060, "output": 182793, "usd": 5.7389085, "first_input": 5141, "most_input": 610963}}
-{"run": "furb-navidrome-s1", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}
 {"run": "pi-navidrome-s4", "t": 1798457530, "harness": "pi", "repo": "navidrome", "model": "sonnet", "label": "0ee7b7f56", "version": "1.10.0", "step": 7, "of": 9, "id": "milestone_003_sub-03", "s": 272.2, "calls": 14, "input": 9477934, "cached": 9390195, "output": 32203, "usd": 1.480397, "context": 698672, "packs": 0, "total": {"calls": 96, "input": 33970063, "cached": 33273255, "output": 214996, "usd": 7.2193055, "first_input": 5141, "most_input": 698672}}
-{"run": "furb-navidrome-s1", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 178, "of": 185, "broke": 0, "stood": 910, "builds": true}
 {"run": "pi-navidrome-s4", "t": 1798457943, "harness": "pi", "repo": "navidrome", "model": "sonnet", "label": "0ee7b7f56", "version": "1.10.0", "step": 8, "of": 9, "id": "milestone_003_sub-04", "s": 346.1, "calls": 9, "input": 6782485, "cached": 6710547, "output": 38358, "usd": 1.2344797, "context": 770590, "packs": 0, "total": {"calls": 105, "input": 40752548, "cached": 39983802, "output": 253354, "usd": 8.4537852, "first_input": 5141, "most_input": 770590}}
 {"run": "pi-navidrome-s4", "t": 1798458105, "harness": "pi", "repo": "navidrome", "model": "sonnet", "label": "0ee7b7f56", "version": "1.10.0", "step": 9, "of": 9, "id": "milestone_004", "s": 100.1, "calls": 7, "input": 5576775, "cached": 5541537, "output": 9501, "usd": 0.7372587, "context": 805812, "packs": 0, "total": {"calls": 112, "input": 46329323, "cached": 45525339, "output": 262855, "usd": 9.1910439, "first_input": 5141, "most_input": 805812}}
-{"run": "furb-navidrome-s1", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 93, "of": 95, "broke": 0, "stood": 1957, "builds": true}
-{"run": "furb-navidrome-s1", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 67, "of": 83, "broke": 0, "stood": 1150, "builds": true}
-{"run": "furb-navidrome-s1", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 56, "of": 93, "broke": 8, "stood": 1543, "builds": true}
-{"run": "furb-navidrome-s1", "step": 9, "id": "milestone_004", "solved": false, "own": 4, "of": 4, "broke": 37, "stood": 1222, "builds": true}
-{"run": "pi-navidrome-s2", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}
-{"run": "pi-navidrome-s2", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}
-{"run": "pi-navidrome-s2", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}
-{"run": "pi-navidrome-s2", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}
-{"run": "furb-navidrome-s2", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}
-{"run": "furb-navidrome-s2", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}
-{"run": "pi-navidrome-s2", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 180, "of": 185, "broke": 0, "stood": 910, "builds": true}
-{"run": "furb-navidrome-s2", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}
-{"run": "furb-navidrome-s2", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}
-{"run": "pi-navidrome-s2", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 92, "of": 95, "broke": 0, "stood": 1957, "builds": true}
-{"run": "furb-navidrome-s2", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 181, "of": 185, "broke": 0, "stood": 910, "builds": true}
-{"run": "pi-navidrome-s2", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 0, "of": 0, "broke": 0, "stood": 0, "builds": false}
-{"run": "furb-navidrome-s2", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 0, "of": 95, "broke": 1314, "stood": 1957, "builds": true}
-{"run": "furb-navidrome-s2", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 0, "of": 83, "broke": 507, "stood": 1150, "builds": true}
-{"run": "pi-navidrome-s2", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 57, "of": 93, "broke": 4, "stood": 1543, "builds": true}
-{"run": "furb-navidrome-s2", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 49, "of": 93, "broke": 903, "stood": 1543, "builds": true}
-{"run": "pi-navidrome-s2", "step": 9, "id": "milestone_004", "solved": false, "own": 4, "of": 4, "broke": 36, "stood": 1222, "builds": true}
-{"run": "furb-navidrome-s2", "step": 9, "id": "milestone_004", "solved": false, "own": 0, "of": 4, "broke": 530, "stood": 1222, "builds": true}
-{"run": "furb-gozero-s7", "step": 1, "id": "M007.1", "solved": false, "own": 22, "of": 36, "broke": 17, "stood": 1819, "builds": true}
-{"run": "furb-gozero-s7", "step": 2, "id": "M023", "solved": false, "own": 82, "of": 88, "broke": 21, "stood": 1324, "builds": true}
-{"run": "furb-gozero-s7", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true}
-{"run": "furb-gozero-s7", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}
-{"run": "furb-gozero-s7", "step": 5, "id": "M004", "solved": false, "own": 61, "of": 62, "broke": 3, "stood": 2164, "builds": true}
-{"run": "pi-gozero-s7", "step": 1, "id": "M007.1", "solved": false, "own": 23, "of": 36, "broke": 5, "stood": 1819, "builds": true}
-{"run": "furb-gozero-s7", "step": 6, "id": "M003", "solved": false, "own": 156, "of": 162, "broke": 5, "stood": 2264, "builds": true}
-{"run": "furb-gozero-s7", "step": 7, "id": "M001", "solved": false, "own": 126, "of": 134, "broke": 115, "stood": 2398, "builds": true}
-{"run": "pi-gozero-s7", "step": 2, "id": "M023", "solved": false, "own": 82, "of": 88, "broke": 45, "stood": 1324, "builds": true}
-{"run": "furb-gozero-s7", "step": 8, "id": "M027", "solved": false, "own": 9, "of": 17, "broke": 122, "stood": 2341, "builds": true}
-{"run": "furb-gozero-s7", "step": 9, "id": "M026", "solved": false, "own": 19, "of": 19, "broke": 5, "stood": 2089, "builds": true}
-{"run": "pi-gozero-s7", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 27, "stood": 2043, "builds": true}
-{"run": "furb-gozero-s7", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}
-{"run": "pi-gozero-s7", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}
-{"run": "furb-gozero-s7", "step": 11, "id": "M020", "solved": false, "own": 63, "of": 63, "broke": 259, "stood": 1409, "builds": true}
-{"run": "pi-gozero-s7", "step": 5, "id": "M004", "solved": false, "own": 57, "of": 62, "broke": 15, "stood": 2164, "builds": true}
-{"run": "pi-gozero-s7", "step": 6, "id": "M003", "solved": false, "own": 151, "of": 162, "broke": 19, "stood": 2264, "builds": true}
-{"run": "pi-gozero-s7", "step": 7, "id": "M001", "solved": false, "own": 126, "of": 134, "broke": 115, "stood": 2398, "builds": true}
-{"run": "pi-gozero-s7", "step": 8, "id": "M027", "solved": false, "own": 9, "of": 17, "broke": 122, "stood": 2341, "builds": true}
-{"run": "pi-gozero-s7", "step": 9, "id": "M026", "solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}
-{"run": "pi-gozero-s7", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}
-{"run": "pi-gozero-s7", "step": 11, "id": "M020", "solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true}
-{"run": "furb-gozero-s8", "step": 1, "id": "M007.1", "solved": false, "own": 23, "of": 36, "broke": 5, "stood": 1819, "builds": true}
-{"run": "furb-gozero-s8", "step": 2, "id": "M023", "solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true}
-{"run": "pi-gozero-s8", "step": 1, "id": "M007.1", "solved": false, "own": 23, "of": 36, "broke": 5, "stood": 1819, "builds": true}
-{"run": "furb-gozero-s8", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 21, "stood": 2043, "builds": true}
-{"run": "pi-navidrome-s4", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}
-{"run": "pi-ripgrep-s1", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}
-{"run": "furb-ripgrep-s1", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}
-{"run": "pi-navidrome-s4", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}
-{"run": "furb-ripgrep-s1", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}
-{"run": "pi-ripgrep-s1", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}
-{"run": "pi-navidrome-s4", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}
-{"run": "furb-ripgrep-s1", "step": 3, "id": "milestone_seed_119407d_1_sub-01", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1071, "builds": true}
-{"run": "pi-ripgrep-s1", "step": 3, "id": "milestone_seed_119407d_1_sub-01", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1071, "builds": true}
-{"run": "pi-navidrome-s4", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}
-{"run": "furb-ripgrep-s1", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}
-{"run": "pi-ripgrep-s1", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}
-{"run": "pi-navidrome-s4", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 175, "of": 185, "broke": 0, "stood": 910, "builds": true}
-{"run": "furb-ripgrep-s1", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}
-{"run": "pi-ripgrep-s1", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}
-{"run": "pi-navidrome-s4", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 92, "of": 95, "broke": 0, "stood": 1957, "builds": true}
-{"run": "furb-ripgrep-s1", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}
-{"run": "pi-ripgrep-s1", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}
-{"run": "pi-navidrome-s4", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 68, "of": 83, "broke": 0, "stood": 1150, "builds": true}
-{"run": "furb-ripgrep-s1", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}
-{"run": "pi-navidrome-s4", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 73, "of": 93, "broke": 9, "stood": 1543, "builds": true}
-{"run": "furb-ripgrep-s1", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}
-{"run": "pi-ripgrep-s1", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}
-{"run": "pi-navidrome-s4", "step": 9, "id": "milestone_004", "solved": false, "own": 4, "of": 4, "broke": 56, "stood": 1222, "builds": true}
-{"run": "furb-ripgrep-s1", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}
-{"run": "pi-ripgrep-s1", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}
-{"run": "furb-ripgrep-s1", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}
-{"run": "pi-ripgrep-s1", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}
-{"run": "furb-ripgrep-s1", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}
-{"run": "pi-ripgrep-s1", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}
-{"run": "pi-ripgrep-s1", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}
-{"run": "furb-ripgrep-s2", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}
-{"run": "pi-ripgrep-s2", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}
-{"run": "furb-ripgrep-s2", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}
-{"run": "furb-ripgrep-s2", "step": 3, "id": "milestone_seed_119407d_1_sub-01", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1071, "builds": true}
-{"run": "furb-ripgrep-s2", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}
-{"run": "furb-ripgrep-s2", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}
-{"run": "pi-ripgrep-s2", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}
-{"run": "furb-ripgrep-s2", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}
-{"run": "pi-ripgrep-s2", "step": 3, "id": "milestone_seed_119407d_1_sub-01", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1071, "builds": true}
-{"run": "pi-ripgrep-s2", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}
-{"run": "furb-ripgrep-s2", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}
-{"run": "furb-ripgrep-s2", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}
-{"run": "pi-ripgrep-s2", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}
-{"run": "furb-ripgrep-s2", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}
-{"run": "pi-ripgrep-s2", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}
-{"run": "furb-ripgrep-s2", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}
-{"run": "furb-ripgrep-s2", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}
-{"run": "pi-ripgrep-s2", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}
-{"run": "pi-ripgrep-s2", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}
-{"run": "pi-ripgrep-s2", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}
-{"run": "pi-ripgrep-s2", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}
-{"run": "pi-ripgrep-s2", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}
-{"run": "pi-gozero-s8", "step": 2, "id": "M023", "solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true}
-{"run": "furb-gozero-s8", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}
-{"run": "furb-gozero-s8", "step": 5, "id": "M004", "solved": false, "own": 61, "of": 62, "broke": 0, "stood": 2164, "builds": true}
-{"run": "pi-gozero-s8", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 21, "stood": 2043, "builds": true}
-{"run": "furb-gozero-s8", "step": 6, "id": "M003", "solved": false, "own": 151, "of": 162, "broke": 5, "stood": 2264, "builds": true}
-{"run": "pi-gozero-s8", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}
-{"run": "pi-gozero-s8", "step": 5, "id": "M004", "solved": false, "own": 61, "of": 62, "broke": 3, "stood": 2164, "builds": true}
-{"run": "furb-gozero-s8", "step": 7, "id": "M001", "solved": false, "own": 126, "of": 134, "broke": 115, "stood": 2398, "builds": true}
-{"run": "furb-gozero-s8", "step": 8, "id": "M027", "solved": false, "own": 9, "of": 17, "broke": 122, "stood": 2341, "builds": true}
-{"run": "pi-gozero-s8", "step": 6, "id": "M003", "solved": false, "own": 154, "of": 162, "broke": 5, "stood": 2264, "builds": true}
-{"run": "furb-gozero-s8", "step": 9, "id": "M026", "solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}
-{"run": "pi-gozero-s8", "step": 7, "id": "M001", "solved": false, "own": 126, "of": 134, "broke": 147, "stood": 2398, "builds": true}
-{"run": "furb-gozero-s8", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}
-{"run": "pi-gozero-s8", "step": 8, "id": "M027", "solved": false, "own": 9, "of": 17, "broke": 122, "stood": 2341, "builds": true}
-{"run": "pi-gozero-s8", "step": 9, "id": "M026", "solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}
-{"run": "pi-gozero-s8", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}
-{"run": "furb-gozero-s8", "step": 11, "id": "M020", "solved": false, "own": 63, "of": 63, "broke": 263, "stood": 1409, "builds": true}
-{"run": "pi-gozero-s8", "step": 11, "id": "M020", "solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true}
-{"run": "pi-gozero-s7", "step": 1, "id": "M007.1", "swept": {"solved": false, "own": 23, "of": 36, "broke": 5, "stood": 1819, "builds": true}}
-{"run": "furb-gozero-s7", "step": 1, "id": "M007.1", "swept": {"solved": false, "own": 23, "of": 36, "broke": 5, "stood": 1819, "builds": true}}
-{"run": "pi-gozero-s7", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 22, "stood": 1324, "builds": true}}
-{"run": "furb-gozero-s7", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true}}
-{"run": "furb-gozero-s7", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 52, "stood": 2043, "builds": true}}
-{"run": "pi-gozero-s7", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true}}
-{"run": "furb-gozero-s7", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
-{"run": "pi-gozero-s7", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
-{"run": "pi-gozero-s7", "step": 5, "id": "M004", "swept": {"solved": false, "own": 57, "of": 62, "broke": 17, "stood": 2164, "builds": true}}
-{"run": "furb-gozero-s7", "step": 5, "id": "M004", "swept": {"solved": false, "own": 61, "of": 62, "broke": 0, "stood": 2164, "builds": true}}
-{"run": "pi-gozero-s7", "step": 6, "id": "M003", "swept": {"solved": false, "own": 152, "of": 162, "broke": 13, "stood": 2264, "builds": true}}
-{"run": "furb-gozero-s7", "step": 6, "id": "M003", "swept": {"solved": false, "own": 152, "of": 162, "broke": 5, "stood": 2264, "builds": true}}
-{"run": "pi-gozero-s7", "step": 7, "id": "M001", "swept": {"solved": false, "own": 126, "of": 134, "broke": 115, "stood": 2398, "builds": true}}
-{"run": "furb-gozero-s7", "step": 7, "id": "M001", "swept": {"solved": false, "own": 126, "of": 134, "broke": 115, "stood": 2398, "builds": true}}
-{"run": "pi-gozero-s7", "step": 8, "id": "M027", "swept": {"solved": false, "own": 9, "of": 17, "broke": 122, "stood": 2341, "builds": true}}
-{"run": "furb-gozero-s7", "step": 8, "id": "M027", "swept": {"solved": false, "own": 9, "of": 17, "broke": 122, "stood": 2341, "builds": true}}
-{"run": "pi-gozero-s7", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
-{"run": "furb-gozero-s7", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
-{"run": "pi-gozero-s7", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}}
-{"run": "furb-gozero-s7", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}}
-{"run": "pi-gozero-s7", "step": 11, "id": "M020", "swept": {"solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true}}
-{"run": "furb-gozero-s7", "step": 11, "id": "M020", "swept": {"solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true}}
-{"run": "pi-navidrome-s2", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
-{"run": "furb-navidrome-s2", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
-{"run": "pi-navidrome-s2", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
-{"run": "furb-navidrome-s2", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
-{"run": "pi-navidrome-s2", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
-{"run": "furb-navidrome-s2", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
-{"run": "pi-navidrome-s2", "step": 4, "id": "milestone_001", "swept": {"solved": false, "own": 97, "of": 97, "broke": 32, "stood": 2156, "builds": true}}
-{"run": "furb-navidrome-s2", "step": 4, "id": "milestone_001", "swept": {"solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}}
-{"run": "pi-navidrome-s2", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": false, "own": 180, "of": 185, "broke": 0, "stood": 910, "builds": true}}
-{"run": "furb-navidrome-s2", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": false, "own": 181, "of": 185, "broke": 0, "stood": 910, "builds": true}}
-{"run": "pi-navidrome-s2", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 92, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
-{"run": "furb-navidrome-s2", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 93, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
-{"run": "pi-navidrome-s2", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 82, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
-{"run": "pi-navidrome-s2", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 57, "of": 93, "broke": 4, "stood": 1543, "builds": true}}
-{"run": "pi-navidrome-s2", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 36, "stood": 1222, "builds": true}}
-{"run": "furb-navidrome-s2", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 69, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
-{"run": "pi-gozero-s8", "step": 1, "id": "M007.1", "swept": {"solved": false, "own": 23, "of": 36, "broke": 5, "stood": 1819, "builds": true}}
-{"run": "furb-navidrome-s2", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 49, "of": 93, "broke": 0, "stood": 1543, "builds": true}}
-{"run": "pi-gozero-s8", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 18, "stood": 1324, "builds": true}}
-{"run": "furb-navidrome-s2", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 44, "stood": 1222, "builds": true}}
-{"run": "pi-gozero-s8", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 21, "stood": 2043, "builds": true}}
-{"run": "furb-navidrome-s1", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
-{"run": "pi-gozero-s8", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
-{"run": "furb-navidrome-s1", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
-{"run": "pi-gozero-s8", "step": 5, "id": "M004", "swept": {"solved": false, "own": 61, "of": 62, "broke": 9, "stood": 2164, "builds": true}}
-{"run": "furb-navidrome-s1", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
-{"run": "pi-gozero-s8", "step": 6, "id": "M003", "swept": {"solved": false, "own": 153, "of": 162, "broke": 11, "stood": 2264, "builds": true}}
-{"run": "furb-navidrome-s1", "step": 4, "id": "milestone_001", "swept": {"solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}}
-{"run": "pi-gozero-s8", "step": 7, "id": "M001", "swept": {"solved": false, "own": 126, "of": 134, "broke": 120, "stood": 2398, "builds": true}}
-{"run": "furb-navidrome-s1", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": false, "own": 174, "of": 185, "broke": 0, "stood": 910, "builds": true}}
-{"run": "pi-gozero-s8", "step": 8, "id": "M027", "swept": {"solved": false, "own": 9, "of": 17, "broke": 122, "stood": 2341, "builds": true}}
-{"run": "furb-navidrome-s1", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 93, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
-{"run": "pi-navidrome-s4", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
-{"run": "furb-navidrome-s1", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 67, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
-{"run": "pi-gozero-s8", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
-{"run": "furb-navidrome-s1", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 56, "of": 93, "broke": 4, "stood": 1543, "builds": true}}
-{"run": "pi-gozero-s8", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}}
-{"run": "furb-navidrome-s1", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 37, "stood": 1222, "builds": true}}
-{"run": "pi-navidrome-s4", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
-{"run": "furb-gozero-s8", "step": 1, "id": "M007.1", "swept": {"solved": false, "own": 23, "of": 36, "broke": 5, "stood": 1819, "builds": true}}
-{"run": "pi-gozero-s8", "step": 11, "id": "M020", "swept": {"solved": false, "own": 63, "of": 63, "broke": 115, "stood": 1409, "builds": true}}
-{"run": "furb-gozero-s8", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true}}
-{"run": "pi-navidrome-s4", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
-{"run": "furb-gozero-s8", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 27, "stood": 2043, "builds": true}}
-{"run": "pi-navidrome-s4", "step": 4, "id": "milestone_001", "swept": {"solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}}
-{"run": "furb-gozero-s8", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
-{"run": "pi-navidrome-s4", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": false, "own": 175, "of": 185, "broke": 0, "stood": 910, "builds": true}}
-{"run": "furb-gozero-s8", "step": 5, "id": "M004", "swept": {"solved": false, "own": 60, "of": 62, "broke": 6, "stood": 2164, "builds": true}}
-{"run": "pi-navidrome-s4", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 92, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
-{"run": "furb-gozero-s8", "step": 6, "id": "M003", "swept": {"solved": false, "own": 155, "of": 162, "broke": 11, "stood": 2264, "builds": true}}
-{"run": "pi-navidrome-s4", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 68, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
-{"run": "furb-gozero-s8", "step": 7, "id": "M001", "swept": {"solved": false, "own": 126, "of": 134, "broke": 123, "stood": 2398, "builds": true}}
-{"run": "pi-navidrome-s4", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 73, "of": 93, "broke": 5, "stood": 1543, "builds": true}}
-{"run": "furb-gozero-s8", "step": 8, "id": "M027", "swept": {"solved": false, "own": 9, "of": 17, "broke": 122, "stood": 2341, "builds": true}}
-{"run": "pi-navidrome-s4", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 20, "stood": 1222, "builds": true}}
-{"run": "furb-gozero-s8", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
-{"run": "pi-ripgrep-s1", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
-{"run": "furb-gozero-s8", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}}
-{"run": "pi-ripgrep-s1", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
-{"run": "furb-gozero-s8", "step": 11, "id": "M020", "swept": {"solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true}}
-{"run": "pi-ripgrep-s1", "step": 3, "id": "milestone_seed_119407d_1_sub-01", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1071, "builds": true}}
-{"run": "furb-ripgrep-s1", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
-{"run": "pi-ripgrep-s1", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
-{"run": "furb-ripgrep-s1", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
-{"run": "pi-ripgrep-s1", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
-{"run": "furb-ripgrep-s1", "step": 3, "id": "milestone_seed_119407d_1_sub-01", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1071, "builds": true}}
-{"run": "pi-ripgrep-s1", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
-{"run": "furb-ripgrep-s1", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
-{"run": "pi-ripgrep-s1", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
-{"run": "furb-ripgrep-s1", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
-{"run": "pi-ripgrep-s1", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "swept": {"solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}}
-{"run": "furb-ripgrep-s1", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
-{"run": "pi-ripgrep-s1", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
-{"run": "furb-ripgrep-s1", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
-{"run": "pi-ripgrep-s1", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}}
-{"run": "furb-ripgrep-s1", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "swept": {"solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}}
-{"run": "pi-ripgrep-s1", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}}
-{"run": "furb-ripgrep-s1", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
-{"run": "pi-ripgrep-s2", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
-{"run": "furb-ripgrep-s1", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}}
-{"run": "pi-ripgrep-s2", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
-{"run": "furb-ripgrep-s1", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}}
-{"run": "pi-ripgrep-s2", "step": 3, "id": "milestone_seed_119407d_1_sub-01", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1071, "builds": true}}
-{"run": "furb-ripgrep-s2", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
-{"run": "pi-ripgrep-s2", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
-{"run": "furb-ripgrep-s2", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
-{"run": "pi-ripgrep-s2", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
-{"run": "furb-ripgrep-s2", "step": 3, "id": "milestone_seed_119407d_1_sub-01", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1071, "builds": true}}
-{"run": "pi-ripgrep-s2", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
-{"run": "furb-ripgrep-s2", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
-{"run": "pi-ripgrep-s2", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
-{"run": "furb-ripgrep-s2", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
-{"run": "pi-ripgrep-s2", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "swept": {"solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}}
-{"run": "furb-ripgrep-s2", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
-{"run": "pi-ripgrep-s2", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
-{"run": "furb-ripgrep-s2", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
-{"run": "pi-ripgrep-s2", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}}
-{"run": "furb-ripgrep-s2", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "swept": {"solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}}
-{"run": "pi-ripgrep-s2", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}}
-{"run": "furb-ripgrep-s2", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
-{"run": "furb-ripgrep-s2", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}}
-{"run": "furb-ripgrep-s2", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}}
 {"run": "furb-ripgrep-s3", "t": 1798531104, "harness": "furb", "repo": "ripgrep", "model": "sonnet", "label": "0ee7b7f56-600k", "version": "furb 0.5.0", "step": 1, "of": 11, "id": "maintenance_fixes_1_sub-01", "s": 73.5, "calls": 5, "input": 163238, "cached": 117368, "output": 8438, "usd": 0.2107918, "context": 45854, "packs": 0, "total": {"calls": 5, "input": 163238, "cached": 117368, "output": 8438, "usd": 0.2107918, "first_input": 11191, "most_input": 45854}}
 {"run": "pi-ripgrep-s3", "t": 1798531125, "harness": "pi", "repo": "ripgrep", "model": "sonnet", "label": "0ee7b7f56-250k", "version": "1.10.0", "step": 1, "of": 11, "id": "maintenance_fixes_1_sub-01", "s": 95.2, "calls": 9, "input": 349639, "cached": 298418, "output": 10477, "usd": 0.2626643, "context": 51205, "packs": 0, "total": {"calls": 9, "input": 349639, "cached": 298418, "output": 10477, "usd": 0.2626643, "first_input": 5729, "most_input": 51205}}
 {"run": "pi-navidrome-s5", "t": 1798531169, "harness": "pi", "repo": "navidrome", "model": "sonnet", "label": "0ee7b7f56-250k", "version": "1.10.0", "step": 1, "of": 9, "id": "milestone_007", "s": 82.3, "calls": 7, "input": 195653, "cached": 159645, "output": 5875, "usd": 0.1647345, "context": 38062, "packs": 0, "total": {"calls": 7, "input": 195653, "cached": 159645, "output": 5875, "usd": 0.1647345, "first_input": 5141, "most_input": 38062}}
@@ -494,3 +246,409 @@
 {"run": "furb-gozero-s10", "t": 1798541800, "harness": "furb", "repo": "gozero", "model": "sonnet", "label": "0ee7b7f56-600k", "version": "furb 0.5.0", "step": 9, "of": 11, "id": "M026", "s": 93.7, "calls": 4, "input": 1458368, "cached": 1445730, "output": 4700, "usd": 0.223168, "context": 368758, "packs": 0, "total": {"calls": 56, "input": 12545534, "cached": 12184356, "output": 112152, "usd": 3.2429006, "first_input": 12115, "most_input": 368758}}
 {"run": "furb-gozero-s10", "t": 1798541880, "harness": "furb", "repo": "gozero", "model": "sonnet", "label": "0ee7b7f56-600k", "version": "furb 0.5.0", "step": 10, "of": 11, "id": "M021", "s": 71.5, "calls": 3, "input": 1134213, "cached": 1118872, "output": 6159, "usd": 0.2118297, "context": 384087, "packs": 0, "total": {"calls": 59, "input": 13679747, "cached": 13303228, "output": 118311, "usd": 3.4547303, "first_input": 12115, "most_input": 384087}}
 {"run": "furb-gozero-s10", "t": 1798542019, "harness": "furb", "repo": "gozero", "model": "sonnet", "label": "0ee7b7f56-600k", "version": "furb 0.5.0", "step": 11, "of": 11, "id": "M020", "s": 131.1, "calls": 9, "input": 3724873, "cached": 3685524, "output": 7590, "usd": 0.5428249, "context": 423400, "packs": 0, "total": {"calls": 68, "input": 17404620, "cached": 16988752, "output": 125901, "usd": 3.9975552, "first_input": 12115, "most_input": 423400}}
+{"run": "furb-gozero-s10", "step": 2, "id": "M023", "solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s10", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true}}
+{"run": "furb-gozero-s10", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s10", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true}}
+{"run": "furb-gozero-s10", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s10", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
+{"run": "furb-gozero-s10", "step": 6, "id": "M003", "solved": false, "own": 152, "of": 162, "broke": 19, "stood": 2264, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s10", "step": 6, "id": "M003", "swept": {"solved": false, "own": 152, "of": 162, "broke": 19, "stood": 2264, "builds": true}}
+{"run": "furb-gozero-s10", "step": 9, "id": "M026", "solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s10", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
+{"run": "furb-gozero-s10", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s10", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}}
+{"run": "furb-gozero-s10", "step": 11, "id": "M020", "solved": false, "own": 63, "of": 63, "broke": 259, "stood": 1409, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s10", "step": 11, "id": "M020", "swept": {"solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true}}
+{"run": "furb-gozero-s7", "step": 2, "id": "M023", "solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s7", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true}}
+{"run": "furb-gozero-s7", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s7", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true}}
+{"run": "furb-gozero-s7", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s7", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
+{"run": "furb-gozero-s7", "step": 6, "id": "M003", "solved": false, "own": 161, "of": 162, "broke": 5, "stood": 2264, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s7", "step": 6, "id": "M003", "swept": {"solved": false, "own": 161, "of": 162, "broke": 5, "stood": 2264, "builds": true}}
+{"run": "furb-gozero-s7", "step": 9, "id": "M026", "solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s7", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
+{"run": "furb-gozero-s7", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s7", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}}
+{"run": "furb-gozero-s7", "step": 11, "id": "M020", "solved": false, "own": 62, "of": 63, "broke": 259, "stood": 1409, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s7", "step": 11, "id": "M020", "swept": {"solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true}}
+{"run": "furb-gozero-s8", "step": 2, "id": "M023", "solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s8", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 18, "stood": 1324, "builds": true}}
+{"run": "furb-gozero-s8", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s8", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true}}
+{"run": "furb-gozero-s8", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 27, "stood": 1275, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s8", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
+{"run": "furb-gozero-s8", "step": 6, "id": "M003", "solved": false, "own": 161, "of": 162, "broke": 5, "stood": 2264, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s8", "step": 6, "id": "M003", "swept": {"solved": false, "own": 161, "of": 162, "broke": 5, "stood": 2264, "builds": true}}
+{"run": "furb-gozero-s8", "step": 9, "id": "M026", "solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s8", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
+{"run": "furb-gozero-s8", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s8", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}}
+{"run": "furb-gozero-s8", "step": 11, "id": "M020", "solved": false, "own": 63, "of": 63, "broke": 259, "stood": 1409, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s8", "step": 11, "id": "M020", "swept": {"solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true}}
+{"run": "furb-gozero-s9", "step": 2, "id": "M023", "solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s9", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 18, "stood": 1324, "builds": true}}
+{"run": "furb-gozero-s9", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s9", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true}}
+{"run": "furb-gozero-s9", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s9", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
+{"run": "furb-gozero-s9", "step": 6, "id": "M003", "solved": false, "own": 161, "of": 162, "broke": 5, "stood": 2264, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s9", "step": 6, "id": "M003", "swept": {"solved": false, "own": 161, "of": 162, "broke": 5, "stood": 2264, "builds": true}}
+{"run": "furb-gozero-s9", "step": 9, "id": "M026", "solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s9", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
+{"run": "furb-gozero-s9", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s9", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}}
+{"run": "furb-gozero-s9", "step": 11, "id": "M020", "solved": false, "own": 63, "of": 63, "broke": 259, "stood": 1409, "builds": true, "sweeps": false}
+{"run": "furb-gozero-s9", "step": 11, "id": "M020", "swept": {"solved": false, "own": 63, "of": 63, "broke": 1, "stood": 1409, "builds": true}}
+{"run": "furb-navidrome-s1", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s1", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
+{"run": "furb-navidrome-s1", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s1", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
+{"run": "furb-navidrome-s1", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s1", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
+{"run": "furb-navidrome-s1", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s1", "step": 4, "id": "milestone_001", "swept": {"solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}}
+{"run": "furb-navidrome-s1", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 174, "of": 185, "broke": 0, "stood": 910, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s1", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": false, "own": 178, "of": 185, "broke": 0, "stood": 910, "builds": true}}
+{"run": "furb-navidrome-s1", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 93, "of": 95, "broke": 0, "stood": 1957, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s1", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 93, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
+{"run": "furb-navidrome-s1", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 67, "of": 83, "broke": 0, "stood": 1150, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s1", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 67, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
+{"run": "furb-navidrome-s1", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 56, "of": 93, "broke": 8, "stood": 1543, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s1", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 56, "of": 93, "broke": 8, "stood": 1543, "builds": true}}
+{"run": "furb-navidrome-s1", "step": 9, "id": "milestone_004", "solved": false, "own": 4, "of": 4, "broke": 37, "stood": 1222, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s1", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 37, "stood": 1222, "builds": true}}
+{"run": "furb-navidrome-s2", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s2", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
+{"run": "furb-navidrome-s2", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s2", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
+{"run": "furb-navidrome-s2", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s2", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
+{"run": "furb-navidrome-s2", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s2", "step": 4, "id": "milestone_001", "swept": {"solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}}
+{"run": "furb-navidrome-s2", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 181, "of": 185, "broke": 0, "stood": 910, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s2", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": true, "own": 185, "of": 185, "broke": 0, "stood": 910, "builds": true}}
+{"run": "furb-navidrome-s2", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 0, "of": 95, "broke": 1314, "stood": 1957, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s2", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 93, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
+{"run": "furb-navidrome-s2", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 0, "of": 83, "broke": 507, "stood": 1150, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s2", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 69, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
+{"run": "furb-navidrome-s2", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 49, "of": 93, "broke": 903, "stood": 1543, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s2", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 49, "of": 93, "broke": 0, "stood": 1543, "builds": true}}
+{"run": "furb-navidrome-s2", "step": 9, "id": "milestone_004", "solved": false, "own": 0, "of": 4, "broke": 530, "stood": 1222, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s2", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 44, "stood": 1222, "builds": true}}
+{"run": "furb-navidrome-s3", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s3", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
+{"run": "furb-navidrome-s3", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s3", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
+{"run": "furb-navidrome-s3", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s3", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
+{"run": "furb-navidrome-s3", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s3", "step": 4, "id": "milestone_001", "swept": {"solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}}
+{"run": "furb-navidrome-s3", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 174, "of": 185, "broke": 0, "stood": 910, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s3", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": false, "own": 178, "of": 185, "broke": 0, "stood": 910, "builds": true}}
+{"run": "furb-navidrome-s3", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 0, "of": 95, "broke": 1314, "stood": 1957, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s3", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 89, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
+{"run": "furb-navidrome-s3", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 0, "of": 83, "broke": 507, "stood": 1150, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s3", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 67, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
+{"run": "furb-navidrome-s3", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 53, "of": 93, "broke": 903, "stood": 1543, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s3", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 53, "of": 93, "broke": 5, "stood": 1543, "builds": true}}
+{"run": "furb-navidrome-s3", "step": 9, "id": "milestone_004", "solved": false, "own": 0, "of": 4, "broke": 526, "stood": 1222, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s3", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 40, "stood": 1222, "builds": true}}
+{"run": "furb-navidrome-s4", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s4", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
+{"run": "furb-navidrome-s4", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s4", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
+{"run": "furb-navidrome-s4", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s4", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
+{"run": "furb-navidrome-s4", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s4", "step": 4, "id": "milestone_001", "swept": {"solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}}
+{"run": "furb-navidrome-s4", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 178, "of": 185, "broke": 0, "stood": 910, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s4", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": false, "own": 174, "of": 185, "broke": 0, "stood": 910, "builds": true}}
+{"run": "furb-navidrome-s4", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 93, "of": 95, "broke": 0, "stood": 1957, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s4", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 93, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
+{"run": "furb-navidrome-s4", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 67, "of": 83, "broke": 0, "stood": 1150, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s4", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 67, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
+{"run": "furb-navidrome-s4", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 52, "of": 93, "broke": 9, "stood": 1543, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s4", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 52, "of": 93, "broke": 5, "stood": 1543, "builds": true}}
+{"run": "furb-navidrome-s4", "step": 9, "id": "milestone_004", "solved": false, "own": 4, "of": 4, "broke": 41, "stood": 1222, "builds": true, "sweeps": false}
+{"run": "furb-navidrome-s4", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 41, "stood": 1222, "builds": true}}
+{"run": "furb-ripgrep-s1", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s1", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
+{"run": "furb-ripgrep-s1", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s1", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
+{"run": "furb-ripgrep-s1", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s1", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
+{"run": "furb-ripgrep-s1", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s1", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
+{"run": "furb-ripgrep-s1", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s1", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
+{"run": "furb-ripgrep-s1", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s1", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "furb-ripgrep-s1", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "swept": {"solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}}
+{"run": "furb-ripgrep-s1", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s1", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "furb-ripgrep-s1", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s1", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}}
+{"run": "furb-ripgrep-s1", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s1", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}}
+{"run": "furb-ripgrep-s2", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s2", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
+{"run": "furb-ripgrep-s2", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s2", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
+{"run": "furb-ripgrep-s2", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s2", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
+{"run": "furb-ripgrep-s2", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s2", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
+{"run": "furb-ripgrep-s2", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s2", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
+{"run": "furb-ripgrep-s2", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s2", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "furb-ripgrep-s2", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s2", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "furb-ripgrep-s2", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s2", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}}
+{"run": "furb-ripgrep-s2", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s2", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}}
+{"run": "furb-ripgrep-s3", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s3", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
+{"run": "furb-ripgrep-s3", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s3", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
+{"run": "furb-ripgrep-s3", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s3", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
+{"run": "furb-ripgrep-s3", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s3", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
+{"run": "furb-ripgrep-s3", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s3", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
+{"run": "furb-ripgrep-s3", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 6, "of": 8, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s3", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 6, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "furb-ripgrep-s3", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "swept": {"solved": false, "own": 0, "of": 0, "broke": 3, "stood": 1096, "builds": true}}
+{"run": "furb-ripgrep-s3", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s3", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "furb-ripgrep-s3", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 2, "stood": 1090, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s3", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 2, "stood": 1090, "builds": true}}
+{"run": "furb-ripgrep-s3", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s3", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}}
+{"run": "furb-ripgrep-s4", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s4", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
+{"run": "furb-ripgrep-s4", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s4", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
+{"run": "furb-ripgrep-s4", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s4", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
+{"run": "furb-ripgrep-s4", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s4", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
+{"run": "furb-ripgrep-s4", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s4", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
+{"run": "furb-ripgrep-s4", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 6, "of": 8, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s4", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 6, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "furb-ripgrep-s4", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "swept": {"solved": false, "own": 0, "of": 0, "broke": 3, "stood": 1096, "builds": true}}
+{"run": "furb-ripgrep-s4", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s4", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "furb-ripgrep-s4", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 2, "stood": 1090, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s4", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 2, "stood": 1090, "builds": true}}
+{"run": "furb-ripgrep-s4", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true, "sweeps": false}
+{"run": "furb-ripgrep-s4", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}}
+{"run": "pi-gozero-s10", "step": 2, "id": "M023", "solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s10", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true}}
+{"run": "pi-gozero-s10", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s10", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true}}
+{"run": "pi-gozero-s10", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s10", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
+{"run": "pi-gozero-s10", "step": 6, "id": "M003", "solved": false, "own": 161, "of": 162, "broke": 5, "stood": 2264, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s10", "step": 6, "id": "M003", "swept": {"solved": false, "own": 161, "of": 162, "broke": 6, "stood": 2264, "builds": true}}
+{"run": "pi-gozero-s10", "step": 9, "id": "M026", "solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s10", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
+{"run": "pi-gozero-s10", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s10", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}}
+{"run": "pi-gozero-s10", "step": 11, "id": "M020", "solved": false, "own": 63, "of": 63, "broke": 259, "stood": 1409, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s10", "step": 11, "id": "M020", "swept": {"solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true}}
+{"run": "pi-gozero-s7", "step": 2, "id": "M023", "solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s7", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true}}
+{"run": "pi-gozero-s7", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s7", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true}}
+{"run": "pi-gozero-s7", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s7", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
+{"run": "pi-gozero-s7", "step": 6, "id": "M003", "solved": false, "own": 152, "of": 162, "broke": 13, "stood": 2264, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s7", "step": 6, "id": "M003", "swept": {"solved": false, "own": 152, "of": 162, "broke": 13, "stood": 2264, "builds": true}}
+{"run": "pi-gozero-s7", "step": 9, "id": "M026", "solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s7", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
+{"run": "pi-gozero-s7", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s7", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}}
+{"run": "pi-gozero-s7", "step": 11, "id": "M020", "solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s7", "step": 11, "id": "M020", "swept": {"solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true}}
+{"run": "pi-gozero-s8", "step": 2, "id": "M023", "solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s8", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true}}
+{"run": "pi-gozero-s8", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s8", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true}}
+{"run": "pi-gozero-s8", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s8", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
+{"run": "pi-gozero-s8", "step": 6, "id": "M003", "solved": false, "own": 161, "of": 162, "broke": 5, "stood": 2264, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s8", "step": 6, "id": "M003", "swept": {"solved": false, "own": 161, "of": 162, "broke": 5, "stood": 2264, "builds": true}}
+{"run": "pi-gozero-s8", "step": 9, "id": "M026", "solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s8", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
+{"run": "pi-gozero-s8", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s8", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 27, "stood": 1304, "builds": true}}
+{"run": "pi-gozero-s8", "step": 11, "id": "M020", "solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s8", "step": 11, "id": "M020", "swept": {"solved": false, "own": 63, "of": 63, "broke": 115, "stood": 1409, "builds": true}}
+{"run": "pi-gozero-s9", "step": 2, "id": "M023", "solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s9", "step": 2, "id": "M023", "swept": {"solved": false, "own": 83, "of": 88, "broke": 17, "stood": 1324, "builds": true}}
+{"run": "pi-gozero-s9", "step": 3, "id": "M005", "solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s9", "step": 3, "id": "M005", "swept": {"solved": false, "own": 21, "of": 22, "broke": 18, "stood": 2043, "builds": true}}
+{"run": "pi-gozero-s9", "step": 4, "id": "M017", "solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s9", "step": 4, "id": "M017", "swept": {"solved": false, "own": 14, "of": 14, "broke": 22, "stood": 1275, "builds": true}}
+{"run": "pi-gozero-s9", "step": 6, "id": "M003", "solved": false, "own": 161, "of": 162, "broke": 5, "stood": 2264, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s9", "step": 6, "id": "M003", "swept": {"solved": false, "own": 161, "of": 162, "broke": 5, "stood": 2264, "builds": true}}
+{"run": "pi-gozero-s9", "step": 9, "id": "M026", "solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s9", "step": 9, "id": "M026", "swept": {"solved": true, "own": 19, "of": 19, "broke": 0, "stood": 2089, "builds": true}}
+{"run": "pi-gozero-s9", "step": 10, "id": "M021", "solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s9", "step": 10, "id": "M021", "swept": {"solved": false, "own": 20, "of": 20, "broke": 22, "stood": 1304, "builds": true}}
+{"run": "pi-gozero-s9", "step": 11, "id": "M020", "solved": false, "own": 63, "of": 63, "broke": 259, "stood": 1409, "builds": true, "sweeps": false}
+{"run": "pi-gozero-s9", "step": 11, "id": "M020", "swept": {"solved": true, "own": 63, "of": 63, "broke": 0, "stood": 1409, "builds": true}}
+{"run": "pi-navidrome-s2", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s2", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
+{"run": "pi-navidrome-s2", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s2", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
+{"run": "pi-navidrome-s2", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s2", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
+{"run": "pi-navidrome-s2", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s2", "step": 4, "id": "milestone_001", "swept": {"solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}}
+{"run": "pi-navidrome-s2", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 180, "of": 185, "broke": 0, "stood": 910, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s2", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": false, "own": 180, "of": 185, "broke": 0, "stood": 910, "builds": true}}
+{"run": "pi-navidrome-s2", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 92, "of": 95, "broke": 0, "stood": 1957, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s2", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 92, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
+{"run": "pi-navidrome-s2", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 82, "of": 83, "broke": 0, "stood": 1150, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s2", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 82, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
+{"run": "pi-navidrome-s2", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 57, "of": 93, "broke": 8, "stood": 1543, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s2", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 57, "of": 93, "broke": 8, "stood": 1543, "builds": true}}
+{"run": "pi-navidrome-s2", "step": 9, "id": "milestone_004", "solved": false, "own": 4, "of": 4, "broke": 36, "stood": 1222, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s2", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 36, "stood": 1222, "builds": true}}
+{"run": "pi-navidrome-s4", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s4", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
+{"run": "pi-navidrome-s4", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s4", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
+{"run": "pi-navidrome-s4", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s4", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
+{"run": "pi-navidrome-s4", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s4", "step": 4, "id": "milestone_001", "swept": {"solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}}
+{"run": "pi-navidrome-s4", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 179, "of": 185, "broke": 0, "stood": 910, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s4", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": false, "own": 179, "of": 185, "broke": 0, "stood": 910, "builds": true}}
+{"run": "pi-navidrome-s4", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 92, "of": 95, "broke": 0, "stood": 1957, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s4", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 92, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
+{"run": "pi-navidrome-s4", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 68, "of": 83, "broke": 0, "stood": 1150, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s4", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 68, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
+{"run": "pi-navidrome-s4", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 73, "of": 93, "broke": 9, "stood": 1543, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s4", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 73, "of": 93, "broke": 5, "stood": 1543, "builds": true}}
+{"run": "pi-navidrome-s4", "step": 9, "id": "milestone_004", "solved": false, "own": 4, "of": 4, "broke": 20, "stood": 1222, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s4", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 20, "stood": 1222, "builds": true}}
+{"run": "pi-navidrome-s5", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s5", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
+{"run": "pi-navidrome-s5", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s5", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
+{"run": "pi-navidrome-s5", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s5", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
+{"run": "pi-navidrome-s5", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s5", "step": 4, "id": "milestone_001", "swept": {"solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}}
+{"run": "pi-navidrome-s5", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 178, "of": 185, "broke": 0, "stood": 910, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s5", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": false, "own": 174, "of": 185, "broke": 0, "stood": 910, "builds": true}}
+{"run": "pi-navidrome-s5", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 92, "of": 95, "broke": 0, "stood": 1957, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s5", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 92, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
+{"run": "pi-navidrome-s5", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 62, "of": 83, "broke": 0, "stood": 1150, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s5", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 62, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
+{"run": "pi-navidrome-s5", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 57, "of": 93, "broke": 10, "stood": 1543, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s5", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 57, "of": 93, "broke": 10, "stood": 1543, "builds": true}}
+{"run": "pi-navidrome-s5", "step": 9, "id": "milestone_004", "solved": false, "own": 4, "of": 4, "broke": 36, "stood": 1222, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s5", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 36, "stood": 1222, "builds": true}}
+{"run": "pi-navidrome-s6", "step": 1, "id": "milestone_007", "solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s6", "step": 1, "id": "milestone_007", "swept": {"solved": false, "own": 7, "of": 9, "broke": 0, "stood": 1410, "builds": true}}
+{"run": "pi-navidrome-s6", "step": 2, "id": "milestone_006", "solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s6", "step": 2, "id": "milestone_006", "swept": {"solved": true, "own": 6, "of": 6, "broke": 0, "stood": 1063, "builds": true}}
+{"run": "pi-navidrome-s6", "step": 3, "id": "milestone_002", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s6", "step": 3, "id": "milestone_002", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1658, "builds": true}}
+{"run": "pi-navidrome-s6", "step": 4, "id": "milestone_001", "solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s6", "step": 4, "id": "milestone_001", "swept": {"solved": true, "own": 97, "of": 97, "broke": 0, "stood": 2156, "builds": true}}
+{"run": "pi-navidrome-s6", "step": 5, "id": "milestone_003_sub-01", "solved": false, "own": 179, "of": 185, "broke": 0, "stood": 910, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s6", "step": 5, "id": "milestone_003_sub-01", "swept": {"solved": false, "own": 175, "of": 185, "broke": 0, "stood": 910, "builds": true}}
+{"run": "pi-navidrome-s6", "step": 6, "id": "milestone_003_sub-02", "solved": false, "own": 89, "of": 95, "broke": 0, "stood": 1957, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s6", "step": 6, "id": "milestone_003_sub-02", "swept": {"solved": false, "own": 89, "of": 95, "broke": 0, "stood": 1957, "builds": true}}
+{"run": "pi-navidrome-s6", "step": 7, "id": "milestone_003_sub-03", "solved": false, "own": 67, "of": 83, "broke": 0, "stood": 1150, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s6", "step": 7, "id": "milestone_003_sub-03", "swept": {"solved": false, "own": 67, "of": 83, "broke": 0, "stood": 1150, "builds": true}}
+{"run": "pi-navidrome-s6", "step": 8, "id": "milestone_003_sub-04", "solved": false, "own": 52, "of": 93, "broke": 12, "stood": 1543, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s6", "step": 8, "id": "milestone_003_sub-04", "swept": {"solved": false, "own": 52, "of": 93, "broke": 8, "stood": 1543, "builds": true}}
+{"run": "pi-navidrome-s6", "step": 9, "id": "milestone_004", "solved": false, "own": 4, "of": 4, "broke": 45, "stood": 1222, "builds": true, "sweeps": false}
+{"run": "pi-navidrome-s6", "step": 9, "id": "milestone_004", "swept": {"solved": false, "own": 4, "of": 4, "broke": 45, "stood": 1222, "builds": true}}
+{"run": "pi-ripgrep-s1", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s1", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
+{"run": "pi-ripgrep-s1", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s1", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
+{"run": "pi-ripgrep-s1", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s1", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
+{"run": "pi-ripgrep-s1", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s1", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
+{"run": "pi-ripgrep-s1", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s1", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
+{"run": "pi-ripgrep-s1", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s1", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "pi-ripgrep-s1", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "swept": {"solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}}
+{"run": "pi-ripgrep-s1", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s1", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "pi-ripgrep-s1", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s1", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}}
+{"run": "pi-ripgrep-s1", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s1", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}}
+{"run": "pi-ripgrep-s2", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s2", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
+{"run": "pi-ripgrep-s2", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s2", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
+{"run": "pi-ripgrep-s2", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s2", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
+{"run": "pi-ripgrep-s2", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s2", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
+{"run": "pi-ripgrep-s2", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s2", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
+{"run": "pi-ripgrep-s2", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s2", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "pi-ripgrep-s2", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s2", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "pi-ripgrep-s2", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s2", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}}
+{"run": "pi-ripgrep-s2", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s2", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}}
+{"run": "pi-ripgrep-s3", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s3", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
+{"run": "pi-ripgrep-s3", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s3", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
+{"run": "pi-ripgrep-s3", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s3", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
+{"run": "pi-ripgrep-s3", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s3", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
+{"run": "pi-ripgrep-s3", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s3", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
+{"run": "pi-ripgrep-s3", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s3", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "pi-ripgrep-s3", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "swept": {"solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}}
+{"run": "pi-ripgrep-s3", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s3", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "pi-ripgrep-s3", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 2, "stood": 1090, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s3", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 2, "stood": 1090, "builds": true}}
+{"run": "pi-ripgrep-s3", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": false, "own": 0, "of": 0, "broke": 1, "stood": 1079, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s3", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": false, "own": 0, "of": 0, "broke": 1, "stood": 1079, "builds": true}}
+{"run": "pi-ripgrep-s4", "step": 1, "id": "maintenance_fixes_1_sub-01", "solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s4", "step": 1, "id": "maintenance_fixes_1_sub-01", "swept": {"solved": true, "own": 4, "of": 4, "broke": 0, "stood": 1084, "builds": true}}
+{"run": "pi-ripgrep-s4", "step": 2, "id": "maintenance_fixes_1_sub-02", "solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s4", "step": 2, "id": "maintenance_fixes_1_sub-02", "swept": {"solved": true, "own": 7, "of": 7, "broke": 0, "stood": 1083, "builds": true}}
+{"run": "pi-ripgrep-s4", "step": 4, "id": "milestone_seed_292bc54_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s4", "step": 4, "id": "milestone_seed_292bc54_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1071, "builds": true}}
+{"run": "pi-ripgrep-s4", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s4", "step": 5, "id": "milestone_seed_5f5da48_1_sub-01", "swept": {"solved": true, "own": 9, "of": 9, "broke": 0, "stood": 1073, "builds": true}}
+{"run": "pi-ripgrep-s4", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s4", "step": 6, "id": "milestone_seed_5f5da48_1_sub-02", "swept": {"solved": true, "own": 10, "of": 10, "broke": 0, "stood": 1091, "builds": true}}
+{"run": "pi-ripgrep-s4", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s4", "step": 7, "id": "milestone_seed_a6e0be3_1_sub-01", "swept": {"solved": false, "own": 7, "of": 8, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "pi-ripgrep-s4", "step": 8, "id": "milestone_seed_a6e0be3_1_sub-02", "swept": {"solved": false, "own": 0, "of": 0, "broke": 2, "stood": 1096, "builds": true}}
+{"run": "pi-ripgrep-s4", "step": 9, "id": "milestone_seed_2924d0c_1", "solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s4", "step": 9, "id": "milestone_seed_2924d0c_1", "swept": {"solved": true, "own": 1, "of": 1, "broke": 0, "stood": 1081, "builds": true}}
+{"run": "pi-ripgrep-s4", "step": 10, "id": "milestone_seed_8c6595c_1", "solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s4", "step": 10, "id": "milestone_seed_8c6595c_1", "swept": {"solved": false, "own": 2, "of": 2, "broke": 1, "stood": 1090, "builds": true}}
+{"run": "pi-ripgrep-s4", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true, "sweeps": false}
+{"run": "pi-ripgrep-s4", "step": 11, "id": "milestone_seed_119407d_1_sub-02", "swept": {"solved": true, "own": 0, "of": 0, "broke": 0, "stood": 1079, "builds": true}}

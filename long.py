@@ -26,7 +26,7 @@ The round of 28 December 2026, as it was written down before its first run:
 - A feature whose own end the judge refuses, or whose start it takes, judges nobody: `prove` finds these with no harness. Its dollars count, since it was worked on.
 - A turn that ended by a limit of the account or by the network is taken back and played again. Nothing else is, and each session counts, however it ends.
 - Its price is some 85 dollars at list price, by what go-zero had cost both on an older furb. Before it passes 110 a person is asked.
-- Repaired after it had begun, and nothing else of it: the first session of Pi on navidrome ended before its first request and cost nothing, since the Node 20 of that repository stood first in its PATH. Pi starts there on the Node of the two others since then, and its commands keep the 20.
+- Repaired after it had begun, and nothing else of it: two sessions of Pi on navidrome ended before their first request and cost nothing, since the Node 20 of that repository stood first in its PATH. Pi starts there on the Node of the two others since then, and its commands keep the 20.
   A judge whose tests take no processor for five minutes begins anew since then: one of ripgrep stood for an hour at a lock of the layer that runs x86 programs on a Mac, with no test at fault.
 - Counted a second time after its end, for both alike. The judge lays the work of a session over the known solution, so what a session wrote into a file of another name stands there twice, and nothing builds.
   `validate` of go-zero and a migration of navidrome ended six features of furb so. The benchmark wrote a step against this fault, docs/maintainers/residue-prune-spec.md of its judge, and has it off in its settings.
@@ -39,6 +39,12 @@ The second round, of 29 December 2026, as it was written down before its first r
 - First question: does furb save when both shorten above 250,000? `table furb@0ee7b7f56,pi@0ee7b7f56-250k`. Second: does it when neither does so early? `table furb@0ee7b7f56-600k,pi@0ee7b7f56`. Each is judged as the first question above, by the interval and by the features solved.
 - What the number alone does to each harness is told beside them, by its two arms, and decides nothing.
 - Its price is some 70 dollars at list price, and it stops before 75.
+- Judged on 30 December, both rounds alike: only machines of GitHub judge, since the images were made for them and a busy Mac had refused right work by its clock. They judge each feature of each session twice, and where the two differ a third decides. This rule was written when the first of these verdicts lay there already, and before any was counted by it.
+  A feature that got both verdicts on one commit has its known solution judged six times more, and judges nobody if that is refused once. That was added when M020 had got both, before any answer to it was known. Three features came to it, and none was refused.
+- A check of the numbers on 30 December found that the second count left its step on for the rest of its program, so most first verdicts of GitHub until then were made with it. None of these counts: each feature was judged twice anew for the first count, and each such verdict says `"sweeps": false`.
+- The first machines of GitHub lacked the program that reads the tests of Rust, and a judge that ran no test said `not solved`. Both were repaired on 29 December, and no verdict from before counts.
+- The count that stood in README.md from 29 December was made on the Mac and is replaced by this one: 21 of 46 for furb and 24 for Pi, and 24 and 22 with the step.
+- What Pi pays for a summary of its past is in no dollar here, since what lets it ask Claude keeps no log of that request. Its sessions with LONG_LIMIT=250000 made 11.
 """
 import concurrent.futures, csv, fcntl, importlib.util, json, math, os, pathlib, re, shutil, signal, statistics, subprocess, sys, threading, time
 
@@ -56,7 +62,7 @@ TRIES = {  # some tests of each, which hold before anybody worked
   "ripgrep": "cargo test -q --workspace --features pcre2", "gozero": "go build ./... && go test ./core/mapping/... ./core/breaker/... ./core/stores/sqlx/... ./rest/...",
   "navidrome": "go build -tags=netgo ./... && go test -tags=netgo ./core/... ./persistence/... ./plugins/... && cd ui && npx vitest run src/common src/utils",
 }
-bench.SPECS, PROOF = HERE / "requests", HERE / "proof.jsonl"
+bench.SPECS, PROOF = HERE / "requests", TOP / "proof.jsonl"  # what `prove` said of each feature, on the machines that judged the sessions
 place = lambda: HERE / "tries.jsonl" if bench.given["model"] == "known" or bench.given["label"] == "try" else TOP / "long.jsonl"  # a try stands in no table
 plain = bench.near
 
@@ -324,7 +330,7 @@ def prove(names=""):
 
 
 def judge(names="", only=""):
-  told = {(row["run"], row["step"]) for row in bench.lines(place()) if "solved" in row}
+  told = {(row["run"], row["step"]) for row in bench.lines(place()) if "solved" in row and "side" not in row}
   for row in steps():
     if (row["run"], row["step"]) in told or names and row["run"] not in names.split(",") or only and row["id"] != only: continue
     at = HERE / "kept" / row["run"]; got = verdict(row["repo"], row["id"], at, git(at, "rev-parse", "begun"), HERE / "verdicts" / row["run"] / row["id"])
@@ -343,6 +349,7 @@ def there(feature, names, counts="first,swept"):
   """What one machine does: each session as nobody judged it yet, so one of an older round shows whether the machine says the same."""
   repo, one = feature.split(":"); brought(repo, "base-offline", one); place().write_text("".join(json.dumps(row) + "\n" for row in steps())); lost = []
   for name in names.split(","):
+    if f"-{repo}" not in name: continue
     side = name.removesuffix(f"-{repo}")
     try:
       if side in ("end", "start"):  # as `prove`: a feature counts where its end is taken and its start refused
