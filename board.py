@@ -217,7 +217,7 @@ def main():
   most = lambda name: float(re.search(r"\[agent\][^\[]*?timeout_sec = ([\d.]+)", (all_[name] / "task.toml").read_text())[1])
   order = sorted(names or all_, key=lambda name: (all_[name].parent.parent.name, -most(name), name)); shares = [",".join(order[n::given.machines]) for n in range(min(given.machines, len(order)))]
   sh("gh", "workflow", "run", "board.yml", "-R", "uael/furb-bench", *[word for key, value in {"way": given.what, "shares": json.dumps(shares), "tries": given.tries, "beside": given.beside, "furb": given.furb, "bound": given.bound / len(shares)}.items() for word in ("-f", f"{key}={value}")], check=True); time.sleep(6)
-  print(sh("gh", "run", "list", "-R", "uael/furb-bench", "-w", "board.yml", "-L", "1", "--json", "databaseId", "--jq", ".[0].databaseId").stdout.strip())
+  print(sh("gh", "run", "list", "-R", "uael/furb-bench", "-w", "board.yml", "-L", "9", "--json", "databaseId,displayTitle", "--jq", f'[.[] | select(.displayTitle == "{given.what}")][0].databaseId').stdout.strip())
 
 
 if __name__ == "__main__": main()
