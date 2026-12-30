@@ -7,6 +7,7 @@ on:
     inputs:
       sessions: {required: true, description: "furb-gozero-s9,pi-gozero-s9"}
       features: {required: true, description: '["gozero:M001"]'}
+      counts: {default: "first,swept", description: "first is the judge as it ships, swept the one that takes away what the known solution left"}
       wide: {default: "6", description: "How many machines at once"}
 permissions: {contents: read}
 jobs:
@@ -19,7 +20,7 @@ jobs:
     name: ${{ matrix.feature }}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
-    env: {BENCH_STORE: "${{ github.workspace }}/../store", SESSIONS: "${{ inputs.sessions }}", FEATURE: "${{ matrix.feature }}"}
+    env: {BENCH_STORE: "${{ github.workspace }}/../store", SESSIONS: "${{ inputs.sessions }}", FEATURE: "${{ matrix.feature }}", COUNTS: "${{ inputs.counts }}"}
     steps:
       - uses: actions/checkout@v7
       - run: |
@@ -28,7 +29,7 @@ jobs:
             at="$BENCH_STORE/milestone/kept/$one"; mkdir -p "$at"; git init -q "$at"
             git -C "$at" fetch -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "refs/judge/$one/*:refs/tags/*"
           done
-          ./long.py there "$FEATURE" "$SESSIONS"
+          ./long.py there "$FEATURE" "$SESSIONS" "$COUNTS"
       - if: always()
         run: grep -v '"usd"' long.jsonl > verdicts.jsonl; wc -l verdicts.jsonl; df -h / | tail -1
       - if: always()

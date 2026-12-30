@@ -284,14 +284,16 @@ def takes(pids):
   return {name: float(re.sub(r"[^\d.]", "", share) or 0) for name, _, share in (row.partition(" ") for row in rows) if any(f"-{pid}-" in name for pid in pids)}
 
 
-def verdict(repo, one, at, start, out):
+def verdict(repo, one, at, start, out, sweep=False):
   """The words of the public judge on the tag of a feature in a clone, by judge/verdict.py. The layer that runs an image for x86 on a Mac can stand for ever at a lock of its own, with every test in it: such a judge says nothing and begins anew, three times at most.
-  One at a time on this machine, since each takes six cores: two at once held up all other work here."""
+  One at a time on this machine, since each takes six cores: two at once held up all other work here.
+  Only with `sweep` the judge takes away what the known solution left. That stood in the environment of the whole program once, so each later first count was a swept one."""
+  env = {name: value for name, value in os.environ.items() if name != "SWE_MILESTONE_RESIDUE_PRUNE"} | ({"SWE_MILESTONE_RESIDUE_PRUNE": "1"} if sweep else {})
   turn = open(HERE / "judging", "w"); fcntl.flock(turn, fcntl.LOCK_EX)
   for _ in range(3):
     shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); still = 0
     with open(out / "said.txt", "w") as said:
-      judge_ = subprocess.Popen(["uv", "run", "-q", "--extra", "dev", "python", TOP / "judge/verdict.py", HERE, REPOS[repo][0], image(repo, "base-offline"), one, at, start, out], cwd=HERE / "harness", stdout=said, stderr=subprocess.STDOUT)
+      judge_ = subprocess.Popen(["uv", "run", "-q", "--extra", "dev", "python", TOP / "judge/verdict.py", HERE, REPOS[repo][0], image(repo, "base-offline"), one, at, start, out], cwd=HERE / "harness", env=env, stdout=said, stderr=subprocess.STDOUT)
       while still < STANDS:
         try: judge_.wait(WAITS); break
         except subprocess.TimeoutExpired: pass
@@ -330,14 +332,14 @@ def judge(names="", only=""):
 
 
 def again(names="", only=""):
-  os.environ["SWE_MILESTONE_RESIDUE_PRUNE"] = "1"; told = {(row["run"], row["step"]) for row in bench.lines(place()) if "swept" in row}
+  told = {(row["run"], row["step"]) for row in bench.lines(place()) if "swept" in row}
   for row in steps() if names else steps(model=bench.given["model"], label=bench.given["label"]):
     if (row["run"], row["step"]) in told or names and row["run"] not in names.split(",") or only and row["id"] != only: continue
-    at = HERE / "kept" / row["run"]; got = verdict(row["repo"], row["id"], at, git(at, "rev-parse", "begun"), HERE / "verdicts" / f"{row['run']}-swept" / row["id"])
+    at = HERE / "kept" / row["run"]; got = verdict(row["repo"], row["id"], at, git(at, "rev-parse", "begun"), HERE / "verdicts" / f"{row['run']}-swept" / row["id"], sweep=True)
     bench.note(place(), {"run": row["run"], "step": row["step"], "id": row["id"], "swept": got}); print(row["run"], row["step"], row["id"], json.dumps(got), flush=True)
 
 
-def there(feature, names):
+def there(feature, names, counts="first,swept"):
   """What one machine does: each session as nobody judged it yet, so one of an older round shows whether the machine says the same."""
   repo, one = feature.split(":"); brought(repo, "base-offline", one); place().write_text("".join(json.dumps(row) + "\n" for row in steps())); lost = []
   for name in names.split(","):
@@ -345,7 +347,8 @@ def there(feature, names):
     try:
       if side in ("end", "start"):  # as `prove`: a feature counts where its end is taken and its start refused
         at = HERE / "kept" / name; got = verdict(repo, one, at, git(at, "rev-parse", f"milestone-{one}-start^{{commit}}"), HERE / "verdicts" / name / one); bench.note(place(), {"run": name, "id": one, "side": side, **got}); print(name, one, json.dumps(got), flush=True)
-      else: judge(name, one); again(name, one)
+      else:
+        for count in counts.split(","): {"first": judge, "swept": again}[count](name, one)
     except RuntimeError as why: lost.append(name); print(name, why, flush=True)
   if lost: sys.exit(f"No verdict on {one} of {lost}")
 
