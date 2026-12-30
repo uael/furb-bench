@@ -7,7 +7,7 @@
   long.py round <n> <harness,..> [repository,..]  until each harness carried each repository so many times. One that was stopped goes on at the feature at which it stood
   long.py judge [session,..]                    the verdict on each feature of each session that has none yet
   long.py again [session,..]                    each verdict once more, without the files that the known solution left there
-  long.py there <repository:feature> <session,..>  both verdicts on one feature, on a machine that .github/workflows/judge.yml begins: of the kind that the images were made for, so ten hours of a Mac are some minutes for each
+  long.py there <repository:feature> <session,..>  both verdicts on one feature, and with end-gozero,start-gozero what `prove` asks, on a machine that .github/workflows/judge.yml begins: of the kind that the images were made for, so ten hours of a Mac are some minutes for each
   long.py table [arm,arm]                       what each feature cost, what it solved, and what that says, for the two harnesses of --label or for two arms, each as harness@label
 
 It takes --model, --furb, --root, --label, --token and --at-once as bench.py does. With --model known furb alone plays, by the known solutions and at no cost. That and what has --label try stands in no table. LONG_BOUND names the dollars that all of it may cost, 10 when nothing does.
@@ -341,7 +341,11 @@ def there(feature, names):
   """What one machine does: each session as nobody judged it yet, so one of an older round shows whether the machine says the same."""
   repo, one = feature.split(":"); brought(repo, "base-offline", one); place().write_text("".join(json.dumps(row) + "\n" for row in steps())); lost = []
   for name in names.split(","):
-    try: judge(name, one); again(name, one)
+    side = name.removesuffix(f"-{repo}")
+    try:
+      if side in ("end", "start"):  # as `prove`: a feature counts where its end is taken and its start refused
+        at = HERE / "kept" / name; got = verdict(repo, one, at, git(at, "rev-parse", f"milestone-{one}-start^{{commit}}"), HERE / "verdicts" / name / one); bench.note(place(), {"run": name, "id": one, "side": side, **got}); print(name, one, json.dumps(got), flush=True)
+      else: judge(name, one); again(name, one)
     except RuntimeError as why: lost.append(name); print(name, why, flush=True)
   if lost: sys.exit(f"No verdict on {one} of {lost}")
 
