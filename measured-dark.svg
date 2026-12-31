@@ -8,8 +8,8 @@
 <rect x="176" y="68" width="140.0" height="12" rx="2" fill="#3d444d"/>
 <rect x="176" y="68" width="112.0" height="12" rx="2" fill="#a78bfa"/>
 <text x="323" y="79" fill="#f0f6fc" font-weight="600" font-size="14">8 of 10</text>
-<rect x="412" y="68" width="42.4" height="12" rx="2" fill="#a78bfa"/>
-<text x="461.428" y="79" fill="#f0f6fc" font-weight="600" font-size="14">$0.48</text>
+<rect x="412" y="68" width="43.2" height="12" rx="2" fill="#a78bfa"/>
+<text x="462.161" y="79" fill="#f0f6fc" font-weight="600" font-size="14">$0.49</text>
 <rect x="648" y="68" width="35.8" height="12" rx="2" fill="#a78bfa"/>
 <text x="690.814" y="79" fill="#f0f6fc" font-weight="600" font-size="14">11</text>
 <text x="0" y="105" fill="#f0f6fc" font-weight="400" font-size="14">Claude Code 2.1.357</text>
@@ -34,8 +34,8 @@
 <rect x="176" y="193" width="140.0" height="12" rx="2" fill="#3d444d"/>
 <rect x="176" y="193" width="98.0" height="12" rx="2" fill="#a78bfa"/>
 <text x="323" y="204" fill="#f0f6fc" font-weight="600" font-size="14">7 of 10</text>
-<rect x="412" y="193" width="102.3" height="12" rx="2" fill="#a78bfa"/>
-<text x="521.301" y="204" fill="#f0f6fc" font-weight="600" font-size="14">$1.16</text>
+<rect x="412" y="193" width="107.3" height="12" rx="2" fill="#a78bfa"/>
+<text x="526.271" y="204" fill="#f0f6fc" font-weight="600" font-size="14">$1.22</text>
 <rect x="648" y="193" width="26.0" height="12" rx="2" fill="#a78bfa"/>
 <text x="681.047" y="204" fill="#f0f6fc" font-weight="600" font-size="14">8</text>
 <text x="0" y="230" fill="#f0f6fc" font-weight="400" font-size="14">Claude Code 2.1.357</text>
@@ -60,8 +60,8 @@
 <rect x="176" y="318" width="140.0" height="12" rx="2" fill="#3d444d"/>
 <rect x="176" y="318" width="112.0" height="12" rx="2" fill="#a78bfa"/>
 <text x="323" y="329" fill="#f0f6fc" font-weight="600" font-size="14">8 of 10</text>
-<rect x="412" y="318" width="78.1" height="12" rx="2" fill="#a78bfa"/>
-<text x="497.05" y="329" fill="#f0f6fc" font-weight="600" font-size="14">$0.88</text>
+<rect x="412" y="318" width="78.5" height="12" rx="2" fill="#a78bfa"/>
+<text x="497.5" y="329" fill="#f0f6fc" font-weight="600" font-size="14">$0.89</text>
 <rect x="648" y="318" width="87.9" height="12" rx="2" fill="#a78bfa"/>
 <text x="742.907" y="329" fill="#f0f6fc" font-weight="600" font-size="14">27</text>
 <text x="0" y="355" fill="#f0f6fc" font-weight="400" font-size="14">Codex 0.180.0</text>

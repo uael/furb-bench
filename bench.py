@@ -581,24 +581,29 @@ def told(log):
 
 
 def replies(log):
-  """The replies of a log of furb, as their input, what of it came from the cache, and what they wrote. The provider gives no whole count of a reply
-  that furb stopped: its past came from the cache, what was new to it did not, and it wrote for its seconds as fast as the others did."""
-  said = told(log); own = max(row for row, _, words in said if words[0] == "created"); began, counted, ended = {}, {}, {}
+  """The replies of a log of furb, as their input, what of it came from the cache, what they wrote, and the dollars that furb counted, with the requests that kept its cache warm.
+  Of a reply that furb stopped the provider tells no output, or the 5 tokens of its first moment, so that is a guess and has no dollars: it wrote for its seconds as fast as the others did. Where its input is missing too, its past came from the cache and what was new to it did not."""
+  said = told(log); own = max(row for row, _, words in said if words[0] == "created"); began, counted, ended, cut = {}, {}, {}, set()
   for row, at, words in said:
     if words[0] == "reply": began[f"reply{row}"] = at, sum(len(text) for _, text in words[4])
-    elif words[0] == "done" and words[1] in began and words[2] and words[2][2]: counted[words[1]], ended[words[1]] = words[2][2], at
+    elif words[0] == "done" and words[1] in began and words[2] and words[2][2]:
+      counted[words[1]], ended[words[1]] = words[2][2], at
+      if words[3:] and words[3] == "it was stopped": cut.add(words[1])
     elif words[0] == "stop" and words[-1] in began and words[-1] not in counted: ended[words[-1]] = at
-  speed, past, rows = sum(one["out"] for one in counted.values()) / max(1, sum(ended[name] - began[name][0] for name in counted)), 0, {}
+  whole = counted.keys() - cut; speed, past, rows = sum(counted[name]["out"] for name in whole) / max(1, sum(ended[name] - began[name][0] for name in whole)), 0, {}
   for name in began:
-    if name in counted: one = counted[name]; past = sum(one.get(k) or 0 for k in ("read", "written", "new")); rows[name] = past, one.get("read") or 0, one["out"]
-    elif name in ended: new = round(began[name][1] / 3.2); rows[name] = past + new, past, round(speed * (ended[name] - began[name][0])); past += new
+    wrote = round(speed * (ended[name] - began[name][0])) if name in ended else 0
+    if name in counted: one = counted[name]; past = sum(one.get(k) or 0 for k in ("read", "written", "new")); rows[name] = (past, one.get("read") or 0, max(one["out"], wrote), None) if name in cut else (past, one.get("read") or 0, one["out"], one.get("usd"))
+    elif name in ended: new = round(began[name][1] / 3.2); rows[name] = past + new, past, wrote, None; past += new
   return [row for name, row in rows.items() if int(name.removeprefix("reply")) >= own]  # the log of a copy holds what its source paid too
 
 
 def asks(run, since=0):
-  """The calls of a run in their order: what each read, what of it came from the cache, what it wrote, and what it keeps for an hour. A run that was taken away gave its name to the next, so what came before this one began is not its own."""
-  if run.model not in KEEPS: rows = [(c.get("input") or 0, c.get("cached") or 0, c.get("output") or 0) for c in lines(CALLS) if c["trial"] == run.id and c.get("status") == 200 and c["t"] > since - 1]
-  elif run.harness == "furb": rows = [row for log in run.logs() for row in replies(log)]
+  """The calls of a run in their order: what each read, what of it came from the cache, what it wrote, what it keeps for an hour, and the dollars that furb says. A run that was taken away gave its name to the next, so what came before this one began is not its own."""
+  if run.model not in KEEPS:
+    calls = [c for c in lines(CALLS) if c["trial"] == run.id and c.get("status") == 200 and c["t"] > since - 1]; whole = [c for c in calls if c.get("output")]; speed, rows = sum(c["output"] for c in whole) / max(1, sum(c["s"] for c in whole)), []
+    for c in calls: rows.append((rows[-1][0], rows[-1][0], round(speed * c["s"])) if rows and c.get("left") and not c.get("output") else (c.get("input") or 0, c.get("cached") or 0, c.get("output") or 0))  # one that its harness stopped has no count: it wrote for its seconds as fast as the others, and what was new to it is left out
+  elif run.harness == "furb": rows = [(*row[:3], 0, row[3]) for log in run.logs() for row in replies(log)]
   else:
     seen = {}
     for path in run.logs():
@@ -617,7 +622,8 @@ def used(run, since=0):
   """The calls of a run with their tokens, at the price of the list."""
   rows = asks(run, since); whole, read, out = (sum(row[n] for row in rows) for n in range(3))
   hour = sum(row[3] * rate(run.model, row[0])[0] * 0.6e-6 for row in rows if row[3:])  # Claude Code keeps its cache for an hour: such a write costs 1.6 times that of five minutes
-  return {"calls": len(rows), "input": whole, "cached": read, "output": out, "usd": round(sum(price(run.model, *row[:3]) for row in rows) + hour, 7), "first_input": rows[0][0] if rows else 0, "most_input": max((row[0] for row in rows), default=0)}
+  usd = sum(row[4] if row[4:] and row[4] is not None else price(run.model, *row[:3]) for row in rows)
+  return {"calls": len(rows), "input": whole, "cached": read, "output": out, "usd": round(usd + hour, 7), "first_input": rows[0][0] if rows else 0, "most_input": max((row[0] for row in rows), default=0)}
 
 
 def served(names):

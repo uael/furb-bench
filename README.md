@@ -4,23 +4,23 @@ The same real coding tasks in [furb](https://github.com/uael/furb), Claude Code,
 
 ## Measured
 
-Ten feature requests in ten open source repositories. The tasks are from [DeepSWE](https://github.com/datacurve-ai/deep-swe). They were chosen before the first run: we sorted all tasks by the hash of their names and took the first ten from ten different repositories that can run on a Mac. Each model works at medium effort, and each agent has one try for each task. Cost is at list price. Cost and replies are averages for each task:
+Ten feature requests in ten open source repositories. The tasks are from [DeepSWE](https://github.com/datacurve-ai/deep-swe). They were chosen before their first run: we sorted all tasks by the hash of their names and took the first ten from ten different repositories that a Mac plays with git, uv, npm, pnpm and go alone, and whose judge passes the known solution and refuses an unchanged project. Each model works at medium effort, and each agent has one try for each task. Cost is at list price. Cost and replies are averages for each task:
 
 <!-- made by measured.py -->
-<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="measured-narrow-dark.svg"><source media="(max-width: 767px)" srcset="measured-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="measured-dark.svg"><img src="measured.svg" alt="Claude Sonnet 5.6: furb solved 8 of 10 for $0.48 and 11 replies, Claude Code solved 8 of 10 for $0.74 and 11 replies, Pi solved 9 of 10 for $0.54 and 9 replies. Claude Opus 5.6: furb solved 7 of 10 for $1.16 and 8 replies, Claude Code solved 7 of 10 for $1.70 and 10 replies, Pi solved 8 of 10 for $1.31 and 8 replies. GPT-6.3 Astra: furb solved 8 of 10 for $0.88 and 27 replies, Codex solved 8 of 10 for $1.55 and 43 replies."></picture>
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="measured-narrow-dark.svg"><source media="(max-width: 767px)" srcset="measured-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="measured-dark.svg"><img src="measured.svg" alt="Claude Sonnet 5.6: furb solved 8 of 10 for $0.49 and 11 replies, Claude Code solved 8 of 10 for $0.74 and 11 replies, Pi solved 9 of 10 for $0.54 and 9 replies. Claude Opus 5.6: furb solved 7 of 10 for $1.22 and 8 replies, Claude Code solved 7 of 10 for $1.70 and 10 replies, Pi solved 8 of 10 for $1.31 and 8 replies. GPT-6.3 Astra: furb solved 8 of 10 for $0.89 and 27 replies, Codex solved 8 of 10 for $1.55 and 43 replies."></picture>
 
 <details>
 <summary>The same numbers as a table</summary>
 
 | Model | Agent | Solved | Cost | Replies |
 |---|---|---|---|---|
-| Claude Sonnet 5.6 | furb 0.5.0 | 8 of 10 | $0.48 | 11 |
+| Claude Sonnet 5.6 | furb 0.5.0 | 8 of 10 | $0.49 | 11 |
 |  | Claude Code 2.1.357 | 8 of 10 | $0.74 | 11 |
 |  | Pi 1.10.0 | 9 of 10 | $0.54 | 9 |
-| Claude Opus 5.6 | furb 0.5.0 | 7 of 10 | $1.16 | 8 |
+| Claude Opus 5.6 | furb 0.5.0 | 7 of 10 | $1.22 | 8 |
 |  | Claude Code 2.1.357 | 7 of 10 | $1.70 | 10 |
 |  | Pi 1.10.0 | 8 of 10 | $1.31 | 8 |
-| GPT-6.3 Astra | furb 0.5.0 | 8 of 10 | $0.88 | 27 |
+| GPT-6.3 Astra | furb 0.5.0 | 8 of 10 | $0.89 | 27 |
 |  | Codex 0.180.0 | 8 of 10 | $1.55 | 43 |
 
 </details>
@@ -29,11 +29,14 @@ Ten feature requests in ten open source repositories. The tasks are from [DeepSW
 What these numbers do not say:
 
 - **Who solves more.** Ten tasks are too few for that. They do show the cost.
+- **What Claude Code costs with an API key.** We played on a subscription, where Claude Code keeps its cache for one hour, which costs more to write. With an API key it keeps it for five minutes, as furb and Pi do. The same requests would then have cost about $0.60 with Sonnet and $1.40 with Opus. furb cost 19% and 13% less than that, in place of 34% and 28%.
+- **How another ten would look.** Five tasks that come before the tenth in the order of the hash were passed over: oxvg needs Rust, claude-code-by-agents needs Bun and eicrud needs MongoDB. For numba and vitest we kept no note of the reason. Our record holds no run of these five. It does hold five other tasks of DeepSWE that we played on the same day before the first of the ten: awilix with furb, Claude Code and Pi, and anko, httpx, updo and ts-pattern with furb.
 - **That each lost task was done wrong.** The judge of DeepSWE refuses right work in at least 23 of its 113 tasks, as [Epoch AI found](https://epoch.ai/benchmarks/deepswe/review). Four of our ten are among these: etree, obsidian, task and testem. It happened here too. With Opus, Claude Code and Pi passed all 52 hidden tests of etree and lost it, because the judge took away their `diff_test.go`, which their `merge_test.go` needed. furb with Opus, and furb and Codex with Astra, lost testem by 1 of 90 hidden tests: it wants the word "invalid" in a warning, and the task leaves the words open. Without these four tasks furb and Claude Code each solved 5 of 6 with Sonnet and 5 of 6 with Opus, and Pi all 6 with both. With Astra furb and Codex solved all 6. The order of the agents stays the same, in cost too.
 - **That furb had never seen these tasks.** Earlier builds of furb played them while it was made, and what went wrong there changed furb. No run of those builds is counted here.
 - **Who is faster.** The Mac had other work beside them.
+- **What furb cost to the cent.** It sometimes stops a reply before its end, and the provider then does not say how much that reply wrote. That was 1 of 110 replies here with Sonnet, 2 of 76 with Opus and 2 of 273 with Astra. We estimate it from its seconds and the mean speed of the run, which comes out 10 to 16% too low for a long reply. Until 31 December 2026 we left out what such a reply wrote, and also the small requests by which furb keeps its cache alive. Counted anew, furb cost 5% more here with Opus, and at most 2% more in every other number of this part and the next.
 
-With Sonnet and Opus furb, Claude Code and Pi played side by side, in the same hours of 28 December 2026. We named this round before its first run, and it counts however it ended. With Astra furb played on 27 December and Codex on 24 December. `./bench.py table --model opus --label v0.5.0` counts the numbers again from `runs.jsonl`, which also holds the 65 runs of Claude Code and Pi from 23 to 25 December: in many of those the Mac was so busy that the agent ran into its limit of 30 minutes.
+With Sonnet and Opus furb, Claude Code and Pi played side by side, in the same hours of 28 December 2026. We named this round before its first run, and it counts however it ended. Three runs were stopped before any answer and begun anew, so they have no row. With Astra furb played on 27 December and Codex on 24 December. `./bench.py table --model opus --label v0.5.0` counts the numbers again from `runs.jsonl`, which also holds the 65 runs of Claude Code and Pi from 23 to 25 December. Nine of those, all with Opus, ended at their limit of 30 minutes on a busy Mac.
 
 ## Long work in one session
 
@@ -41,23 +44,24 @@ Here one session carries a real repository through 9 to 11 of its next features,
 
 | Repository | furb | Pi |
 |---|---|---|
-| ripgrep, in Rust, 11 features | $2.92, 256k tokens | $4.99, 446k tokens |
-| navidrome, in Go and React, 9 features | $6.16, 324k tokens | $10.00, 860k tokens |
-| go-zero, in Go, 11 features | $3.37, 258k tokens | $5.13, 462k tokens |
+| ripgrep, in Rust, 11 features | $2.96, 256k tokens | $4.99, 446k tokens |
+| navidrome, in Go and React, 9 features | $6.25, 324k tokens | $10.00, 860k tokens |
+| go-zero, in Go, 11 features | $3.41, 258k tokens | $5.13, 462k tokens |
 
-**furb cost 38% less for each feature on average**, with a 95% interval from 31% to 44%, and it was cheaper at each of the 31. The gap grows with the session: 25% on its first three features, and 55% on its last three. The whole past is read again with each request, and the past of Pi keeps growing.
+**furb cost 38% less for each feature on average**, with a 95% interval from 31% to 44%, and it was cheaper at each of the 31. The gap grows with the session: 24% on its first three features, and 55% on its last three. The whole past is read again with each request, and the past of Pi keeps growing.
 
-Three quarters of the dollars saved come from one setting. Both agents can shorten their past. furb does it above 250k tokens, and Pi when the model is nearly full, which for this model means 1 million. So we played every repository twice more with Pi at 250k, and twice more with furb at 600k:
+Both agents can shorten their past. furb does it above 250k tokens, and Pi when the model is nearly full, which for this model means 1 million. So we played every repository twice more with Pi at 250k, and twice more with furb at 600k. With Pi at 250k, three quarters of the dollars saved are gone:
 
 | Where the past is shortened | furb for each feature | furb for whole sessions |
 |---|---|---|
-| each where it ships: furb 250k, Pi 1 million | 38% less than Pi (31% to 44%) | 38% less |
-| both above 250k | 21% less (14% to 28%) | 13% less |
-| furb above 600k, Pi above 1 million | 31% less (23% to 38%) | 31% less |
+| each where it ships: furb 250k, Pi 1 million | 38% less than Pi (31% to 44%) | 37% less |
+| both above 250k | 20% less (13% to 27%) | 12% less |
+| furb above 600k, Pi above 1 million | 30% less (22% to 37%) | 30% less |
+| furb above 600k, Pi above 250k | 11% less (2% to 19%) | 2% less |
 
 In the middle column each feature counts the same, and the brackets hold the 95% interval. The last column adds up the dollars, so the dear features weigh more.
 
-At the same limit furb was cheaper at 27 of the 31 features, and we could not see the gap grow with the session. It was 30% for each feature of ripgrep, 19% for go-zero and 12% for navidrome, where whole sessions cost the same. The dollars of Pi at this limit leave out the 11 requests that wrote its summaries, because nothing logged them. We estimate at least $0.50 for all of them, beside the $28.74 that we counted, so furb saved slightly more than this row says.
+At the same limit furb was cheaper at 26 of the 31 features, and we could not see the gap grow with the session. It was 29% for each feature of ripgrep, 19% for go-zero and 11% for navidrome, where a whole session of furb cost slightly more, $6.25 beside $6.16. The dollars of Pi at this limit leave out the 11 requests that wrote its summaries, because nothing logged them. We estimate at least $0.50 for all of them, beside the $28.74 that we counted, so furb saved more than the two rows with Pi at 250k say.
 
 If you stay with Pi, you can have much of this. We put `{"compaction": {"reserveTokens": 750000}}` into its `settings.json`, and a session then cost $4.19 for ripgrep, $6.16 for navidrome and $4.03 for go-zero, 29% less than before.
 
@@ -70,7 +74,19 @@ What these numbers do not say:
 - **What another model or a first start of furb would cost.** This is one model, two sessions for each repository and limit, and a furb with four of its kits: [this commit](https://github.com/uael/furb/commit/0ee7b7f56), one day after 0.5.0. Pi asked Claude through [pi-claude-session](https://github.com/uael/pi-claude-session), which comes from the author of furb.
 - **Who is faster.** The Mac had other work beside them.
 
-We wrote down the plan of each round before its first run, with what would refute it. Both are in the head of `long.py`, with each repair that we made since. The first plan came online after its round, the second one before. Once `./long.py prepare` ran, `./long.py table --model sonnet furb@0ee7b7f56,pi@0ee7b7f56-250k` counts the second row again from `long.jsonl`, and the other two in the same way.
+We wrote down the plan of each round before its first run, with what would refute it. Both are in the head of `long.py`, with each repair that we made since. The first plan came online after its round, the second one before. Once `./long.py prepare` ran, `./long.py table --model sonnet furb@0ee7b7f56,pi@0ee7b7f56-250k` counts the second row again from `long.jsonl`, and the other three in the same way.
+
+## One hard task
+
+[SWE-Marathon](https://arxiv.org/abs/2606.07682) gives one task that its authors say an expert needs 8 hours for: a kernel for a simulated processor that takes 147,734 cycles, rewritten to take under 900. furb and Pi 1.10.0 each tried it once, with Claude Sonnet 5.6 at medium effort, side by side, in the kits and the closed room of the long sessions above, each with 8 hours and 40 dollars. We ran its judge on 12 random inputs, each on a kernel built anew, and count the slowest.
+
+| | furb | Pi |
+|---|---|---|
+| Cycles, below 900 to pass | 1,031 | 911 |
+| Time | 1h 14m | 2h 31m |
+| Cost | about $2.11 | $7.94 |
+
+Neither passed: Pi ended 11 cycles above 900, furb 131. About $0.71 of the cost of furb is an estimate, for one reply that it stopped after nine minutes. About $3.70 of the cost of Pi is its own past, written again: its cache lives for five minutes, and it ran out while Pi waited for its own commands, once for 39 minutes. With a cache of one hour Pi would have cost about $4.70. The five minutes are the choice of pi-claude-session, by the author of furb, and they made Pi cheaper in the long sessions above. furb keeps its cache alive by small requests while it waits, which are in its cost. The Mac had other work beside them. This is one try of each, reported as it ended: it shows what such a task costs and how it can go, not which one is better at it.
 
 ## Play it for nothing
 
@@ -114,6 +130,7 @@ This spends money, or what your subscription has left. No round begins that coul
 | `long.py`, `judge/` | play and judge the long work in one session |
 | `long.jsonl` | each feature of it with its cost, and both verdicts on those that count |
 | `proof.jsonl` | what the judge says of the benchmark's own solutions, and of the code before them |
-| `marathon.py` | plays one task of eight hours, to learn what such a task costs, and has no numbers here yet |
+| `marathon.py` | plays the one hard task |
+| `marathon.jsonl` | what each session of it cost, and how it ended |
 | `texts.py`, `texts.toml` | hold a changed text of furb against the one before it, on what only a real model shows |
 | `tokens.py` | say what the replies of your own sessions of furb cost, on which texts it went, and why the cache missed |

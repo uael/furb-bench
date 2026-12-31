@@ -14,6 +14,8 @@ As it was written down before its first run:
 - One session of furb and one of Pi, with Claude Sonnet 5.6 at medium effort, the kits and the rooms of `long.py`, and 8 hours. Its text is that of the benchmark, but for the paths, since the folder here is not /app. The end of the turn is the end of the session, as the benchmark has it.
 - The judge is that of the benchmark: 12 random inputs, each on a kernel that is built anew, against a simulator that no agent touched. The slowest counts.
 - One session of each says what such a task costs and how it goes. It shows for no harness that it is the better or the cheaper one.
+
+What we saw after it: the benchmark checks the result on 8 inputs and counts the slowest of 4 more, where each of the 12 counts here, which is no easier. And the cost of furb was counted too low at first, by a reply that it had stopped: `replies` in bench.py says how that is estimated now.
 """
 import concurrent.futures, contextlib, importlib.util, json, os, pathlib, re, shutil, signal, subprocess, sys, threading, time
 
