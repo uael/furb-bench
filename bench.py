@@ -648,8 +648,8 @@ def dearest(names):
 
 
 def torn(log):
-  """Whether an agent of furb was asked with a traceback. A round of ten tasks was about to begin on a build whose every turn held one, and its smoke had said that it works."""
-  return sum(words[0] == "reply" and "Traceback (most recent call last)" in json.dumps(words) for _, _, words in told(log))
+  """Whether an agent of furb was asked with a traceback, but for that of a command of its own which ended with a code. A round of ten tasks was about to begin on a build whose every turn held one, and its smoke had said that it works."""
+  return sum(words[0] == "reply" and any("Refused: $ " not in one for one in json.dumps(words).split("Traceback (most recent call last)")[1:]) for _, _, words in told(log))
 
 
 def smoke(harnesses):
