@@ -242,7 +242,7 @@ def when(text): return datetime.datetime.fromisoformat(text).timestamp()
 def main():
   parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
   parser.add_argument("do", choices=("go", "take", "table", "play")); parser.add_argument("what"); parser.add_argument("names", nargs="?", default="")
-  for name, kind, value in ("machines", int, 8), ("tries", int, 1), ("beside", int, 2), ("furb", str, "v0.5.0"), ("bound", float, 0): parser.add_argument("--" + name, type=kind, default=value)
+  for name, kind, value in ("machines", int, 8), ("tries", int, 1), ("beside", int, 2), ("furb", str, "v0.6.0"), ("bound", float, 0): parser.add_argument("--" + name, type=kind, default=value)
   given = parser.parse_args(); names = given.names.split(",") if given.names else []
   if given.do == "take": return print(sh("gh", "run", "download", given.what, "-R", "uael/furb-bench", "-D", STORE / given.what, check=True).stdout, STORE / given.what)
   if given.do == "table": return table(given.what.split(","))

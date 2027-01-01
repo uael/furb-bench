@@ -11,7 +11,8 @@ LIMIT = 1_000_000  # tokens at which furb shortens its past. It never goes above
 
 def settings(release, model, url):
   """The furb.toml of a box: the account of the meter, the kits that a task needs, and no other."""
-  off = sorted({path.parent.name for path in pathlib.Path(release, "kits").glob("*/kit.toml")} - {*KITS})
+  ships = {path.parent.name for path in pathlib.Path(release, "kits").glob("*/kit.toml")}; off = sorted(ships - {*KITS})
+  if lacks := {*KITS} - ships: raise SystemExit(f"this release has no kit {', '.join(sorted(lacks))}: v0.5.0 has another name for one. Name a newer one by --furb")
   return f'model = "{model}"\n[kits.providers]\naccounts = [{{ name = "bench", of = "openrouter", url = "{url}" }}]\n[kits.compact]\nlimit = {LIMIT}\nrest = {LIMIT}\n' + "".join(f"[kits.{name}]\non = false\n" for name in off)
 LOOK = "print(sorted(kits), {key: value for key, value in kits['compact']['settings'].items()}, [name for name, _ in transcript])"  # what is on, and whose words a session begins with
 
