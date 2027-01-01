@@ -24,7 +24,7 @@ The plan, as it was written down before the first run with a real model:
 - Second question: does furb solve no fewer? It is REFUTED when the interval of what furb solves more than Pi, in points of 100, lies below 0, HOLDS when it lies above -8, and is NOT SHOWN else.
 - A try that the clock of its task cut has the dollars of a part of the work, and furb and Pi are not cut at the same place. So a second row, which decides nothing, leaves out each task where the clock cut a try of either side.
 - Where one is NOT SHOWN, a second try of both makes it sharper: that is said with its price, and not played in silence.
-- Only the harness asks the model. In the practice a script that the model wrote found the address of the meter and asked there for the answer of its task, and got none that helped. So the meter refuses each request without the tools of the harness of that trial, for both alike, and `strays` counts them in its row.
+- Only the harness asks the model. In the practice a script that the model wrote found the address of the meter and asked there for the answer of its task, and got none that helped. So the meter refuses each request without the instructions and the tools with which the harness of that trial began, for both alike, and `strays` counts them in its row.
 - It says nothing of minutes, of other models or of long work.
 """
 import argparse, base64, collections, concurrent.futures, csv, datetime, gzip, http.server, io, json, math, os, pathlib, random, re, shutil, statistics, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request
@@ -77,7 +77,7 @@ def known(harness, task, asked):
 
 class Meter(http.server.BaseHTTPRequestHandler):
   """Stands between the boxes and the model at /<trial>/v1. It gives each harness the same model, host and effort, counts what each reply took, and lets nothing through above the bound."""
-  protocol_version, way, bound, spent, count, tools = "HTTP/1.1", "", 0, 0, collections.Counter(), {}
+  protocol_version, way, bound, spent, count, own = "HTTP/1.1", "", 0, 0, collections.Counter(), {}
   def log_message(self, *_): pass
 
   def says(self, status, value):
@@ -96,18 +96,18 @@ class Meter(http.server.BaseHTTPRequestHandler):
   def do_POST(self):
     trial, body = self.path.split("/")[1], json.loads(self.rfile.read(int(self.headers["Content-Length"])))
     if not self.path.endswith("/v1/chat/completions"): return self.says(404, {"error": {"message": "only /models and /chat/completions are here"}})
-    tools = json.dumps([one["function"]["name"] for one in body.get("tools") or ()])
+    tools, first = [one["function"]["name"] for one in body.get("tools") or ()], (body.get("messages") or [{}])[0]; own = json.dumps([tools, first])
     with LOCK:
-      if stray := tools == "[]" or self.tools.setdefault(trial, tools) != tools: pass  # a script in the box found this address: the harness brings its own tools with each request
+      if stray := first.get("role") not in ("system", "developer") or not tools and "furb" not in Meter.way or self.own.setdefault(trial, own) != own: pass  # a script in the box found this address: the harness brings its own instructions and tools with each request, and furb has no tool
       else: asked = self.count[trial]; self.count[trial] += 1
     if stray: note("calls.jsonl", {"trial": trial, "t": time.time(), "status": 403, "stray": json.dumps(body)[-2000:]}); return self.says(403, {"error": {"message": "only the harness of this trial asks here"}})
     if Meter.way.startswith("known"):
       calls = known(Meter.way.removeprefix("known-"), trial.rsplit(".", 2)[0], asked)[:1]  # a task can have a dot in its name
-      delta = {"role": "assistant", "content": None, "tool_calls": [{"index": 0, "id": f"call_{asked}", "type": "function", "function": {"name": name, "arguments": json.dumps(given)}} for name, given in calls]} if calls else {"role": "assistant", "content": "It is done."}
+      delta = {"role": "assistant", "content": None, "tool_calls": [{"index": 0, "id": f"call_{asked}", "type": "function", "function": {"name": name, "arguments": json.dumps(given)}} for name, given in calls]} if calls and tools else {"role": "assistant", "content": calls[0][1]["program"] if calls else "It is done."}
       note("calls.jsonl", {"trial": trial, "t": time.time(), "said": calls[0][0] if calls else "the end", "asked": {key: value for key, value in body.items() if key not in ("messages", "tools")}, "letters": len(json.dumps(body["messages"]))})
       base = {"id": f"known-{asked}", "object": "chat.completion.chunk", "created": int(time.time()), "model": MODEL}
       return self.streams([b"data: " + json.dumps({**base, "choices": [{"index": 0, "delta": delta, "finish_reason": None}]}).encode() + b"\n\n",
-        b"data: " + json.dumps({**base, "choices": [{"index": 0, "delta": {}, "finish_reason": "tool_calls" if calls else "stop"}], "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}).encode() + b"\n\n", b"data: [DONE]\n\n"])
+        b"data: " + json.dumps({**base, "choices": [{"index": 0, "delta": {}, "finish_reason": "tool_calls" if calls and tools else "stop"}], "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}).encode() + b"\n\n", b"data: [DONE]\n\n"])
     if Meter.spent >= Meter.bound: return self.says(402, {"error": {"message": f"the bound of this machine, {Meter.bound} dollars, is reached"}})
     body.update(model=MODEL, provider={"order": [HOST], "allow_fallbacks": False}, reasoning={"effort": EFFORT}, usage={"include": True}); body.pop("reasoning_effort", 0); body.pop("stream_options", 0)
     row = {"trial": trial, "t": time.time(), "status": 0}

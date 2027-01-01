@@ -115,6 +115,8 @@ This spends money, or what your subscription has left. No round begins that coul
 
 ## What is fair about it
 
+The Harness Leaderboard comparison with Pi used furb v0.5.2290 with one `python` function definition in its model requests. It does not measure tool-free furb.
+
 - Each agent gets the same facts: the model, its effort, its window and its longest reply. All else stays as it ships, but for the search of the web, which is off.
 - Each run has a closed room: no network but for the model, and no file outside. The solutions are public, and three agents took one while the room was open.
 - A run that the machine or the network ended is no run of its agent, and a loss of furb stands in the same table as a gain.
