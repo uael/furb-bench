@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """furb on the tasks of the Harness Leaderboard, whose runs of 28 other harnesses are public: https://huggingface.co/spaces/harness-hub/harness-leaderboard
 
-  board.py go <way> [task,..|first|rest] [--machines 8] [--tries 1] [--beside 2] [--furb v0.6.0] [--bound 0]   deals the tasks to machines of GitHub, and prints the run
+  board.py go <way> [task,..|first|rest] [--machines 8] [--tries 1] [--beside 2] [--furb v0.5.2290] [--bound 0]   deals the tasks to machines of GitHub, and prints the run
   board.py take <run>                                                                                brings what a run of GitHub gave into board/<run>
   board.py table <run,..>                                                                            judges these runs of furb and of Pi by the plan below, and the first 20 tasks of furb alone by what ends the round there
   board.py play <way> <task,..> ..                                                                    what each machine does: it needs Docker, Harbor and x86
@@ -15,7 +15,7 @@ All 195 tasks count. On 29 December 2026 the known solution passed 192 of them i
 
 The plan, as it was written down before the first run with a real model:
 - furb and Pi play the same 163 tasks here once each, in the same hours: those at which the board has Pi on our host of the model, deepinfra. By the prices of 1 January that is some 17 dollars, and the bound is 25. Until 1 January 2027 the plan took Pi from the board and played it here as a control alone. Then, before any task of the round, Pi played the 20 practised tasks here: it solved 39 of 40 tries against 38 of 54 there, 27.5 points more [10.3 44.7], and wrote 1.20 times as much [0.96 1.49]. So the public tries do not hold here, and beside them furb would have looked better than it is.
-- Ten tasks come before it, by furb alone, to see that it works here with a real model. They stand in no table. What they teach may still change furb, and from then on it is one release, v0.6.0.
+- Ten tasks come before it, by furb alone, to see that it works here with a real model. They stand in no table. What they teach may still change furb, and from the round on it is one release, v0.5.2290, the build of commit 943dc4592 of 1 January 2027, which holds the repairs of what the ten and the practice showed. Until 18:20 of that day the plan named 0.6.0, which was not out.
 - Behind these ten, on 1 January 2027 from 14:00 on, furb practises on 20 of the 163, those of PRACTISED, and once more on gcode-to-text of the ten. They are the first 20 by the sha256 of their names, and none of the 20 with which the round begins. What they teach is repaired where it hurts any work, and nothing is changed for one task. They count in the round as all others, and its result is told with them and without them.
 - What is on in furb: of the kits of its release those for what Pi has in itself, which are providers, rules, images and compact, and no other, so this is not quite the furb of a first start. Nothing of a person is there. furb shortens its past at 629,000 tokens, and the longest of the ten tasks had 160,000. on.txt of each trial shows all of it.
 - The round begins with 20 of the 163, drawn by chance, which count in it as all others. It ends there when the interval of the dollars of furb over those of Pi lies above 1 already, or when at their price the whole would pass the bound. Then that is told as its result.
@@ -255,7 +255,7 @@ def when(text): return datetime.datetime.fromisoformat(text).timestamp()
 def main():
   parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
   parser.add_argument("do", choices=("go", "take", "table", "play")); parser.add_argument("what"); parser.add_argument("names", nargs="?", default="")
-  for name, kind, value in ("machines", int, 8), ("tries", int, 1), ("beside", int, 2), ("furb", str, "v0.6.0"), ("bound", float, 0): parser.add_argument("--" + name, type=kind, default=value)
+  for name, kind, value in ("machines", int, 8), ("tries", int, 1), ("beside", int, 2), ("furb", str, "v0.5.2290"), ("bound", float, 0): parser.add_argument("--" + name, type=kind, default=value)
   given = parser.parse_args(); names = given.names.split(",") if given.names else []
   if given.do == "take": return print(sh("gh", "run", "download", given.what, "-R", "uael/furb-bench", "-D", STORE / given.what, check=True).stdout, STORE / given.what)
   if given.do == "table": return table(given.what.split(","))
