@@ -5,8 +5,10 @@ uv run -q --no-project -p 3.14 python -B tokens.py FOLDER                   each
 
 It reads the logs and writes nothing. The dollars are those that the provider told, at list price also on a subscription. On which text they fell follows from its length, so a share is close and not exact. It ends with 1 when of 20 replies or more less than 95 of 100 tokens came from the cache."""
 import collections, functools, glob, json, os, re, shutil, sqlite3, sys, time
-try: from compression import zstd
-except ImportError: sys.exit("tokens.py needs Python 3.14, which reads what furb packed: uv run -q --no-project -p 3.14 python -B tokens.py")
+if sys.version_info < (3, 14):  # which has no zstd, and furb packs old texts by it
+  if not (shutil.which("uv") and os.path.isfile(sys.argv[0])): sys.exit("tokens.py needs Python 3.14: uv run -q --no-project -p 3.14 python -B tokens.py")
+  os.execvp("uv", ["uv", "run", "-q", "--no-project", "-p", "3.14", "python", "-B", *sys.argv])  # also who imports this begins again by it
+from compression import zstd
 
 ENGINE = os.path.join(os.environ.get("FURB_ROOT") or os.path.dirname(os.path.realpath(shutil.which("furb") or "furb")), "crates/furb-agent/text/engine.min.py")  # what each model reads first, in the furb of this machine
 KINDS = {"^first$": "what the kits say at the start", "^@": "words of people", "^program ": "its own programs", "^by the hand ": "programs of people and kits", r"^(reply|bash|read|write|run)\d": "what programs brought", r"ask\d+$": "asks and answers", "^kit ": "kits that changed", "^skill": "skills", "^past$": "what a compact kept", "^turn$": "turns"}
