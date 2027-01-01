@@ -10,20 +10,19 @@ A way is `oracle`, the known solution by Harbor itself, `nop`, which does nothin
 A real model is asked only with a --bound above 0, the dollars of all machines together, and the key OPENROUTER_API_KEY in the secrets of the repository. The meter alone holds it: a box knows the address of the meter and nothing else.
 
 What is the same as on the board: the tasks, their commits, their boxes with processors, memory and time, the model with its host, its effort, its window and its longest reply, and the price of a token. A new trial takes the place of one that the machine or the network ended, and of no other.
-What is not: the machines, so no seconds are compared but beside the control, which is Pi in the version of the board.
+What is not: the machines, so no seconds are compared but between furb and Pi here, which is in the version of the board.
 All 195 tasks count. On 29 December 2026 the known solution passed 192 of them in these boxes. Those of build-cython-ext, mcmc-sampling-stan and protein-assembly fetch what has changed since, but their judges still run, and agents of the board solved each. Where nothing was done, the judge passed none of the 195.
 
 The plan, as it was written down before the first run with a real model:
-- What others measured is not paid again. On our host of the model, deepinfra, Pi has 402 tries with a verdict at 163 of the tasks, from 20 October to 21 November 2026. furb plays these 163 twice, and Pi 60 of them once in the same hours, drawn by chance, as the control. At the price of Pi that takes 18 dollars by the list of the board, and some 20 as the host bills it, and the bound is 25.
+- furb and Pi play the same 163 tasks here once each, in the same hours: those at which the board has Pi on our host of the model, deepinfra. By the prices of 1 January that is some 17 dollars, and the bound is 25. Until 1 January 2027 the plan took Pi from the board and played it here as a control alone. Then, before any task of the round, Pi played the 20 practised tasks here: it solved 39 of 40 tries against 38 of 54 there, 27.5 points more [10.3 44.7], and wrote 1.20 times as much [0.96 1.49]. So the public tries do not hold here, and beside them furb would have looked better than it is.
 - Ten tasks come before it, by furb alone, to see that it works here with a real model. They stand in no table. What they teach may still change furb, and from then on it is one release, v0.6.0.
 - Behind these ten, on 1 January 2027 from 14:00 on, furb practises on 20 of the 163, those of PRACTISED, and once more on gcode-to-text of the ten. They are the first 20 by the sha256 of their names, and none of the 20 with which the round begins. What they teach is repaired where it hurts any work, and nothing is changed for one task. They count in the round as all others, and its result is told with them and without them.
 - What is on in furb: of the kits of its release those for what Pi has in itself, which are providers, rules, images and compact, and no other, so this is not quite the furb of a first start. Nothing of a person is there. furb shortens its past at 629,000 tokens, and the longest of the ten tasks had 160,000. on.txt of each trial shows all of it.
-- The round begins with 20 of the 163, drawn by chance, which count in it as all others. It ends there when the interval of the dollars of furb over those of Pi on the board lies above 1 already, or when at their price the whole would pass the bound. Then that is told as its result.
-- The control says whether the public tries hold here: the dollars of Pi here over those of Pi there, and what it solves more. By the spread of those tries it is sharp to 14 percent. Tries on another host count nowhere, since the same harness cost 1.20 times as much [1.11 1.29] at the same task of DeepSWE on one of them as on ours.
-- First question: does furb cost less? Its dollars here over those of Pi there, over all tries, by the mean over the tasks of what the logs differ, divided by the control, whose 95 % interval widens its own. It HOLDS when that interval lies below 1, is REFUTED when it lies above, and is NOT SHOWN else. By the spread of the tries it leaves 16 percent to each side.
-- Second question: does furb solve no fewer? It is REFUTED when the interval of what furb here solves more than Pi there, in points of 100, lies below 0, HOLDS when it lies above -8, and is NOT SHOWN else, or when Pi here solves another share than there. This leaves 5 points to each side.
+- The round begins with 20 of the 163, drawn by chance, which count in it as all others. It ends there when the interval of the dollars of furb over those of Pi lies above 1 already, or when at their price the whole would pass the bound. Then that is told as its result.
+- First question: does furb cost less? Its dollars over those of Pi, both here, by the mean over the tasks of what the logs differ. It HOLDS when the 95 % interval lies below 1, is REFUTED when it lies above, and is NOT SHOWN else.
+- Second question: does furb solve no fewer? It is REFUTED when the interval of what furb solves more than Pi, in points of 100, lies below 0, HOLDS when it lies above -8, and is NOT SHOWN else.
 - A try that the clock of its task cut has the dollars of a part of the work, and furb and Pi are not cut at the same place. So a second row, which decides nothing, leaves out each task where the clock cut a try of either side.
-- Where the first is NOT SHOWN, more tries of Pi make it sharper, 3 dollars for 60 tasks: that is said with the result, and not played in silence.
+- Where one is NOT SHOWN, a second try of both makes it sharper: that is said with its price, and not played in silence.
 - It says nothing of minutes, of other models or of long work.
 """
 import argparse, base64, collections, concurrent.futures, csv, datetime, gzip, http.server, io, json, math, os, pathlib, random, re, shutil, statistics, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request
@@ -182,9 +181,9 @@ def public(host=""):
 
 
 def planned():
-  """What Pi did on our host, at the tasks that furb plays, those that Pi plays here as the control, and those with which furb begins."""
+  """What Pi did on our host of the board, at the tasks that furb and Pi play here, and those with which both begin."""
   there = public(HOST.partition("/")[0])["pi"]
-  return there, sorted(random.Random(195).sample(sorted(there), 60)), sorted(random.Random(20).sample(sorted(there), 20))
+  return there, sorted(random.Random(20).sample(sorted(there), 20))
 
 
 def ours(runs):
@@ -213,36 +212,34 @@ def against(one, other):
   return ends([of(one[task], solved) - of(other[task], solved) for task in both]), [math.exp(end) for end in logs], len(both), len(paid)
 
 
-def begun(own, there, control, first, bound=25):
+def begun(own, there, first, bound=25):
   """Whether the round goes on behind its first tasks."""
-  if len(own.keys() & {*first}) < 2: sys.exit("these runs hold no two of the first tasks with a verdict. `board.py go furb first --tries 2` plays them")
-  ratio, price = against({task: own[task] for task in first if task in own}, there)[1], lambda tasks: sum(statistics.mean(row[1] for row in there[task]) for task in tasks)
-  tries = [row for rows in own.values() for row in rows]
-  whole = (ratio[0] * 2 * price(there) + price(control)) * sum(row[2] for row in tries) / sum(row[1] for row in tries)  # the bound holds what is billed, and the first tasks can be cheaper ones than the rest
-  print(f"furb on {len(own)} tasks, dollars {ratio[0]:.2f} [{ratio[1]:.2f} {ratio[2]:.2f}] of those of Pi on the board, and the whole would be billed ${whole:.2f}. The first tasks lack: {' '.join(task for task in first if len(own.get(task, ())) < 2) or 'nothing'}")
+  if len(own["furb"].keys() & own["pi"].keys() & {*first}) < 2: sys.exit("these runs hold no two of the first tasks with a verdict of furb and of pi. `board.py go furb first` and `board.py go pi first` play them")
+  ratio, price = against(own["furb"], own["pi"])[1], lambda rows, n: sum(statistics.mean(row[n] for row in tries) for tries in rows.values())
+  whole = sum(price(rows, 2) / price({task: there[task] for task in rows}, 1) for rows in own.values()) * price(there, 1)  # what is billed here for a dollar of Pi on the board, over all tasks
+  print(f"furb costs {ratio[0]:.2f} [{ratio[1]:.2f} {ratio[2]:.2f}] of the dollars of Pi, and the whole would be billed ${whole:.2f}. The first tasks lack: {' '.join(f'{way}/{task}' for way in ('furb', 'pi') for task in first if task not in own[way]) or 'nothing'}")
   print("the round", "ENDS here" if ratio[1] > 1 or whole > bound else "goes on")
 
 
 def table(runs):
   """The plan of the head, judged on these runs, and beside it where the board has the others."""
-  own, all_, (there, control, first) = ours(runs), public(), planned()
-  if [*own] == ["furb"]: return begun(own["furb"], there, control, first)
+  own, all_, (there, first) = ours(runs), public(), planned()
+  if not (own["furb"].keys() | own["pi"].keys()) - {*first}: return begun(own, there, first)
   if missing := [way for way in ("furb", "pi") if len(own[way]) < 2]: sys.exit(f"these runs hold no two tasks with a verdict of {' and of '.join(missing)}. `board.py take <run>` brings one")
+  furb, pi = own["furb"], own["pi"]
   def told(what, one, two):
     points, dollars, count, paid = against(one, two)
     print(f"{what}: {points[0]:+.1f} points [{points[1]:+.1f} {points[2]:+.1f}] on {count} tasks, dollars {dollars[0]:.2f} [{dollars[1]:.2f} {dollars[2]:.2f}] on {paid}")
     return points, dollars
-  for way, names, most in ("furb", there, 2), ("pi", control, 1):
+  for way in "furb", "pi":
     tries = [row for rows in own[way].values() for row in rows]
-    print(f"{way}: {sum(row[0] for row in tries)} of {len(tries)} solved for ${sum(row[1] for row in tries):.2f}. The plan lacks: {' '.join(task for task in sorted(names) if len(own[way].get(task, ())) < most) or 'nothing'}")
-  same, drift = told("Pi here beside Pi on the board, both on our host, the control", {task: own["pi"][task] for task in control if task in own["pi"]}, there)
-  points, dollars = told("furb here beside Pi on the board, both on our host", own["furb"], there)
-  told("the same without the tasks on which furb practised", {task: tries for task, tries in own["furb"].items() if task not in PRACTISED}, there)
-  told("the same without the tasks where the clock cut a try of either", *({task: tries for task, tries in rows.items() if not any(row[-1] for row in own["furb"].get(task, []) + there.get(task, []))} for rows in (own["furb"], there)))
-  middle, half = math.log(dollars[0] / drift[0]), math.hypot(*(math.log(one[2] / one[0]) for one in (dollars, drift)))
-  true = [math.exp(middle + side * half) for side in (0, -1, 1)]
-  print(f"furb costs less: {'HOLDS' if true[2] < 1 else 'is REFUTED' if true[1] > 1 else 'is NOT SHOWN'}, {true[0]:.2f} [{true[1]:.2f} {true[2]:.2f}] of the dollars of Pi, by the control")
-  print("furb solves no fewer:", "is NOT SHOWN, since Pi solves another share here than there" if same[1] > 0 or same[2] < 0 else "is REFUTED" if points[2] < 0 else "HOLDS" if points[1] > -8 else "is NOT SHOWN")
+    print(f"{way}: {sum(row[0] for row in tries)} of {len(tries)} solved for ${sum(row[1] for row in tries):.2f}. The plan lacks: {' '.join(sorted(there.keys() - own[way].keys())) or 'nothing'}")
+  points, dollars = told("furb beside Pi, both here", furb, pi)
+  told("the same without the tasks on which furb practised", {task: tries for task, tries in furb.items() if task not in PRACTISED}, pi)
+  told("the same without the tasks where the clock cut a try of either", {task: tries for task, tries in furb.items() if not any(row[-1] for row in tries + pi.get(task, []))}, pi)
+  print(f"furb costs less: {'HOLDS' if dollars[2] < 1 else 'is REFUTED' if dollars[1] > 1 else 'is NOT SHOWN'}")
+  print(f"furb solves no fewer: {'is REFUTED' if points[2] < 0 else 'HOLDS' if points[1] > -8 else 'is NOT SHOWN'}")
+  told("Pi here beside Pi on the board, both on our host: how far the board holds here", pi, there)
   for name, tasks in sorted(all_.items()): name != "pi" and told(f"  {name} beside Pi, both on the board", tasks, all_["pi"])
 
 
@@ -259,11 +256,11 @@ def main():
   if given.do == "play": return play(given.what, names, given.tries, given.beside, given.bound)
   compile((TOP / "boxes.py").read_text(), "boxes.py", "exec")  # a slip there ends each box within seconds, and costs all machines
   all_ = tasks()
-  if names in (["first"], ["rest"]): there, _, first = planned(); names = first if names == ["first"] else sorted({*there} - {*first})
+  if names in (["first"], ["rest"]): there, first = planned(); names = first if names == ["first"] else sorted({*there} - {*first})
   if wrong := set(names) - set(all_): sys.exit(f"no tasks of the board: {', '.join(sorted(wrong))}")
   if given.what in ("furb", "pi") and not given.bound: sys.exit("a real model needs --bound, the dollars that all machines together may take")
   most = clock()
-  order = sorted(names or (planned()[given.what == "pi"] if given.what in ("furb", "pi") else all_), key=lambda name: (all_[name].parent.parent.name, -most[name], name)); shares = [",".join(order[n::given.machines]) for n in range(min(given.machines, len(order)))]
+  order = sorted(names or (planned()[0] if given.what in ("furb", "pi") else all_), key=lambda name: (all_[name].parent.parent.name, -most[name], name)); shares = [",".join(order[n::given.machines]) for n in range(min(given.machines, len(order)))]
   sh("gh", "workflow", "run", "board.yml", "-R", "uael/furb-bench", *[word for key, value in {"way": given.what, "shares": json.dumps(shares), "tries": given.tries, "beside": given.beside, "furb": given.furb, "bound": given.bound / len(shares)}.items() for word in ("-f", f"{key}={value}")], check=True); time.sleep(6)
   print(sh("gh", "run", "list", "-R", "uael/furb-bench", "-w", "board.yml", "-L", "9", "--json", "databaseId,displayTitle", "--jq", f'[.[] | select(.displayTitle == "{given.what}")][0].databaseId').stdout.strip())
 
