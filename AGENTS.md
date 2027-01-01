@@ -15,7 +15,7 @@ The traps of a harness stand beside its function in `bench.py`, and what the hid
 - Play a release, or a clone of furb at one commit with its program in it, named by `--furb`, `--root` and `--label`, so that no open edit changes a round in its middle.
 - Play `smoke` and one task with `--model known` after each change of furb or of this folder. It costs nothing and proves the room, the log and the judge, and it says nothing of a model.
 - Begin a model that has no run yet with `smoke` and one task, and look at its `clock`: what each reply pays anew, although nothing changed, is a defect that all the others would pay for too.
-- **furb is played with the kits that ship**, and on Claude with the one that `prepare` brings.
+- **furb is played with the kits that ship**, in `board.py` with those alone that a task needs, as its plan says, and on Claude with the one that `prepare` brings.
 - Price a long session before you play it: add up each reply of recorded runs, with a context that grows up to the limit of that harness, and look that limit up.
 - Of a public bench, look first where its hidden tests stand: in SWE-Milestone the start of a feature already holds them.
 - Judge a changed text on a dear model by single replies before any round: send the first request of a task, or a later moment out of the log of a run, with the text changed. Ask three to ten times, with the older text beside it, and once more with a task that the text must not change.
