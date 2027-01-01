@@ -26,7 +26,7 @@ class Furb(BaseInstalledAgent):
     await environment.upload_dir(os.environ["BOARD_FURB"], "/opt/furb")
     words = settings(os.environ["BOARD_FURB"], f"openrouter/{os.environ['BOARD_MODEL']}/{os.environ['BOARD_EFFORT']}", os.environ["BOARD_URL"])
     await self.exec_as_root(environment, "chmod -R a+rX /opt/furb && ln -sf /opt/furb/furb /usr/local/bin/furb && { command -v python3 || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3; }; }")
-    await self.exec_as_agent(environment, f"mkdir -p {HOME} && printf %s {shlex.quote(words)} > {HOME}/furb.toml && export FURB_HOME=$(mktemp -d) && cp {HOME}/furb.toml "$FURB_HOME" && time (furb begin first && furb run first {shlex.quote(LOOK)} > /logs/agent/on.txt && furb end first && furb restart)")
+    await self.exec_as_agent(environment, f"mkdir -p {HOME} && printf %s {shlex.quote(words)} > {HOME}/furb.toml && export FURB_HOME=$(mktemp -d) && cp {HOME}/furb.toml $FURB_HOME && time (furb begin first && furb run first {shlex.quote(LOOK)} > /logs/agent/on.txt && furb end first && furb restart)")
 
   @with_prompt_template
   async def run(self, instruction, environment, context):
