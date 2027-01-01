@@ -96,7 +96,7 @@ class Meter(http.server.BaseHTTPRequestHandler):
     body.update(model=MODEL, provider={"order": [HOST], "allow_fallbacks": False}, reasoning={"effort": EFFORT}, usage={"include": True}); body.pop("reasoning_effort", 0); body.pop("stream_options", 0)
     row = {"trial": trial, "t": time.time(), "status": 0}
     try:
-      with urllib.request.urlopen(urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"]}), timeout=900) as answer:
+      with urllib.request.urlopen(urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": "Bearer " + Meter.key}), timeout=900) as answer:
         row["status"] = answer.status
         def heard():
           for line in answer:
@@ -118,9 +118,20 @@ class Meter(http.server.BaseHTTPRequestHandler):
       note("calls.jsonl", row)
 
 
+def paid(bound):
+  """The key, once OpenRouter says for nothing that it takes it and that this much is left on it: else no box is built."""
+  key = os.environ.get("OPENROUTER_API_KEY", "").strip()  # a line end that came along with it is no header
+  if not key: sys.exit("no OPENROUTER_API_KEY in the secrets of uael/furb-bench. Its person sets one: gh secret set OPENROUTER_API_KEY -R uael/furb-bench")
+  try: left = json.load(urllib.request.urlopen(urllib.request.Request("https://openrouter.ai/api/v1/key", headers={"Authorization": "Bearer " + key}), timeout=60))["data"]["limit_remaining"]
+  except urllib.error.HTTPError as no: sys.exit(f"OpenRouter does not take the key in the secrets: {no.code}")
+  if left is not None and left < bound: sys.exit(f"the key has {left:.2f} dollars left below its limit, and this machine may take {bound:.2f}")
+  print("the key holds,", "with no limit" if left is None else f"{left:.2f} dollars are left on it", flush=True)
+  return key
+
+
 def play(way, names, tries, beside, bound):
   """Each task so many times, some beside each other, and a row for each with the verdict of its judge."""
-  Meter.way, Meter.bound, all_ = way, bound, tasks(); STORE.mkdir(exist_ok=True)
+  Meter.way, Meter.bound, Meter.key = way, bound, way in ("furb", "pi") and paid(bound); all_ = tasks(); STORE.mkdir(exist_ok=True)
   server = http.server.ThreadingHTTPServer(("0.0.0.0", 0), Meter); server.daemon_threads = True; threading.Thread(target=server.serve_forever, daemon=True).start()
   harness = way.removeprefix("known-")
 
