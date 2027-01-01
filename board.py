@@ -264,6 +264,7 @@ def main():
   if names in (["first"], ["rest"]): there, first = planned(); names = first if names == ["first"] else sorted({*there} - {*first})
   if wrong := set(names) - set(all_): sys.exit(f"no tasks of the board: {', '.join(sorted(wrong))}")
   if given.what in ("furb", "pi") and not given.bound: sys.exit("a real model needs --bound, the dollars that all machines together may take")
+  if sh("gh", "release", "view", given.furb, "-R", "uael/furb").returncode: sys.exit(f"uael/furb has no release {given.furb}: name one by --furb")
   most = clock()
   order = sorted(names or (planned()[0] if given.what in ("furb", "pi") else all_), key=lambda name: (all_[name].parent.parent.name, -most[name], name)); shares = [",".join(order[n::given.machines]) for n in range(min(given.machines, len(order)))]
   sh("gh", "workflow", "run", "board.yml", "-R", "uael/furb-bench", *[word for key, value in {"way": given.what, "shares": json.dumps(shares), "tries": given.tries, "beside": given.beside, "furb": given.furb, "bound": given.bound / len(shares)}.items() for word in ("-f", f"{key}={value}")], check=True); time.sleep(6)
