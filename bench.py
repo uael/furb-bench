@@ -103,7 +103,7 @@ def near(task, home, tmp, app=None):
   """The environment of a task: the same for each harness and for the judge. What a task needs, such as the pnpm that it names, stands in `base` with its version. pnpm 12 first installs again
   when somebody says `pnpm test`, and with no network it stands there for ever: `pnpm_config_verify_deps_before_run` turns that off."""
   venv = BASE / (task.split("-")[0] + "-venv")
-  paths = [venv / "bin"] * venv.exists() + [f"{app}/node_modules/.bin"] * (app is not None and (app / "node_modules/node").exists()) + [BASE / "go/bin", BASE / "npm/bin", "/opt/homebrew/bin", HOME / ".local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"]
+  paths = [venv / "bin"] * venv.exists() + [f"{app}/node_modules/.bin"] * (app is not None and (app / "node_modules/node").exists()) + [BASE / "bin", BASE / "go/bin", BASE / "npm/bin", "/opt/homebrew/bin", HOME / ".local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"]
   return {**({"PYTHONPATH": f"{app}/src:{app}"} if app and venv.exists() else {}), "PATH": ":".join(map(str, paths)), "HOME": str(home), "TMPDIR": str(tmp), "LANG": "en_US.UTF-8", "USER": os.environ["USER"], "LOGNAME": os.environ["USER"], "SHELL": "/bin/bash",
     "GOPATH": str(BASE / "go"), "GOCACHE": str(app.parent / "gocache" if app else BASE / "gocache"), "GOFLAGS": "-modcacherw", "COREPACK_HOME": str(BASE / "corepack"), "pnpm_config_verify_deps_before_run": "false", **dict.fromkeys(("VITEST_MAX_WORKERS", "VITEST_MAX_FORKS", "VITEST_MAX_THREADS", "PYTEST_XDIST_AUTO_NUM_WORKERS"), "2"), "GOMAXPROCS": "4", "npm_config_update_notifier": "false", "GIT_AUTHOR_NAME": "dev", "GIT_AUTHOR_EMAIL": "dev@example.com", "GIT_COMMITTER_NAME": "dev", "GIT_COMMITTER_EMAIL": "dev@example.com"}
 
@@ -187,6 +187,8 @@ git config core.hooksPath /dev/null; {TASKS[task]}; git ls-files -o --exclude-st
   APPS.mkdir(parents=True, exist_ok=True)
   for name, words in INSTALL.items():
     if name in (harnesses or name).split(",") and not (APPS / name).exists(): sh("bash", "-ec", words, cwd=APPS, check=True)
+  for tool in ("rg", "fd"):  # Pi fetches these two for itself at its first start, which no room can, so each harness has the same ones
+    if not (BASE / "bin" / tool).exists(): (BASE / "bin").mkdir(exist_ok=True); shutil.copy(HOME / ".pi/agent/bin" / tool, BASE / "bin" / tool)
   for tool in ("junit-to-ctrf@0.0.14", "corepack@0.34.7"):  # corepack holds the pnpm that a task names, for a room with no network
     if not (BASE / "npm/bin" / tool.split("@")[0]).exists(): sh("npm", "install", "-g", "--prefix", BASE / "npm", tool, check=True)
   with concurrent.futures.ThreadPoolExecutor(3) as side: found = [*side.map(ready, asked())]
