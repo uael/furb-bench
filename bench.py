@@ -495,7 +495,7 @@ class Run:
     if not row["calls"]: return "it asked no model: " + (self.kept / "said.txt").read_text(errors="replace")[-300:]
     ways = [way for way in lines(STORE / "door.jsonl" if self.model in KEEPS else CALLS) if way["trial"] == self.id and way["t"] > row["t"] - 1]
     if ways and (last := ways[-1]).get("error"): return f"its last call failed: {last['error']}"
-    if row["code"] == "timeout" and (lost := [way for way in ways if way.get("error") and way.get("status", 599) == 599]): return f"its time ran out, and {len(lost)} of its calls found no network: {lost[-1]['error']}"
+    if row.get("code") == "timeout" and (lost := [way for way in ways if way.get("error") and way.get("status", 599) == 599]): return f"its time ran out, and {len(lost)} of its calls found no network: {lost[-1]['error']}"
 
   def logs(self):
     """The agent that was asked goes before those that it began. This disk finds the LOG of a browser under the name `log` too, and 59 of them once left a run without its verdict."""
@@ -570,7 +570,8 @@ def opened(log):
 def told(log):
   """The rows of a log of furb as (row, when, words). The end of a reply has its program and what it used, what a person asks is an ask, and an agent is created behind the rows that it has of the one whose copy it is."""
   with opened(log) as db:
-    rows = [(row, at, json.loads(said)) for row, at, said in db.execute("select row, at, said from log order by row")]
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from tokens import whole  # a long text stands apart from the rows that say it
+    rows = [(row, at, whole(db, said)) for row, at, said in db.execute("select row, at, said from log order by row")]
     one, code = json.loads(db.execute("select said from stands").fetchone()[0])[0], collections.defaultdict(str)
   for n, (row, at, words) in enumerate(rows):
     if words[0] == "wrote": code[words[1]] += words[2] or ""
