@@ -20,8 +20,9 @@ The plan, as it was written down before the first run with a real model:
 - What is on in furb: of the kits of its release those for what Pi has in itself, which are providers, rules, images and compact, and no other, so this is not quite the furb of a first start. Nothing of a person is there. furb shortens its past at 629,000 tokens, and the longest of the ten tasks had 160,000. on.txt of each trial shows all of it.
 - The round begins with 20 of the 163, drawn by chance, which count in it as all others. It ends there when the interval of the dollars of furb over those of Pi on the board lies above 1 already, or when at their price the whole would pass the bound. Then that is told as its result.
 - The control says whether the public tries hold here: the dollars of Pi here over those of Pi there, and what it solves more. By the spread of those tries it is sharp to 14 percent. Tries on another host count nowhere, since the same harness cost 1.20 times as much [1.11 1.29] at the same task of DeepSWE on one of them as on ours.
-- First question: does furb cost less? Its dollars here over those of Pi there, by the mean over the tasks of what the logs differ, divided by the control, whose 95 % interval widens its own. It HOLDS when that interval lies below 1, is REFUTED when it lies above, and is NOT SHOWN else. By the spread of the tries it leaves 16 percent to each side.
+- First question: does furb cost less? Its dollars here over those of Pi there, over all tries, by the mean over the tasks of what the logs differ, divided by the control, whose 95 % interval widens its own. It HOLDS when that interval lies below 1, is REFUTED when it lies above, and is NOT SHOWN else. By the spread of the tries it leaves 16 percent to each side.
 - Second question: does furb solve no fewer? It is REFUTED when the interval of what furb here solves more than Pi there, in points of 100, lies below 0, HOLDS when it lies above -8, and is NOT SHOWN else, or when Pi here solves another share than there. This leaves 5 points to each side.
+- A try that the clock of its task cut has the dollars of a part of the work, and furb and Pi are not cut at the same place. So a second row, which decides nothing, leaves out each task where the clock cut a try of either side.
 - Where the first is NOT SHOWN, more tries of Pi make it sharper, 3 dollars for 60 tasks: that is said with the result, and not played in silence.
 - It says nothing of minutes, of other models or of long work.
 """
@@ -57,6 +58,11 @@ def tasks():
       for words in ("init", "-q"), ("fetch", "-q", "--depth", "1", source, commit), ("checkout", "-q", "FETCH_HEAD"): sh("git", "-C", at, *words, check=True)
     found.update({one.parent.name: one.parent for one in sorted(at.glob("tasks/*/task.toml")) if one.parent.name not in without.split()})
   return found
+
+
+def clock():
+  """The seconds that each task gives its agent."""
+  return {name: float(re.search(r"\[agent\][^\[]*?timeout_sec = ([\d.]+)", (at / "task.toml").read_text())[1]) for name, at in tasks().items()}
 
 
 def known(harness, task, asked):
@@ -164,12 +170,12 @@ def play(way, names, tries, beside, bound):
 
 
 def public(host=""):
-  """What each harness of the board did with this model at this effort, on this host or on all: for each task its tries, each as whether it solved the task and its dollars. The board takes out a try that a machine ended, and so three are left."""
+  """What each harness of the board did with this model at this effort, on this host or on all: for each task its tries, each as whether it solved the task, its dollars, and last whether the clock of the task cut it. The board takes out a try that a machine ended, and so three are left."""
   if not (at := STORE / "trials.csv.gz").exists(): STORE.mkdir(exist_ok=True); urllib.request.urlretrieve("https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/trials.csv.gz", at)
-  found, off = collections.defaultdict(lambda: collections.defaultdict(list)), []
+  found, off, most = collections.defaultdict(lambda: collections.defaultdict(list)), [], clock()
   for row in csv.DictReader(gzip.open(at, "rt")):
     if row["model"].lower().endswith(MODEL.split("/")[1]) and row["effort"] == EFFORT and row["provider"].startswith(host) and row["verdict"] in ("pass", "fail"):
-      paid = float(row["cost_usd"] or 0); found[row["harness"]][row["task"]].append((row["verdict"] == "pass", paid))
+      paid = float(row["cost_usd"] or 0); found[row["harness"]][row["task"]].append((row["verdict"] == "pass", paid, float(row["agent_s"] or 0) >= most.get(row["task"], math.inf)))
       if paid and row["harness"] == "pi" and row["provider"] == HOST.partition("/")[0]: off.append(abs(dollars(*(float(row[key + "_tokens"]) for key in ("input", "cached", "output"))) / paid - 1))
   if not off and not host or off and statistics.median(off) > .01: sys.exit(f"PRICE is not the list of the board: its dollars for Pi differ by {statistics.median(off or [1]):.0%}")
   return found
@@ -183,11 +189,11 @@ def planned():
 
 def ours(runs):
   """The same of what our own runs gave, each harness by its way. A try with no verdict was ended by the machine, and one more was played for it."""
-  found = collections.defaultdict(lambda: collections.defaultdict(list))
+  found, most = collections.defaultdict(lambda: collections.defaultdict(list)), clock()
   for path in (path for run in runs for path in sorted((STORE / run).glob("share-*/share.tgz"))):
     with tarfile.open(path) as tar:
       for row in map(json.loads, tar.extractfile("rows.jsonl") if "rows.jsonl" in tar.getnames() else ()):
-        if row["reward"] is not None: found[row["way"]][row["task"]].append((row["reward"] >= 1, dollars(row["input"], row["cached"], row["output"]), row["billed"]))
+        if row["reward"] is not None: found[row["way"]][row["task"]].append((row["reward"] >= 1, dollars(row["input"], row["cached"], row["output"]), row["billed"], (row.get("seconds") or 0) >= most[row["task"]]))
   return found
 
 
@@ -232,6 +238,7 @@ def table(runs):
   same, drift = told("Pi here beside Pi on the board, both on our host, the control", {task: own["pi"][task] for task in control if task in own["pi"]}, there)
   points, dollars = told("furb here beside Pi on the board, both on our host", own["furb"], there)
   told("the same without the tasks on which furb practised", {task: tries for task, tries in own["furb"].items() if task not in PRACTISED}, there)
+  told("the same without the tasks where the clock cut a try of either", *({task: tries for task, tries in rows.items() if not any(row[-1] for row in own["furb"].get(task, []) + there.get(task, []))} for rows in (own["furb"], there)))
   middle, half = math.log(dollars[0] / drift[0]), math.hypot(*(math.log(one[2] / one[0]) for one in (dollars, drift)))
   true = [math.exp(middle + side * half) for side in (0, -1, 1)]
   print(f"furb costs less: {'HOLDS' if true[2] < 1 else 'is REFUTED' if true[1] > 1 else 'is NOT SHOWN'}, {true[0]:.2f} [{true[1]:.2f} {true[2]:.2f}] of the dollars of Pi, by the control")
@@ -255,8 +262,8 @@ def main():
   if names in (["first"], ["rest"]): there, _, first = planned(); names = first if names == ["first"] else sorted({*there} - {*first})
   if wrong := set(names) - set(all_): sys.exit(f"no tasks of the board: {', '.join(sorted(wrong))}")
   if given.what in ("furb", "pi") and not given.bound: sys.exit("a real model needs --bound, the dollars that all machines together may take")
-  most = lambda name: float(re.search(r"\[agent\][^\[]*?timeout_sec = ([\d.]+)", (all_[name] / "task.toml").read_text())[1])
-  order = sorted(names or (planned()[given.what == "pi"] if given.what in ("furb", "pi") else all_), key=lambda name: (all_[name].parent.parent.name, -most(name), name)); shares = [",".join(order[n::given.machines]) for n in range(min(given.machines, len(order)))]
+  most = clock()
+  order = sorted(names or (planned()[given.what == "pi"] if given.what in ("furb", "pi") else all_), key=lambda name: (all_[name].parent.parent.name, -most[name], name)); shares = [",".join(order[n::given.machines]) for n in range(min(given.machines, len(order)))]
   sh("gh", "workflow", "run", "board.yml", "-R", "uael/furb-bench", *[word for key, value in {"way": given.what, "shares": json.dumps(shares), "tries": given.tries, "beside": given.beside, "furb": given.furb, "bound": given.bound / len(shares)}.items() for word in ("-f", f"{key}={value}")], check=True); time.sleep(6)
   print(sh("gh", "run", "list", "-R", "uael/furb-bench", "-w", "board.yml", "-L", "9", "--json", "databaseId,displayTitle", "--jq", f'[.[] | select(.displayTitle == "{given.what}")][0].databaseId').stdout.strip())
 
