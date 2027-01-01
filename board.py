@@ -247,6 +247,7 @@ def main():
   if given.do == "take": return print(sh("gh", "run", "download", given.what, "-R", "uael/furb-bench", "-D", STORE / given.what, check=True).stdout, STORE / given.what)
   if given.do == "table": return table(given.what.split(","))
   if given.do == "play": return play(given.what, names, given.tries, given.beside, given.bound)
+  compile((TOP / "boxes.py").read_text(), "boxes.py", "exec")  # a slip there ends each box within seconds, and costs all machines
   all_ = tasks()
   if names in (["first"], ["rest"]): there, _, first = planned(); names = first if names == ["first"] else sorted({*there} - {*first})
   if wrong := set(names) - set(all_): sys.exit(f"no tasks of the board: {', '.join(sorted(wrong))}")
