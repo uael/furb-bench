@@ -641,9 +641,12 @@ def served(names):
 def stopped(*_):
   """Ends what stands in the rooms of its runs before this program ends. A harness has a process group of its own, so it hears of no stop: four of them went on asking their models once."""
   ONE.acquire(timeout=5)  # From here no run begins and none writes its line: each that was ended made room for the next one, so a stop in one round began and killed all eight that were left.
-  for run in LIVE:
-    for place in (run.room, ROOMS / "judge" / run.id): ended(place)
+  subprocess.Popen([sys.executable, "-I", pathlib.Path(__file__).resolve(), "ends", *(place for run in LIVE for place in (run.room, ROOMS / "judge" / run.id))], start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # who stops this program kills it a moment later, and six runs of a round were left alive for a day, as the look at each room takes seconds
   os._exit(143)
+
+
+def ends(*rooms):
+  for room in rooms: ended(pathlib.Path(room))
 
 
 def dearest(names):
@@ -850,4 +853,4 @@ if __name__ == "__main__":
     else: words.append(one)
   if given["model"] == "known": RUNS = STORE / "known.jsonl"  # what cost nothing and shows nothing of a model is no run of a round
   given["furb"] = os.path.realpath(os.path.expanduser(given["furb"])); given["root"] = os.path.realpath(os.path.expanduser(given["root"] or os.path.dirname(given["furb"])))  # as `walls` compares them
-  {one.__name__: one for one in (prepare, smoke, play, finish, table, rejudge, why, clock, parts, turns)}.get(words[0] if words else "", lambda *_: sys.exit(__doc__))(*words[1:])
+  {one.__name__: one for one in (prepare, smoke, play, finish, table, rejudge, why, clock, parts, turns, ends)}.get(words[0] if words else "", lambda *_: sys.exit(__doc__))(*words[1:])
