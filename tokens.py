@@ -1,10 +1,12 @@
 """What the replies of real sessions cost: how much of the input came from the cache, why the rest did not, and on which texts the dollars went.
 
-python3 -B tokens.py [HOURS] [FURB_HOME]..    the sessions of these homes with a reply in these hours: 24, and $FURB_HOME or ~/.furb, without words
-python3 -B tokens.py FOLDER                   each reply of one session: the silence before it, its account, the tokens read, written, paid to keep the cache and out, and why it paid again
+uv run -q --no-project -p 3.14 python -B tokens.py [HOURS] [FURB_HOME]..    the sessions of these homes with a reply in these hours: 24, and $FURB_HOME or ~/.furb, without words
+uv run -q --no-project -p 3.14 python -B tokens.py FOLDER                   each reply of one session: the silence before it, its account, the tokens read, written, paid to keep the cache and out, and why it paid again
 
 It reads the logs and writes nothing. The dollars are those that the provider told, at list price also on a subscription. On which text they fell follows from its length, so a share is close and not exact. It ends with 1 when of 20 replies or more less than 95 of 100 tokens came from the cache."""
-import collections, glob, json, os, re, shutil, sqlite3, sys, time
+import collections, functools, glob, json, os, re, shutil, sqlite3, sys, time
+try: from compression import zstd
+except ImportError: sys.exit("tokens.py needs Python 3.14, which reads what furb packed: uv run -q --no-project -p 3.14 python -B tokens.py")
 
 ENGINE = os.path.join(os.environ.get("FURB_ROOT") or os.path.dirname(os.path.realpath(shutil.which("furb") or "furb")), "crates/furb-agent/text/engine.min.py")  # what each model reads first, in the furb of this machine
 KINDS = {"^first$": "what the kits say at the start", "^@": "words of people", "^program ": "its own programs", "^by the hand ": "programs of people and kits", r"^(reply|bash|read|write|run)\d": "what programs brought", r"ask\d+$": "asks and answers", "^kit ": "kits that changed", "^skill": "skills", "^past$": "what a compact kept", "^turn$": "turns"}
@@ -14,10 +16,21 @@ ENOUGH, LEAST, LIFE = 0.95, 20, 300  # of the input from the cache, replies that
 def size(used): return used["read"] + used["written"] + used["new"]
 
 
+@functools.lru_cache(2)
+def unpacked(db, pack): return zstd.decompress(db.execute("select said from pack where one = ?", (pack,)).fetchone()[0])
+
+
+def text(db, sha):
+  """A long text by its digest. One that only an earlier life of its agent names stands in a pack with others, and a furb of before knows no packs."""
+  if row := db.execute("select text from text where sha = ?", (sha,)).fetchone(): return row[0]
+  pack, at, size = db.execute("select pack, at, size from packed where sha = ?", (sha,)).fetchone()
+  return unpacked(db, pack)[at:at + size].decode()
+
+
 # Of its rows `program replyN` is what an agent wrote, a statement each, and `you ran replyN` only what a cut kept: whoever counts use takes the first alone.
 def whole(db, said):
   """The words of a row. A long text stands apart from it, once for all rows that say it."""
-  return json.loads(re.sub(r'{"the text":"(\w{64})"}', lambda one: json.dumps(*db.execute("select text from text where sha = ?", one.groups()).fetchone()), said))
+  return json.loads(re.sub(r'{"the text":"(\w{64})"}', lambda one: json.dumps(text(db, one[1])), said))
 
 
 def replies(log):
