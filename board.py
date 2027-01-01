@@ -16,6 +16,7 @@ All 195 tasks count. On 29 December 2026 the known solution passed 192 of them i
 The plan, as it was written down before the first run with a real model:
 - What others measured is not paid again. On our host of the model, deepinfra, Pi has 402 tries with a verdict at 163 of the tasks, from 20 October to 21 November 2026. furb plays these 163 twice, and Pi 60 of them once in the same hours, drawn by chance, as the control. At the price of Pi that takes 18 dollars by the list of the board, and some 20 as the host bills it, and the bound is 25.
 - Ten tasks come before it, by furb alone, to see that it works here with a real model. They stand in no table. What they teach may still change furb, and from then on it is one release, v0.6.0.
+- Behind these ten, on 1 January 2027 from 14:00 on, furb practises on 20 of the 163, those of PRACTISED, and once more on gcode-to-text of the ten. They are the first 20 by the sha256 of their names, and none of the 20 with which the round begins. What they teach is repaired where it hurts any work, and nothing is changed for one task. They count in the round as all others, and its result is told with them and without them.
 - What is on in furb: of the kits of its release those for what Pi has in itself, which are providers, rules, images and compact, and no other, so this is not quite the furb of a first start. Nothing of a person is there. furb shortens its past at 629,000 tokens, and the longest of the ten tasks had 160,000. on.txt of each trial shows all of it.
 - The round begins with 20 of the 163, drawn by chance, which count in it as all others. It ends there when the interval of the dollars of furb over those of Pi on the board lies above 1 already, or when at their price the whole would pass the bound. Then that is told as its result.
 - The control says whether the public tries hold here: the dollars of Pi here over those of Pi there, and what it solves more. By the spread of those tries it is sharp to 14 percent. Tries on another host count nowhere, since the same harness cost 1.20 times as much [1.11 1.29] at the same task of DeepSWE on one of them as on ours.
@@ -34,6 +35,7 @@ SETS = {  # each set at the commit of the board, and what the board left out: ta
 }
 MODEL, HOST, EFFORT, WINDOW, LONGEST = "deepseek/deepseek-v4.1-flash", "deepinfra/fp8", "low", 1048576, 393216
 PRICE = (0.13, 0.002, 0.59)  # dollars for a million tokens as the board counts them: new, from the cache, written. public() holds it against the board
+PRACTISED = {*"build-pmars regex-log password-recovery extract-elf numba-stencil-boundary-modes sqlite-db-truncate vulnerable-secret fastapi-deprecation-response-headers feal-differential-cryptanalysis headless-terminal hf-model-inference pytorch-model-recovery fastapi-implicit-head-options claude-code-by-agents-recursive-delegation testem-bail-on-test-failure psd-tools-blend-range-api sparql-university feal-linear-cryptanalysis gpt2-codegolf adaptive-rejection-sampler".split()}  # played before the round, so its result is told without them too
 GATE = "172.17.0.1"  # the machine, as each box of Docker sees it
 PI, BEFORE = "1.2.0", "2026-11-21"  # the Pi of the board, with the packages of the day of its last runs
 LOCK = threading.Lock()
@@ -229,6 +231,7 @@ def table(runs):
     print(f"{way}: {sum(row[0] for row in tries)} of {len(tries)} solved for ${sum(row[1] for row in tries):.2f}. The plan lacks: {' '.join(task for task in sorted(names) if len(own[way].get(task, ())) < most) or 'nothing'}")
   same, drift = told("Pi here beside Pi on the board, both on our host, the control", {task: own["pi"][task] for task in control if task in own["pi"]}, there)
   points, dollars = told("furb here beside Pi on the board, both on our host", own["furb"], there)
+  told("the same without the tasks on which furb practised", {task: tries for task, tries in own["furb"].items() if task not in PRACTISED}, there)
   middle, half = math.log(dollars[0] / drift[0]), math.hypot(*(math.log(one[2] / one[0]) for one in (dollars, drift)))
   true = [math.exp(middle + side * half) for side in (0, -1, 1)]
   print(f"furb costs less: {'HOLDS' if true[2] < 1 else 'is REFUTED' if true[1] > 1 else 'is NOT SHOWN'}, {true[0]:.2f} [{true[1]:.2f} {true[2]:.2f}] of the dollars of Pi, by the control")
