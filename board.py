@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """furb on the tasks of the Harness Leaderboard, whose runs of 28 other harnesses are public: https://huggingface.co/spaces/harness-hub/harness-leaderboard
 
-  board.py go <way> [task,..] [--machines 8] [--tries 1] [--beside 2] [--furb v0.6.0] [--bound 0]   deals the tasks to machines of GitHub, and prints the run
+  board.py go <way> [task,..|first|rest] [--machines 8] [--tries 1] [--beside 2] [--furb v0.6.0] [--bound 0]   deals the tasks to machines of GitHub, and prints the run
   board.py take <run>                                                                                brings what a run of GitHub gave into board/<run>
-  board.py table <run,..>                                                                            judges these runs of furb and of Pi by the plan below
+  board.py table <run,..>                                                                            judges these runs of furb and of Pi by the plan below, and the first 20 tasks of furb alone by what ends the round there
   board.py play <way> <task,..> ..                                                                    what each machine does: it needs Docker, Harbor and x86
 
 A way is `oracle`, the known solution by Harbor itself, `nop`, which does nothing, `furb`, `pi`, or `known-furb` and `known-pi`: the harness itself, whose model is this file and lays the known solution, at no cost.
@@ -15,7 +15,8 @@ All 195 tasks count. On 29 December 2026 the known solution passed 192 of them i
 
 The plan, as it was written down before the first run with a real model:
 - What others measured is not paid again. On our host of the model, deepinfra, Pi has 402 tries with a verdict at 163 of the tasks, from 20 October to 21 November 2026. furb plays these 163 twice, and Pi 60 of them once in the same hours, drawn by chance, as the control. At the price of Pi that takes 18 dollars, where both on all 195 took 41, and the bound is 25.
-- Ten tasks come before it, once by each, to see that both work here with a real model. They stand in no table. What they teach may still change furb, and from then on it is one release.
+- Ten tasks come before it, by furb alone, to see that it works here with a real model. They stand in no table. What they teach may still change furb, and from then on it is one release, v0.6.0.
+- The round begins with 20 of the 163, drawn by chance, which count in it as all others. It ends there when the interval of the dollars of furb over those of Pi on the board lies above 1 already, or when at their price the whole would pass the bound. Then that is told as its result.
 - The control says whether the public tries hold here: the dollars of Pi here over those of Pi there, and what it solves more. By the spread of those tries it is sharp to 14 percent. Tries on another host count nowhere, since the same harness cost 1.20 times as much [1.11 1.29] at the same task of DeepSWE on one of them as on ours.
 - First question: does furb cost less? Its dollars here over those of Pi there, by the mean over the tasks of what the logs differ, divided by the control, whose 95 % interval widens its own. It HOLDS when that interval lies below 1, is REFUTED when it lies above, and is NOT SHOWN else. By the spread of the tries it leaves 16 percent to each side.
 - Second question: does furb solve no fewer? It is REFUTED when the interval of what furb here solves more than Pi there, in points of 100, lies below 0, HOLDS when it lies above -8, and is NOT SHOWN else, or when Pi here solves another share than there. This leaves 5 points to each side.
@@ -168,9 +169,9 @@ def public(host=""):
 
 
 def planned():
-  """What Pi did on our host, at the tasks that furb plays, and those that Pi plays here as the control."""
+  """What Pi did on our host, at the tasks that furb plays, those that Pi plays here as the control, and those with which furb begins."""
   there = public(HOST.partition("/")[0])["pi"]
-  return there, sorted(random.Random(195).sample(sorted(there), 60))
+  return there, sorted(random.Random(195).sample(sorted(there), 60)), sorted(random.Random(20).sample(sorted(there), 20))
 
 
 def ours(runs):
@@ -199,9 +200,19 @@ def against(one, other):
   return ends([of(one[task], solved) - of(other[task], solved) for task in both]), [math.exp(end) for end in logs], len(both), len(paid)
 
 
+def begun(own, there, control, first, bound=25):
+  """Whether the round goes on behind its first tasks."""
+  if len(own.keys() & {*first}) < 2: sys.exit("these runs hold no two of the first tasks with a verdict. `board.py go furb first --tries 2` plays them")
+  dollars, price = against({task: own[task] for task in first if task in own}, there)[1], lambda tasks: sum(statistics.mean(row[1] for row in there[task]) for task in tasks)
+  whole = dollars[0] * 2 * price(there) + price(control)  # the first tasks can be cheaper ones than the rest
+  print(f"furb on {len(own)} tasks, dollars {dollars[0]:.2f} [{dollars[1]:.2f} {dollars[2]:.2f}] of those of Pi on the board, and the whole would take ${whole:.2f}. The first tasks lack: {' '.join(task for task in first if len(own.get(task, ())) < 2) or 'nothing'}")
+  print("the round", "ENDS here" if dollars[1] > 1 or whole > bound else "goes on")
+
+
 def table(runs):
   """The plan of the head, judged on these runs, and beside it where the board has the others."""
-  own, all_, (there, control) = ours(runs), public(), planned()
+  own, all_, (there, control, first) = ours(runs), public(), planned()
+  if [*own] == ["furb"]: return begun(own["furb"], there, control, first)
   if missing := [way for way in ("furb", "pi") if len(own[way]) < 2]: sys.exit(f"these runs hold no two tasks with a verdict of {' and of '.join(missing)}. `board.py take <run>` brings one")
   def told(what, one, two):
     points, dollars, count, paid = against(one, two)
@@ -231,6 +242,7 @@ def main():
   if given.do == "table": return table(given.what.split(","))
   if given.do == "play": return play(given.what, names, given.tries, given.beside, given.bound)
   all_ = tasks()
+  if names in (["first"], ["rest"]): there, _, first = planned(); names = first if names == ["first"] else sorted({*there} - {*first})
   if wrong := set(names) - set(all_): sys.exit(f"no tasks of the board: {', '.join(sorted(wrong))}")
   if given.what in ("furb", "pi") and not given.bound: sys.exit("a real model needs --bound, the dollars that all machines together may take")
   most = lambda name: float(re.search(r"\[agent\][^\[]*?timeout_sec = ([\d.]+)", (all_[name] / "task.toml").read_text())[1])
