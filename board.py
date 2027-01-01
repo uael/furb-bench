@@ -14,7 +14,7 @@ What is not: the machines, so no seconds are compared but beside the control, wh
 All 195 tasks count. On 29 December 2026 the known solution passed 192 of them in these boxes. Those of build-cython-ext, mcmc-sampling-stan and protein-assembly fetch what has changed since, but their judges still run, and agents of the board solved each. Where nothing was done, the judge passed none of the 195.
 
 The plan, as it was written down before the first run with a real model:
-- What others measured is not paid again. On our host of the model, deepinfra, Pi has 402 tries with a verdict at 163 of the tasks, from 20 October to 21 November 2026. furb plays these 163 twice, and Pi 60 of them once in the same hours, drawn by chance, as the control. At the price of Pi that takes 18 dollars, where both on all 195 took 41, and the bound is 25.
+- What others measured is not paid again. On our host of the model, deepinfra, Pi has 402 tries with a verdict at 163 of the tasks, from 20 October to 21 November 2026. furb plays these 163 twice, and Pi 60 of them once in the same hours, drawn by chance, as the control. At the price of Pi that takes 18 dollars by the list of the board, and some 20 as the host bills it, and the bound is 25.
 - Ten tasks come before it, by furb alone, to see that it works here with a real model. They stand in no table. What they teach may still change furb, and from then on it is one release, v0.6.0.
 - The round begins with 20 of the 163, drawn by chance, which count in it as all others. It ends there when the interval of the dollars of furb over those of Pi on the board lies above 1 already, or when at their price the whole would pass the bound. Then that is told as its result.
 - The control says whether the public tries hold here: the dollars of Pi here over those of Pi there, and what it solves more. By the spread of those tries it is sharp to 14 percent. Tries on another host count nowhere, since the same harness cost 1.20 times as much [1.11 1.29] at the same task of DeepSWE on one of them as on ours.
@@ -32,12 +32,13 @@ SETS = {  # each set at the commit of the board, and what the board left out: ta
   "terminal": ("https://github.com/harbor-framework/terminal-bench-2-1.git", "d49e28f1e4ddd13d289e85a5f312a66750951932", "qemu-startup qemu-alpine-ssh"),
 }
 MODEL, HOST, EFFORT, WINDOW, LONGEST = "deepseek/deepseek-v4.1-flash", "deepinfra/fp8", "low", 1048576, 393216
-PRICE = (0.2, 0.006, 0.6)  # dollars for a million tokens as the board counts them: new, from the cache, written
+PRICE = (0.13, 0.002, 0.59)  # dollars for a million tokens as the board counts them: new, from the cache, written. public() holds it against the board
 GATE = "172.17.0.1"  # the machine, as each box of Docker sees it
 PI, BEFORE = "1.2.0", "2026-11-21"  # the Pi of the board, with the packages of the day of its last runs
 LOCK = threading.Lock()
 
 
+def dollars(read, cached, written): return ((read - cached) * PRICE[0] + cached * PRICE[1] + written * PRICE[2]) / 1e6
 def sh(*words, **more): return subprocess.run([str(word) for word in words], text=True, **{"capture_output": True, **more})
 def note(name, row):
   with LOCK, open(STORE / name, "a") as file: file.write(json.dumps(row) + "\n")
@@ -114,7 +115,7 @@ class Meter(http.server.BaseHTTPRequestHandler):
       row["error"] = repr(no)
       if not row["status"]: self.says(502, {"error": {"message": row["error"]}})
     finally:
-      row["took"] = round(time.time() - row["t"], 3); row["usd"] = ((row.get("input", 0) - row.get("cached", 0)) * PRICE[0] + row.get("cached", 0) * PRICE[1] + row.get("output", 0) * PRICE[2]) / 1e6
+      row["took"] = round(time.time() - row["t"], 3); row["usd"] = dollars(row.get("input", 0), row.get("cached", 0), row.get("output", 0))
       with LOCK: Meter.spent += row.get("billed") or row["usd"]
       note("calls.jsonl", row)
 
@@ -162,9 +163,12 @@ def play(way, names, tries, beside, bound):
 def public(host=""):
   """What each harness of the board did with this model at this effort, on this host or on all: for each task its tries, each as whether it solved the task and its dollars. The board takes out a try that a machine ended, and so three are left."""
   if not (at := STORE / "trials.csv.gz").exists(): STORE.mkdir(exist_ok=True); urllib.request.urlretrieve("https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results/trials.csv.gz", at)
-  found = collections.defaultdict(lambda: collections.defaultdict(list))
+  found, off = collections.defaultdict(lambda: collections.defaultdict(list)), []
   for row in csv.DictReader(gzip.open(at, "rt")):
-    if row["model"].lower().endswith(MODEL.split("/")[1]) and row["effort"] == EFFORT and row["provider"].startswith(host) and row["verdict"] in ("pass", "fail"): found[row["harness"]][row["task"]].append((row["verdict"] == "pass", float(row["cost_usd"] or 0)))
+    if row["model"].lower().endswith(MODEL.split("/")[1]) and row["effort"] == EFFORT and row["provider"].startswith(host) and row["verdict"] in ("pass", "fail"):
+      paid = float(row["cost_usd"] or 0); found[row["harness"]][row["task"]].append((row["verdict"] == "pass", paid))
+      if paid and row["harness"] == "pi" and row["provider"] == HOST.partition("/")[0]: off.append(abs(dollars(*(float(row[key + "_tokens"]) for key in ("input", "cached", "output"))) / paid - 1))
+  if not off and not host or off and statistics.median(off) > .01: sys.exit(f"PRICE is not the list of the board: its dollars for Pi differ by {statistics.median(off or [1]):.0%}")
   return found
 
 
@@ -180,7 +184,7 @@ def ours(runs):
   for path in (path for run in runs for path in sorted((STORE / run).glob("share-*/share.tgz"))):
     with tarfile.open(path) as tar:
       for row in map(json.loads, tar.extractfile("rows.jsonl") if "rows.jsonl" in tar.getnames() else ()):
-        if row["reward"] is not None: found[row["way"]][row["task"]].append((row["reward"] >= 1, row["usd"]))
+        if row["reward"] is not None: found[row["way"]][row["task"]].append((row["reward"] >= 1, dollars(row["input"], row["cached"], row["output"]), row["billed"]))
   return found
 
 
@@ -203,10 +207,11 @@ def against(one, other):
 def begun(own, there, control, first, bound=25):
   """Whether the round goes on behind its first tasks."""
   if len(own.keys() & {*first}) < 2: sys.exit("these runs hold no two of the first tasks with a verdict. `board.py go furb first --tries 2` plays them")
-  dollars, price = against({task: own[task] for task in first if task in own}, there)[1], lambda tasks: sum(statistics.mean(row[1] for row in there[task]) for task in tasks)
-  whole = dollars[0] * 2 * price(there) + price(control)  # the first tasks can be cheaper ones than the rest
-  print(f"furb on {len(own)} tasks, dollars {dollars[0]:.2f} [{dollars[1]:.2f} {dollars[2]:.2f}] of those of Pi on the board, and the whole would take ${whole:.2f}. The first tasks lack: {' '.join(task for task in first if len(own.get(task, ())) < 2) or 'nothing'}")
-  print("the round", "ENDS here" if dollars[1] > 1 or whole > bound else "goes on")
+  ratio, price = against({task: own[task] for task in first if task in own}, there)[1], lambda tasks: sum(statistics.mean(row[1] for row in there[task]) for task in tasks)
+  tries = [row for rows in own.values() for row in rows]
+  whole = (ratio[0] * 2 * price(there) + price(control)) * sum(row[2] for row in tries) / sum(row[1] for row in tries)  # the bound holds what is billed, and the first tasks can be cheaper ones than the rest
+  print(f"furb on {len(own)} tasks, dollars {ratio[0]:.2f} [{ratio[1]:.2f} {ratio[2]:.2f}] of those of Pi on the board, and the whole would be billed ${whole:.2f}. The first tasks lack: {' '.join(task for task in first if len(own.get(task, ())) < 2) or 'nothing'}")
+  print("the round", "ENDS here" if ratio[1] > 1 or whole > bound else "goes on")
 
 
 def table(runs):
