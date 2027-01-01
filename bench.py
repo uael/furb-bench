@@ -223,6 +223,16 @@ git config core.hooksPath /dev/null; {TASKS[task]}; git ls-files -o --exclude-st
 
 # The meter
 
+class Left(Exception): """The harness took no more of its answer."""
+
+
+@contextlib.contextmanager
+def theirs():
+  """A write to a harness. The same fault in what the host sends is no harness that left, but an answer that was cut."""
+  try: yield
+  except (BrokenPipeError, ConnectionResetError) as fault: raise Left from fault
+
+
 class Meter(http.server.BaseHTTPRequestHandler):
   """Stands between each harness and ChatGPT. It holds the login, asks the same model at the same effort for each harness and counts what each call used.
   That server names no type of what it sends, and Pi packs what it asks as zstd: so each answer goes on as `text/event-stream`, and what comes is unpacked."""
@@ -261,7 +271,7 @@ class Meter(http.server.BaseHTTPRequestHandler):
     name, effort = MODELS[given["model"]]
     row["asked"] = {"items": len(body.get("input") or []), "tools": len(body.get("tools") or []), "effort": body.get("reasoning")}
     body, heads = asked_by_codex(body, self.headers, name, effort) if row["trial"].startswith("codex-") else from_others(body, row["trial"], name, effort)
-    began, used, sent, head = time.time(), {}, False, None
+    began, used, sent, head, closed = time.time(), {}, False, None, False
     up = http.client.HTTPSConnection("chatgpt.com", timeout=600)
     try:
       if given["lent"]: up.sock = trusted("chatgpt.com"); up.sock.settimeout(600)
@@ -274,16 +284,18 @@ class Meter(http.server.BaseHTTPRequestHandler):
           if answer.getheader(one): self.send_header(one, answer.getheader(one))
         self.end_headers(); sent = True; self.wfile.write(data)
       else:
-        self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Connection", "close"); self.end_headers(); sent = self.close_connection = True
+        self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Connection", "close"); sent = self.close_connection = True
+        with theirs(): self.end_headers()
         for line in answer:
           if line.startswith(b"data:") and line[5:].strip() not in (b"", b"[DONE]"):
             event = json.loads(line[5:]); head = head or time.time()
             if (last := event.get("response") or {}).get("id"): row["id"], used = last["id"], last.get("usage") or used
+            closed = closed or event.get("type") in ("response.completed", "response.failed", "response.incomplete")
             if event.get("type") in ("response.failed", "response.incomplete"): row["error"] = json.dumps(last.get("error") or last.get("incomplete_details"))[:400]
             if event.get("error"): row["error"] = json.dumps(event["error"])[:400]
-          self.wfile.write(line)
-          if line == b"\n": self.wfile.flush()
-    except (BrokenPipeError, ConnectionResetError): row["left"] = True
+          with theirs(): self.wfile.write(line)
+        if not closed: row.setdefault("error", "the answer was cut before its end")
+    except Left: row["left"] = True
     except Exception as fault:
       row["error"] = f"{type(fault).__name__}: {fault}"[:400]; row.setdefault("status", 599)
       if not sent: self.plain(502, {"error": {"message": f"chatgpt.com does not answer: {fault}", "code": 502}})
@@ -331,9 +343,10 @@ class Lender(http.server.BaseHTTPRequestHandler):
       up.request(self.command, self.path, raw or None, {**{key.lower(): value for key, value in self.headers.items() if key.lower() not in ("connection", "proxy-connection", "x-api-key")}, **own}); answer = up.getresponse()
       self.send_response_only(answer.status)
       for key, value in answer.getheaders():
-        if key.lower() not in ("connection", "transfer-encoding", "keep-alive"): self.send_header(key, value)
+        if key.lower() not in ("connection", "keep-alive"): self.send_header(key, value)
       self.send_header("Connection", "close"); self.end_headers(); sent = True
-      while data := answer.read1(65536): self.wfile.write(data)
+      while data := answer.read1(65536): self.wfile.write(b"%x\r\n%b\r\n" % (len(data), data) if answer.chunked else data)
+      if answer.chunked and self.command != "HEAD": self.wfile.write(b"0\r\n\r\n")  # only behind a whole answer, so that one which was cut reads as cut
       print(json.dumps({"t": round(began, 2), "host": host, "path": self.path, "status": answer.status, "s": round(time.time() - began, 2)}), flush=True)
     except Exception as fault:
       print(json.dumps({"t": round(began, 2), "host": host, "path": self.path, "error": f"{type(fault).__name__}: {fault}"[:300]}), flush=True)
@@ -493,9 +506,16 @@ HARNESSES = {one.__name__: one for one in (furb, claude, pi, codex)}
 VERSION = {"claude": ["claude", "--version"], "pi": ["pi", "--version"], "codex": [APPS / "codex/node_modules/.bin/codex", "--version"]}
 
 
+@functools.cache
+def taken():
+  """Each port of this machine on which somebody listened before this bench opened its own, with one address where he hears. `localhost` in a wall means all addresses of this machine, that of a private network too."""
+  rows = [row.split()[3].rpartition(".") for row in sorted(sh("/usr/sbin/netstat", "-anlp", "tcp", check=True).stdout.splitlines(), reverse=True) if "LISTEN" in row.split()]  # so that an address of IPv4 is taken first
+  return {int(port): "127.0.0.1" if at == "*" else at for at, _, port in rows}
+
+
 def walls(run):
   """What a harness may reach: the meter, its room and its programs, and neither the network but the door of a subscription, nor what this bench holds, nor what else stands on the machine. No socket outside of its room is
-  open: by that of the furb of a person, each room could run what it liked outside. The tasks are public with
+  open, nor a port on which somebody listened before: by those of the furb of a person, each room could run what it liked outside. A port that is free stays open, since tests of the tasks listen there. The tasks are public with
   their solutions, and with an open network one harness laid the published solution over its clone and was judged as solved. With no network each one searched the whole disk
   for another copy, up to ten minutes, so the large folders are not listed and a search of all ends in seconds. They are named by
   `literal`, since programs load from below them, and a wall that refuses `/` itself ends each program at its start with signal 6. Nothing is written but in the room, the cache of Go and the folders for
@@ -503,7 +523,7 @@ def walls(run):
   under = lambda kind, *paths: " ".join(f'({kind} "{path}")' for path in paths)
   own = f'(allow file-read-data (literal "{given["furb"]}") {under("subpath", *[pathlib.Path(given["root"], part) for part in ("kits", "crates", "interpreter")], *[scripted()] * (given["model"] == "known"))})' if run.harness == "furb" else ""  # and not this folder, which says what each task catches
   return (f'(version 1)(allow default)(deny network-outbound (remote ip "*:*"))(allow network-outbound (remote ip "localhost:*"))'
-    f'(deny network-outbound (remote unix-socket (subpath "/Users")) (remote unix-socket (subpath "/private/tmp")) (remote unix-socket (subpath "/private/var/folders")))(allow network-outbound (remote unix-socket (subpath "{run.room}")))'
+    f'{"".join(f'(deny network-outbound (remote ip "localhost:{port}"))' for port in sorted(taken()))}(deny network-outbound (remote unix-socket))(allow network-outbound (remote unix-socket (subpath "{run.room}")) (remote unix-socket (literal "/private/var/run/mDNSResponder")))'
     f'(deny file-read-data {under("literal", "/private/tmp", "/private/var/run", "/Users", "/Applications", "/Library", "/System", "/System/Library")} {under("subpath", "/System/Volumes", "/Volumes", ROOMS, HOME)})(deny file-write* (subpath "/"))(allow file-write* {under("subpath", "/dev", "/private/tmp", "/private/var/folders", "/private/var/tmp")})(deny file-write* (subpath "{ROOMS}"))'
     f'(allow file-read-data {under("subpath", *[HOME / part for part in (".local", ".pi/agent/bin", ".pi/agent/install", ".cache/uv", ".cache/furb")])})'
     f'(allow file-read-data {under("subpath", run.room, *[STORE / part for part in ("base", "apps")])})(allow file-write* {under("subpath", run.room, BASE / "go")}){own}{HIDDEN}')
@@ -724,6 +744,7 @@ def served(names):
   if given["model"] in CLAUDE and not given["token"]: sys.exit("--token has to name a file with what `claude setup-token` gives")
   given["versions"] = {name: ((sh(*(VERSION | {"furb": [given["furb"], "--version"]})[name]).stdout or "").strip().splitlines()[-1:] or ["?"])[0].strip() for name in names}
   if given["model"] in CHATGPT: kit()
+  taken()  # before its own two stand
   servers = [http.server.ThreadingHTTPServer(("127.0.0.1", 0), one) for one in (Meter, Door)]
   for server in servers: threading.Thread(target=server.serve_forever, daemon=True).start()
   given["door"] = servers[1].server_port; return servers[0].server_port
@@ -759,7 +780,8 @@ def smoke(harnesses):
     run = Run(name, "smoke", given["model"], port)  # first what broke this machine once: a write outside of the room
     wrote = sh("sandbox-exec", "-p", walls(run), "bash", "-c", 'for at; do touch "$at/.wall" && rm "$at/.wall" && echo "$at"; done', "wall", run.room, "/opt/homebrew/bin", BASE / "npm/bin", APPS, HOME, ROOMS, cwd=run.room, env=near("smoke", run.home, run.room / "tmp"))  # with the programs that a harness gets
     if wrote.stdout.splitlines() != [str(run.room)]: print(f"FAILS {name}: its wall lets it write at {wrote.stdout.splitlines()}, and only {run.room} is its own. {wrote.stderr[-600:]}", flush=True); return False
-    if sh("sandbox-exec", "-p", walls(run), "/usr/bin/nc", "-U", HOME / ".furb/home/socket", stdin=subprocess.DEVNULL).returncode == 0: print(f"FAILS {name}: its wall lets it speak with the furb of this person, which runs what it is told outside of the room", flush=True); return False
+    heard = [["-U", str(path)] for path in (HOME / ".furb/home/socket", "/private/var/run/com.docker.vmnetd.sock", *pathlib.Path("/private/var/run").glob("com.apple.launchd.*/Listeners")) if pathlib.Path(path).exists()] + [["-z", at, str(port)] for port, at in sorted(taken().items())]
+    if met := [" ".join(one) for one in heard if sh("sandbox-exec", "-p", walls(run), "/usr/bin/nc", "-w", "2", *one, stdin=subprocess.DEVNULL).returncode == 0]: print(f"FAILS {name}: its wall lets it speak with what listens outside of its room, at {', '.join(met)}", flush=True); return False
     row = run.play(); said = (run.kept / "said.txt").read_text(errors="replace")
     if name == "furb" and row["done"] and torn(run.kept / "log"): print(f"FAILS furb {row['version']}: its agent read a traceback in a task that makes none, so a part of this build is broken", flush=True); return False
     print(f"{'works' if row['done'] else 'FAILS'} {name} {row['version']}: code {row['code']}, {row['s']} s, {row['calls']} calls, {row['input']} tokens in, {row['first_input']} of them in its first request, {row['usd']} dollars" + ("" if row["done"] else f"\n{said[-1500:]}"), flush=True); return row["done"]
