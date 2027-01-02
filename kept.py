@@ -145,14 +145,25 @@ def programs(log, since=0, until=math.inf):
 
 FUNCTIONS = ast.FunctionDef, ast.AsyncFunctionDef
 def functions(program): return {node.name: node for node in program.body if isinstance(node, FUNCTIONS)}
-def plain(program):
-  """The imports and the plain values at the top of a program, by the names that they bind."""
+def binds(node):
+  """The names that a statement binds where it stands, and not those inside of a function, a class or a comprehension."""
+  if isinstance(node, ast.alias): return {(node.asname or node.name).split(".")[0]}
+  if isinstance(node, (ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)): return set()
+  if isinstance(node, (*FUNCTIONS, ast.ClassDef)): return {node.name}
+  own = {node.id} if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store) else {node.name} if isinstance(node, ast.ExceptHandler) and node.name else set()
+  return own.union(*map(binds, ast.iter_child_nodes(node)))
+def bound(programs):
+  """What each name at the top of these programs holds at their end: its function, its import or its plain value, and None for what only the session held."""
   found = {}
-  for node in program.body:
-    if isinstance(node, (ast.Import, ast.ImportFrom)): found |= {(one.asname or one.name).split(".")[0]: node for one in node.names}
-    elif isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-      try: ast.literal_eval(node.value); found[node.targets[0].id] = node
-      except ValueError: found[node.targets[0].id] = None
+  for node in (node for one in programs for node in one.body):
+    if isinstance(node, ast.Delete):
+      for one in node.targets: found.pop(getattr(one, "id", None), None)
+      continue
+    whole = isinstance(node, (*FUNCTIONS, ast.Import, ast.ImportFrom))
+    if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+      try: ast.literal_eval(node.value); whole = True
+      except ValueError: pass
+    found |= dict.fromkeys(binds(node), node if whole else None)
   return found
 def outside(node):
   """The names that a function takes from outside of itself, those of its defaults and decorators too."""
@@ -162,21 +173,21 @@ def outside(node):
 
 def keeps(log, asked, before, after, verbs, loads):
   """Makes the kit in the folder `after` of the one in `before` and of what the model defined behind the message. An older function keeps its text and its values, whatever this session bound to their names. A new one brings what of its session it names, and does not stay where that is no plain value, or where it would change a name of an older one. `loads` says whether furb takes a folder, and what it does not take leaves too. Says what was kept, what left and why."""
-  old = ast.parse((before / "own/agent.py").read_text()) if (before / "own").exists() else ast.parse(""); had, held = functions(old), plain(old); verbs = verbs - had.keys() - held.keys(); idle = json.loads((before / "idle.json").read_text()) if had else {}
+  old = ast.parse((before / "own/agent.py").read_text()) if (before / "own").exists() else ast.parse(""); had = functions(old); held = {name: node for name, node in bound([old]).items() if name not in had}; verbs = verbs - had.keys() - held.keys(); idle = json.loads((before / "idle.json").read_text()) if had else {}
   used = {node.id for one in programs(log, until=asked) for node in ast.walk(one) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)} & had.keys()
   while more := {name for one in used for name in outside(had[one])} & had.keys() - used: used |= more
   idle = {name: 0 if name in used else idle[name] + 1 for name in had}; stay = {name: node for name, node in had.items() if idle[name] < 2}
-  mine, new, fresh, left = {}, {}, {}, {name: "two sessions in a row did not use it" for name in had.keys() - stay.keys()}
-  for one in programs(log): mine |= {name: node for name, node in plain(one).items() if node} | functions(one)
+  mine, new, fresh, left = bound(programs(log)), {}, {}, {name: "two sessions in a row did not use it" for name in had.keys() - stay.keys()}
   for one in programs(log, since=asked): new |= functions(one)
-  kit, known = held | stay, verbs | {*dir(builtins)}; other = lambda one: one in kit and one in mine and ast.unparse(kit[one]) != ast.unparse(mine[one])
+  kit, known = held | stay, verbs | {*dir(builtins)}; other = lambda one: one in kit and mine.get(one) and ast.unparse(kit[one]) != ast.unparse(mine[one])
   for name in new:
-    found, todo, why = {}, [name], "furb has a verb of this name" if name in verbs else f"an older function has a value named {name}" if name in held else ""
+    found, todo, why = {}, [name], "furb has a verb of this name" if name in verbs else f"an older function has a value named {name}" if name in held else "" if isinstance(mine.get(name), FUNCTIONS) else "its name holds something else at the end"
     while todo and not why:
       one = todo.pop(); found[one] = mine.get(one) or had[one]
       for need in sorted(outside(found[one]) - found.keys()):
         own = mine.get(need)
-        if need in new or need not in known | kit.keys() and (own or need in had): todo.append(need)
+        if need in mine and not own: why = f"only that session held {need}"
+        elif need in new or need not in known | kit.keys() and (own or need in had): todo.append(need)
         elif need in known and isinstance(own, (ast.Import, ast.ImportFrom)): todo.append(need)
         elif need in known and own: why = f"its {need} hides a name of furb"
         elif other(need): why = f"its {need} is not the {need} of an older function"
@@ -274,7 +285,7 @@ if [ $later -gt 0 ]; then git for-each-ref --format='delete %(refname)' | grep -
     return got.stdout if raw else text
   def has(self, home="/furb"):
     """The kits and the names that a new session has in this home of furb."""
-    said = self.runs(f"export FURB_HOME={home}; furb begin first > /dev/null && furb run first - ; furb end first > /dev/null", "import json\nprint('ON ' + json.dumps([sorted(kits), sorted(__builtins__)]))", ok=None); (self.kept / "on.txt").write_text(said)
+    said = self.runs(f"export FURB_HOME={home}; furb begin first > /dev/null && furb run first - ; furb end first > /dev/null", "import json\nprint('ON ' + json.dumps([sorted(kits), sorted(__builtins__)]))", ok=None); (self.kept / ("on.txt" if home == "/furb" else "on-own.txt")).write_text(said)
     return next((json.loads(line[3:]) for line in said.splitlines() if line.startswith("ON ")), ([], []))
   def loads(self, own):
     """Whether furb takes the kit in this folder, with each of its functions. It is asked in a home of its own, since a furb that runs sees a changed kit only some seconds later."""
@@ -297,6 +308,9 @@ if [ $later -gt 0 ]; then git for-each-ref --format='delete %(refname)' | grep -
       with sqlite3.connect(self.kept / "log") as db:  # the session `first` has one too
         if db.execute("select 1 from sqlite_master where name = 'stands'").fetchone() and json.loads(db.execute("select said from stands").fetchone()[0])[0]["name"] == "main": return self.kept / "log"
     raise RuntimeError("the session left no log")
+  def full(self):
+    """Whether a program of this box was ended since the box had no memory left, which counts as how the session ended."""
+    return subprocess.run(["docker", "inspect", "-f", "{{.State.OOMKilled}}", self.name], capture_output=True, text=True).stdout.strip() == "true"
   def ends(self): subprocess.run(["docker", "rm", "-f", self.name + "-door", self.name], capture_output=True)
 
 
@@ -319,7 +333,7 @@ def plays(trial, row, fact, own, after):
     if any(call.get("status") == 402 for call in calls): row["broken"] = "the bound of this machine, or the credit of the account, is reached"
     elif not mine: row["broken"] = f"it asked no model: {said}"
     elif fails[-1] and (not row["clock"] or all(fails[-2:])): row["broken"] = f"its last call failed: {mine[-1].get('status')} {str(mine[-1].get('error'))[:300]}"
-    elif row["code"] >= 125 and not row["clock"]: row["broken"] = f"docker ended its turn with {row['code']}: {said}"
+    elif row["code"] >= 125 and not row["clock"] and not (row["code"] == 137 and room.full()): row["broken"] = f"docker ended its turn with {row['code']}: {said}"
     else:
       if had := own and (own / "own").exists() and functions(ast.parse((own / "own/agent.py").read_text())): row["used"] = sorted({node.id for one in programs(log, until=told) for node in ast.walk(one) if isinstance(node, ast.Name) and node.id in had})
       if after: row["keeps"] = keeps(log, told, own or after.parent / "0", after, {*room.verbs}, room.loads)
