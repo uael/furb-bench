@@ -22,6 +22,7 @@ INKS = {"": dict(text="#1f2328", quiet="#59636e", empty="#d1d9e0", furb="#7c3aed
 def measured(models):
   """Each model with its agents, as `bench.py table` counts them: [name, [[agent, version, solved, runs, dollars, replies]]]."""
   made, every = [], [json.loads(line) for line in (ROOT / "runs.jsonl").read_text().splitlines()]
+  if twice := len(every) - len({row["run"] for row in every}): raise SystemExit(f"runs.jsonl holds {twice} runs twice")  # as when rows of another machine are added that stood here already
   for model, (name, label, *beside) in models.items():
     version = lambda key: " and ".join(sorted({re.search(r"\d+(\.\d+)+", row["version"])[0] for row in every if (row["harness"], row["model"]) == (key, model) and label in ("", row["label"])}))
     said = subprocess.run(["uv", "run", "-q", "--no-project", "-p", "3.14", "python", "-I", "bench.py", "table", "--model", model, "--label", label], cwd=ROOT, text=True, capture_output=True); said = said.stdout + said.stderr
