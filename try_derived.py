@@ -23,6 +23,7 @@ else: print("this store holds no known call, so the meter alone is played")
 assert all(-400 < n < 400 for its in off.values() for n in its)
 
 # The meter itself
+b.words = []  # as the program binds it once it runs as a script: that hid a function of this name, and a round lost each cut call
 class Answer:
   status = 200
   def __init__(self, events): self.events = events

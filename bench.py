@@ -310,13 +310,13 @@ class Meter(http.server.BaseHTTPRequestHandler):
     if whole: Meter.past[row["trial"]].append((body.get("input") or [], whole, (used.get("output_tokens_details") or {}).get("reasoning_tokens") or 0))
 
 
-def words(item):
+def read_of(item):
   """Each text of a part of a request that a model reads."""
   if isinstance(item, str): return [item]
-  return [text for key, value in (item.items() if isinstance(item, dict) else enumerate(item) if isinstance(item, list) else ()) if key not in ("type", "role", "id", "encrypted_content", "phase", "status", "call_id", "image_url") for text in words(value)]
+  return [text for key, value in (item.items() if isinstance(item, dict) else enumerate(item) if isinstance(item, list) else ()) if key not in ("type", "role", "id", "encrypted_content", "phase", "status", "call_id", "image_url") for text in read_of(value)]
 def derived(body, past):
   """What a call read, and what of it came from the cache, when no count came back since its harness left: what the call before it in the same session had read and thought, and what was added since. On 398 known calls of furb and Pi the cache was off by 70 tokens at most and the input by 78, but for 300 too few behind a call that was cut itself, whose thoughts nobody counts. An agent that a session began has calls of its own between, so the one before is the one that shares most of its beginning."""
-  items = body.get("input") or []; weigh = lambda some: sum(4 + sum(map(size, words(one))) for one in some)
+  items = body.get("input") or []; weigh = lambda some: sum(4 + sum(map(size, read_of(one))) for one in some)
   shares = lambda other: next((n for n, (one, its) in enumerate(zip(items, other)) if one != its), min(len(items), len(other)))
   if not past: return weigh(items) + size(body.get("instructions")) + size(body.get("tools")), 0
   before, whole, thought = max(reversed(past), key=lambda one: shares(one[0])); n = shares(before)
