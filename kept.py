@@ -21,6 +21,7 @@ The plan, as it was written down before the first run that counts:
 - What the practice cost is told beside it, and after how many tasks it has paid for itself.
 - The first practice task of each repository is played once more, with nothing kept. It shows how far two equal runs lie apart. When the standard deviation of one run is above 0.20 in the log of its dollars, two more sealed tasks of each repository are played where it has them, and that is settled before the first sealed run.
 - A run that the machine, the network or the account ended is played again, for each way alike. One that met its clock, refused or ended by a fault of its session counts as it ended. A judge that failed judges the same patch again. All runs are of one release, one model and one effort, or the table says nothing. No task is taken out once an agent has played it. We look twice: after the practice, and at the end. If fewer than 15 or more than 52 of the 60 practice tasks are solved, other tasks are taken before any sealed one was played.
+- Changed on 2 January 2027, after the practice had begun and before the first sealed run: once furb cuts a reply, the meter closes its own connection too, so the host stops, and the cost of the part that came is asked of OpenRouter. Before, the meter read such a reply to its end, so the host wrote on for minutes for nobody and all of it was billed. What an agent reads and does is the same. The practice that had begun keeps the dollars of the older meter, so they are too high where a reply was cut, and so may be the spread of two equal runs. `cuts` of a row counts such replies by the new meter alone. By that waste getmoto/moto reached the bound of its machine in its fourth task: it goes on from there, and its broken run counts as spent and in no result.
 - It says nothing of other models, of minutes, or of repositories that differ from these ten.
 
 The box of a run is the image of its task with no network at all, as its judge has it. A second container in the same network of one machine carries what it asks there to the meter of board.py, and nowhere else."""
@@ -227,7 +228,7 @@ def keeps(log, asked, before, after, verbs, loads):
 # A run
 
 class Meter(board.Meter):
-  """Does three things more than the meter of the board. It knows which trial still has a reply under way, since furb runs a program while its model writes it. It hears a reply that its session let go to its end, since that one is paid too. And it notes what it refused since its bound or the credit was reached."""
+  """Does two things more than the meter of the board. It knows which trial still has a reply under way, since furb runs a program while its model writes it. And it notes what it refused since its bound or the credit was reached."""
   flying = collections.Counter()
   def do_POST(self):
     trial = self.path.split("/")[1]
@@ -238,16 +239,6 @@ class Meter(board.Meter):
   def says(self, status, value):
     if status == 402: note(STORE / "calls.jsonl", {"trial": self.path.split("/")[1], "t": time.time(), "status": 402, "error": value["error"]["message"]})
     super().says(status, value)
-  def streams(self, chunks):
-    here = True
-    def tries(act):
-      nonlocal here
-      try: here and act()
-      except OSError: here = False
-    def begins(): self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Connection", "close"); self.end_headers()
-    tries(begins)
-    for chunk in chunks: tries(lambda: (self.wfile.write(chunk), self.wfile.flush()))
-    self.close_connection = True
   @classmethod
   def rests(cls, trial):
     until = time.time() + 600
@@ -332,7 +323,7 @@ def plays(trial, row, fact, own, after):
     Meter.rests(trial); (room.kept / "model.patch").write_bytes(room.patch().encode())
     if asks: KEEPING.add(row["task"]); told = time.time(); row["keep_code"] = room.ask(KEEP, ASKED, "kept.txt"); KEEPING.discard(row["task"])
     log = room.log(); Meter.rests(trial); calls = [call for call in lines(STORE / "calls.jsonl") if call["trial"] == trial and call["t"] > began]; asked = [call for call in calls if "stray" not in call]; mine = [call for call in asked if call["t"] < told]
-    for name, some in [("", mine)] + [("keep_", [call for call in asked if call["t"] >= told])] * bool(asks): row |= {f"{name}calls": len(some), **{f"{name}{key}": round(sum(call.get(key) or 0 for call in some), 7) for key in ("input", "cached", "output", "usd", "billed")}}
+    for name, some in [("", mine)] + [("keep_", [call for call in asked if call["t"] >= told])] * bool(asks): row |= {f"{name}calls": len(some), f"{name}cuts": sum(bool(call.get("cut")) for call in some), **{f"{name}{key}": round(sum(call.get(key) or 0 for call in some), 7) for key in ("input", "cached", "output", "usd", "billed")}}
     row |= {"strays": len(calls) - len(asked), "first_usd": mine[0].get("usd") or 0 if mine else 0}; fails = [bool(call.get("error")) or call.get("status", 200) not in (200, 0) for call in mine]; said = (room.kept / "answer.txt").read_text()[-300:]
     if any(call.get("status") == 402 for call in calls): row["broken"] = "the bound of this machine, or the credit of the account, is reached"
     elif not mine: row["broken"] = f"it asked no model: {said}"
@@ -426,11 +417,11 @@ def table():
   if free := [row for row in ran if not row.get("usd")]: return print(f"{len(free)} of {len(ran)} runs asked no model that costs, {sum(row['solved'] for row in free)} of them solved, so there are no dollars to judge")
   log = lambda some: statistics.mean(math.log(row["usd"]) for row in some); paid = lambda phase: sum(row.get("usd", 0) + row.get("keep_usd", 0) for row in ran if row["phase"] == phase); share = lambda some: statistics.mean(row["solved"] for row in some)
   practised = [row for row in ran if row["phase"] == "practice"]; twins = [math.log(of[repo, id, "practice"][0]["usd"]) - log(some) for (repo, id, way), some in [*of.items()] if way == "twin" and of.get((repo, id, "practice"))]
-  print(*sorted(those)[0]); print(f"practice: {sum(row['solved'] for row in practised)} of {len(practised)} solved, ${paid('practice'):.2f}, of which the messages took ${sum(row.get('keep_usd', 0) for row in practised):.2f}")
+  print(*sorted(those)[0]); print(f"practice: {sum(row['solved'] for row in practised)} of {len(practised)} solved, ${paid('practice'):.2f}, of which the messages took ${sum(row.get('keep_usd', 0) for row in practised):.2f}. Broken runs cost ${sum(row.get('usd', 0) + row.get('keep_usd', 0) for row in lines(STORE / 'rows.jsonl') if row.get('broken')):.2f} more and count in no result")
   moves = math.sqrt(statistics.mean(one * one for one in twins) / 2) if twins else 0; each = SEALED + 2 * (moves > 0.20); due = {(repo, id) for repo, some in tasks.items() for id in some[PRACTICE:PRACTICE + each]}
   print(f"two equal runs: a standard deviation of {moves:.2f} in the log of the dollars of one run, by {len(twins)} pairs, so the plan takes up to {each} sealed tasks of each repository, {len(due)} in all")
   whole = sorted((repo, id) for repo, id in due if all(len(of.get((repo, id, way), ())) == WAYS.count(way) for way in {*WAYS})); repos = sorted({repo for repo, _ in whole})
-  for way in dict.fromkeys(WAYS): some = [row for repo, id in whole for row in of[repo, id, way]]; some and print(f"{way}: {sum(row['solved'] for row in some)} of {len(some)} solved for ${sum(row['usd'] for row in some):.2f}, {statistics.mean(row.get('first_usd', 0) for row in some):.4f} of it for the first call of a run, {sum(bool(row.get('clock')) for row in some)} met the clock, and {sum(bool(row.get('used')) for row in some)} used a kept function")
+  for way in dict.fromkeys(WAYS): some = [row for repo, id in whole for row in of[repo, id, way]]; some and print(f"{way}: {sum(row['solved'] for row in some)} of {len(some)} solved for ${sum(row['usd'] for row in some):.2f}, {statistics.mean(row.get('first_usd', 0) for row in some):.4f} of it for the first call of a run, {sum(bool(row.get('clock')) for row in some)} met the clock, {sum(row.get('cuts', 0) for row in some)} replies were cut, and {sum(bool(row.get('used')) for row in some)} used a kept function")
   if len(repos) < 2: return print("fewer than two repositories have a whole sealed task, so nothing is judged")
   def spread(worth, some): return board.ends([statistics.mean(worth(repo, id) for name, id in some if name == repo) for repo in sorted({repo for repo, _ in some})]) if len({repo for repo, _ in some}) > 1 else [math.nan] * 3
   def over(one, other, some=whole, first=slice(None), second=slice(None)): return [math.exp(end) for end in spread(lambda repo, id: log(of[repo, id, one][first]) - log(of[repo, id, other][second]), some)]

@@ -25,9 +25,10 @@ The plan, as it was written down before the first run with a real model:
 - A try that the clock of its task cut has the dollars of a part of the work, and furb and Pi are not cut at the same place. So a second row, which decides nothing, leaves out each task where the clock cut a try of either side.
 - Where one is NOT SHOWN, a second try of both makes it sharper: that is said with its price, and not played in silence.
 - Only the harness asks the model. In the practice a script that the model wrote found the address of the meter and asked there for the answer of its task, and got none that helped. So the meter refuses each request without the instructions and the tools with which the harness of that trial began, for both alike, and `strays` counts them in its row.
+- A reply that its harness left before its end counted for nothing in the ten and the practice, so their dollars are too low where furb cut one. Since 2 January 2027, before the round, the meter then stops the host too and takes what OpenRouter bills for the part that came.
 - It says nothing of minutes, of other models or of long work.
 """
-import argparse, base64, collections, concurrent.futures, csv, datetime, gzip, http.server, io, json, math, os, pathlib, random, re, shutil, statistics, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request
+import argparse, base64, collections, concurrent.futures, csv, datetime, gzip, http.client, http.server, io, json, math, os, pathlib, random, re, shutil, socket, statistics, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request
 
 TOP = pathlib.Path(__file__).resolve().parent
 STORE = pathlib.Path(os.environ.get("BOARD_STORE", TOP / "board"))
@@ -41,6 +42,7 @@ PRACTISED = {*"build-pmars regex-log password-recovery extract-elf numba-stencil
 GATE = "172.17.0.1"  # the machine, as each box of Docker sees it
 PI, BEFORE = "1.2.0", "2026-11-21"  # the Pi of the board, with the packages of the day of its last runs
 LOCK = threading.Lock()
+ROUTER = "https://openrouter.ai/api/v1"
 
 
 def dollars(read, cached, written): return ((read - cached) * PRICE[0] + cached * PRICE[1] + written * PRICE[2]) / 1e6
@@ -78,6 +80,7 @@ def known(harness, task, asked):
 class Meter(http.server.BaseHTTPRequestHandler):
   """Stands between the boxes and the model at /<trial>/v1. It gives each harness the same model, host and effort, counts what each reply took, and lets nothing through above the bound."""
   protocol_version, way, bound, spent, count, own = "HTTP/1.1", "", 0, 0, collections.Counter(), {}
+  later, last = (1, 2, 4, 8, 15, 30), {}  # the seconds between the asks what a reply cost, and the input of the last reply of each trial
   def log_message(self, *_): pass
 
   def says(self, status, value):
@@ -88,10 +91,32 @@ class Meter(http.server.BaseHTTPRequestHandler):
     self.says(200, {"data": [{"id": MODEL, "name": MODEL, "context_length": WINDOW, "top_provider": {"context_length": WINDOW, "max_completion_tokens": LONGEST}, "architecture": {"input_modalities": ["text", "image"]}, "supported_parameters": ["reasoning", "tools", "tool_choice"],
       "pricing": dict(zip(("prompt", "input_cache_read", "completion"), (f"{one / 1e6:.10f}" for one in PRICE)))}]})
 
+  def left(self):
+    """Whether the harness closed its end. A write alone can tell it late, since what stands between still takes the bytes."""
+    try: return not self.connection.recv(1, socket.MSG_PEEK | socket.MSG_DONTWAIT)
+    except BlockingIOError: return False
+
   def streams(self, chunks):
-    self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Connection", "close"); self.end_headers()
-    for chunk in chunks: self.wfile.write(chunk); self.wfile.flush()
+    """Whether the harness heard all. Once it has left nothing more is read, so the host stops too."""
     self.close_connection = True
+    try: self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Connection", "close"); self.end_headers()
+    except OSError: return False
+    for chunk in chunks:  # a fault of this line is one of the host
+      try:
+        if self.left(): return False
+        self.wfile.write(chunk); self.wfile.flush()
+      except OSError: return False
+    return True
+
+  def settles(self, row, body, pieces):
+    """What a reply cost that did not come to its end, as OpenRouter bills it. Where it does not say so, the count is reckoned: what the trial asked before comes from the cache, and each piece is a token."""
+    for wait in Meter.later if row.get("id") else ():
+      time.sleep(wait)
+      try:
+        with urllib.request.urlopen(urllib.request.Request(f"{ROUTER}/generation?id={row['id']}", headers={"Authorization": f"Bearer {Meter.key}"}), timeout=30) as answer: said = json.load(answer)["data"]
+      except (OSError, ValueError, KeyError): continue  # it knows a reply only some seconds later
+      if said.get("total_cost") is not None and said.get("native_tokens_prompt"): return row.update(input=said["native_tokens_prompt"], cached=said.get("native_tokens_cached") or 0, output=said.get("native_tokens_completion") or 0, thought=said.get("native_tokens_reasoning") or 0, billed=said["total_cost"])
+    whole = len(json.dumps(body["messages"])) // 4; row.update(input=whole, cached=min(whole, Meter.last.get(row["trial"], 0)), output=pieces, reckoned=True)
 
   def do_POST(self):
     trial, body = self.path.split("/")[1], json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -110,26 +135,28 @@ class Meter(http.server.BaseHTTPRequestHandler):
         b"data: " + json.dumps({**base, "choices": [{"index": 0, "delta": {}, "finish_reason": "tool_calls" if calls and tools else "stop"}], "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}).encode() + b"\n\n", b"data: [DONE]\n\n"])
     if Meter.spent >= Meter.bound: return self.says(402, {"error": {"message": f"the bound of this machine, {Meter.bound} dollars, is reached"}})
     body.update(model=MODEL, provider={"order": [HOST], "allow_fallbacks": False}, reasoning={"effort": EFFORT}, usage={"include": True}); body.pop("reasoning_effort", 0); body.pop("stream_options", 0)
-    row = {"trial": trial, "t": time.time(), "status": 0}
+    row, pieces = {"trial": trial, "t": time.time(), "status": 0}, collections.Counter()
     try:
-      with urllib.request.urlopen(urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": "Bearer " + Meter.key}), timeout=900) as answer:
+      with urllib.request.urlopen(urllib.request.Request(ROUTER + "/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": "Bearer " + Meter.key}), timeout=900) as answer:
         row["status"] = answer.status
         def heard():
           for line in answer:
             row.setdefault("first", round(time.time() - row["t"], 3))
             if line.startswith(b"data: {"):
-              said = json.loads(line[6:]); used = said.get("usage"); row["host"] = said.get("provider") or row.get("host")
+              said = json.loads(line[6:]); used = said.get("usage"); row["host"] = said.get("provider") or row.get("host"); row["id"] = said.get("id") or row.get("id"); pieces["n"] += bool(said.get("choices"))
               row["why"] = next((one["finish_reason"] for one in said.get("choices") or [] if one.get("finish_reason")), row.get("why"))
               if used: row.update(input=used["prompt_tokens"], cached=(used.get("prompt_tokens_details") or {}).get("cached_tokens") or 0, output=used["completion_tokens"], thought=(used.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0, billed=used.get("cost"))
               if said.get("error"): row["error"] = said["error"]
             yield line
-        self.streams(heard())
+        if not self.streams(heard()) and not row.get("why"): row["cut"] = True
     except urllib.error.HTTPError as no: row["status"] = no.code; data = no.read(); row["error"] = data.decode(errors="replace")[:500]; self.says(no.code, {"error": {"message": row["error"], "code": no.code}})
-    except OSError as no:  # the harness let its reply go, or the host did
+    except (OSError, http.client.HTTPException) as no:  # the host let its reply go
       row["error"] = repr(no)
       if not row["status"]: self.says(502, {"error": {"message": row["error"]}})
     finally:
-      row["took"] = round(time.time() - row["t"], 3); row["usd"] = dollars(row.get("input", 0), row.get("cached", 0), row.get("output", 0))
+      row["took"] = round(time.time() - row["t"], 3)
+      if row["status"] == 200 and "input" not in row: self.settles(row, body, pieces["n"])
+      Meter.last[trial] = row.get("input") or Meter.last.get(trial, 0); row["usd"] = dollars(row.get("input", 0), row.get("cached", 0), row.get("output", 0))
       with LOCK: Meter.spent += row.get("billed") or row["usd"]
       note("calls.jsonl", row)
 
@@ -138,7 +165,7 @@ def paid(bound):
   """The key, once OpenRouter says for nothing that it takes it and that this much is left on it: else no box is built."""
   key = os.environ.get("OPENROUTER_API_KEY", "").strip()  # a line end that came along with it is no header
   if not key: sys.exit("no OPENROUTER_API_KEY in the secrets of uael/furb-bench. Its person sets one: gh secret set OPENROUTER_API_KEY -R uael/furb-bench")
-  try: left = json.load(urllib.request.urlopen(urllib.request.Request("https://openrouter.ai/api/v1/key", headers={"Authorization": "Bearer " + key}), timeout=60))["data"]["limit_remaining"]
+  try: left = json.load(urllib.request.urlopen(urllib.request.Request(ROUTER + "/key", headers={"Authorization": "Bearer " + key}), timeout=60))["data"]["limit_remaining"]
   except urllib.error.HTTPError as no: sys.exit(f"OpenRouter does not take the key in the secrets: {no.code}")
   if left is not None and left < bound: sys.exit(f"the key has {left:.2f} dollars left below its limit, and this machine may take {bound:.2f}")
   print("the key holds,", "with no limit" if left is None else f"{left:.2f} dollars are left on it", flush=True)
