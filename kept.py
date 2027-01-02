@@ -30,7 +30,7 @@ import board, tokens
 TOP = pathlib.Path(__file__).resolve().parent
 STORE = pathlib.Path(os.environ.get("KEPT_STORE", TOP / "kept"))
 FURB = pathlib.Path(os.environ.get("KEPT_FURB") or os.path.dirname(os.path.realpath(shutil.which("furb") or "furb")))  # the folder of a release for Linux
-MAKERS, AT = "https://github.com/SWE-rebench/SWE-rebench-V2.git", "hf://datasets/ibragim-bad/SWE-rebench-V2.1/**/*.parquet"
+MAKERS, AT = ("https://github.com/SWE-rebench/SWE-rebench-V2.git", "5792b7851d20bb30b60bf5841834cacd6ce07582"), "hf://datasets/ibragim-bad/SWE-rebench-V2.1@26c0145ded93168b0d5d095420155901ad2d5a2f/**/*.parquet"  # each at one commit, so that all machines have the same tasks and the same judge
 PRACTICE, SEALED, TURN, ASKED = 6, 4, 3000, 900  # the seconds of a task are those of its makers, and then those of the message
 WAYS = ("own", "none", "foreign", "own", "none")
 ON = ("providers", "rules", "images", "compact")  # the kits of furb that the board has on, too
@@ -68,14 +68,18 @@ def rows(ids):
   if lacks := [id for id in ids if not (at / f"{id}.json").exists()]:
     import duckdb
     db = duckdb.connect(); db.execute("INSTALL httpfs; LOAD httpfs;"); got = db.execute(f"SELECT * FROM '{AT}' WHERE list_contains(?, instance_id)", [lacks]); names = [one[0] for one in got.description]
-    for row in (dict(zip(names, one)) for one in got.fetchall()): (at / f"{row['instance_id']}.json").write_text(json.dumps(row, default=str))
+    for row in (dict(zip(names, one)) for one in got.fetchall()):
+      new = at / f"{row['instance_id']}.{threading.get_ident()}"; new.write_text(json.dumps(row, default=str)); new.replace(at / f"{row['instance_id']}.json")  # whole at once, since several runs of one task begin together
   return {id: json.loads((at / f"{id}.json").read_text()) for id in ids}
 
 
 def judged(row, patch=None):
   """What the hidden tests say of a patch, or of the known solution. Their container has the processors, the memory and the closed network of a run, and ends. A judge that says nothing of any test is asked again, and a docker that does not begin it is a fault and no verdict."""
-  if not (at := STORE.parent / "kept-judge").exists(): subprocess.run(["git", "clone", "-q", "--depth", "1", MAKERS, at], check=True)
   with LOCK:
+    if not (at := STORE.parent / "kept-judge").exists():
+      shutil.rmtree(new := at.with_name("kept-judge-new"), ignore_errors=True); subprocess.run(["git", "init", "-q", new], check=True)
+      for words in (["fetch", "-q", "--depth", "1", *MAKERS], ["checkout", "-q", "FETCH_HEAD"]): subprocess.run(["git", "-C", new, *words], check=True)
+      new.rename(at)
     if str(at) not in sys.path: sys.path[:0] = [str(at), str(at / "scripts")]
     import eval as makers
     plain = subprocess.run
