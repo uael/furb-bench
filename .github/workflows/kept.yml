@@ -10,7 +10,7 @@ on:
       from: {default: "", description: "runs of this workflow, with a comma between them"}
       first: {default: "6,4"}
       beside: {default: "2"}
-      furb: {default: v0.5.0}
+      furb: {required: true, description: "a release of uael/furb, such as v0.5.0, and one for all runs"}
       bound: {default: "0", description: "dollars for each machine"}
 permissions: {contents: read, actions: read}
 jobs:
@@ -30,7 +30,7 @@ jobs:
           mkdir "/tmp/$FURB" && tar xzf /tmp/furb-*.tar.gz -C "/tmp/$FURB" && find "/tmp/$FURB" -maxdepth 2; df -h /; nproc; free -g
         env: {GH_TOKEN: "${{ github.token }}", FURB: "${{ inputs.furb }}"}
       - if: inputs.from != ''
-        run: ./kept.py gather "$FROM" && rm -rf kept/runs kept/calls-*
+        run: ./kept.py gather "$FROM" && find kept/runs -name 'log*' -delete && rm -f kept/calls-*
         env: {GH_TOKEN: "${{ github.token }}", FROM: "${{ inputs.from }}"}
       - run: KEPT_FURB=$(dirname "$(find "/tmp/$FURB" -name furb -type f | head -1)") ./kept.py "$PHASE" "$REPOSITORY" --first "$FIRST" --beside "$BESIDE" --bound "$BOUND" $KNOWN
         env:

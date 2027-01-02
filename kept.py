@@ -13,14 +13,14 @@
 
 The plan, as it was written down before the first run with a real model:
 - The tasks are of SWE-rebench V2.1: ten repositories with ten tasks each, by their dates. The six older ones are practice, the four later ones are sealed. Each is a fresh session at the commit of its task, and the judge is that of the makers. A task gets the words of its issue and, where its makers wrote one down, the interface that the hidden tests call.
-- Practice goes one task after the other. Each session has the functions that were kept so far. When its turn has ended it gets one message, KEEP below, and what it defines there is kept for the next ones. A function that two practice sessions in a row had and did not use leaves. A session that its clock cut gets no message.
+- Practice goes one task after the other. Each session has the functions that were kept so far. When its turn has ended it gets one message, KEEP below, and what it defines there is kept for the next ones. A function that two practice sessions in a row had and did not use leaves, and so does one that furb does not load. An older one keeps its text until a session defines it anew behind the message. A session that its clock cut gets no message.
 - Each sealed task is played five times, in turned order, on one release, one model and one effort: twice with the functions of its own repository, twice with none, and once with those of the next repository in the list, which shows what any functions do.
 - The first question is the cost. For each sealed task the log of the dollars with its own functions over those with none, each as the mean of its two runs. Of the four tasks of a repository that is one mean, and the 95 % range is that of the ten means, since the functions were drawn once for each repository.
-- It HOLDS when this range lies below 1 and its own functions solve no more than 5 of the 40 tasks fewer than none. It is REFUTED when the range lies above 1. Else it is NOT SHOWN.
+- It HOLDS when this range lies below 1, its own functions are also cheaper over the tasks that all four runs of both solved, so that giving up early is no gain, and they solve no more than 5 of the 40 tasks fewer than none. It is REFUTED when the range lies above 1. Else it is NOT SHOWN. Beside it stands the range of the points in solved tasks.
 - The foreign functions decide what may be said and not whether it holds: when own beats none and not foreign, then functions of earlier agents help, and nobody says that those of this repository do.
 - What the practice cost is told beside it, and after how many tasks it has paid for itself.
 - The first practice task of each repository is played once more, with nothing kept. It shows how far two equal runs lie apart. When the standard deviation of one run is above 0.20 in the log of its dollars, two more sealed tasks of each repository are played where it has them, and that is settled before the first sealed run.
-- A run that the machine, the network or the account ended is played again, for each way alike. One that met its clock counts as it ended. No task is taken out once an agent has played it. We look twice: after the practice, and at the end. If fewer than 15 or more than 52 of the 60 practice tasks are solved, other tasks are taken before any sealed one was played.
+- A run that the machine, the network or the account ended is played again, for each way alike. One that met its clock, refused or ended by a fault of its session counts as it ended. A judge that failed judges the same patch again. All runs are of one release, one model and one effort, or the table says nothing. No task is taken out once an agent has played it. We look twice: after the practice, and at the end. If fewer than 15 or more than 52 of the 60 practice tasks are solved, other tasks are taken before any sealed one was played.
 - It says nothing of other models, of minutes, or of repositories that differ from these ten.
 
 The box of a run is the image of its task with no network at all, as its judge has it. A second container in the same network of one machine carries what it asks there to the meter of board.py, and nowhere else."""
@@ -73,7 +73,7 @@ def rows(ids):
 
 
 def judged(row, patch=None):
-  """What the hidden tests say of a patch, or of the known solution. Their container has the processors, the memory and the closed network of a run, and ends."""
+  """What the hidden tests say of a patch, or of the known solution. Their container has the processors, the memory and the closed network of a run, and ends. A judge that says nothing of any test is asked again, and a docker that does not begin it is a fault and no verdict."""
   if not (at := STORE.parent / "kept-judge").exists(): subprocess.run(["git", "clone", "-q", "--depth", "1", MAKERS, at], check=True)
   with LOCK:
     if str(at) not in sys.path: sys.path[:0] = [str(at), str(at / "scripts")]
@@ -83,8 +83,12 @@ def judged(row, patch=None):
       @staticmethod
       def run(words, **more): return plain([*words[:3], "--network", "none", "--cpus", "4", "--memory", "6g", *words[3:-1], f"timeout -k 9 2400 bash -c {shlex.quote(words[-1])}"] if words[:3] == ["docker", "run", "--rm"] else words, **more)
     makers.subprocess = bounded
-  began = time.time(); got = makers.evaluate_harbor_instance(row, row["image_name"], None if patch is None else {"patch": patch}); of = lambda part: f"{sum(map(bool, part.values()))}/{len(part)}"
-  return {"ok": bool(got["passed_match"]), "hidden": of(got["fail_to_pass"]), "hold": of(got["pass_to_pass"]), "s": round(time.time() - began)}
+  for _ in range(3):
+    began = time.time(); got = makers.evaluate_harbor_instance(row, row["image_name"], None if patch is None else {"patch": patch})
+    if got["exit_code"] == 124 or got["exit_code"] != 125 and (got["fail_to_pass"] or got["pass_to_pass"]): break
+  if got["exit_code"] == 125: raise RuntimeError("docker did not begin the judge, three times")
+  of = lambda part: f"{sum(map(bool, part.values()))}/{len(part)}"
+  return {"ok": bool(got["passed_match"]), "hidden": of(got["fail_to_pass"]), "hold": of(got["pass_to_pass"]), "code": got["exit_code"], "s": round(time.time() - began)}
 
 
 def prove(want):
@@ -151,41 +155,64 @@ def plain(program):
       except ValueError: found[node.targets[0].id] = None
   return found
 def outside(node):
-  """The names that a function takes from outside of itself."""
+  """The names that a function takes from outside of itself, those of its defaults and decorators too."""
   def of(table): return {one.get_name() for one in table.get_symbols() if one.is_global() and one.is_referenced()} | {name for child in table.get_children() for name in of(child)}
-  return {name for table in symtable.symtable(ast.unparse(node), "", "exec").get_children() for name in of(table)}
+  top = symtable.symtable(ast.unparse(node), "", "exec"); return {one.get_name() for one in top.get_symbols() if one.is_referenced()} | {name for table in top.get_children() for name in of(table)}
 
 
-def keeps(log, asked, before, after, verbs):
-  """Makes the kit in the folder `after` of the one in `before` and of what the model defined behind the message: each function in its last form, with what of the session it names. Says what was kept, what left and why."""
-  old = ast.parse((before / "own/agent.py").read_text()) if (before / "own").exists() else ast.parse(""); had = functions(old); verbs = verbs - had.keys() - plain(old).keys(); idle = json.loads((before / "idle.json").read_text()) if had else {}
+def keeps(log, asked, before, after, verbs, loads):
+  """Makes the kit in the folder `after` of the one in `before` and of what the model defined behind the message. An older function keeps its text and its values, whatever this session bound to their names. A new one brings what of its session it names, and does not stay where that is no plain value, or where it would change a name of an older one. `loads` says whether furb takes a folder, and what it does not take leaves too. Says what was kept, what left and why."""
+  old = ast.parse((before / "own/agent.py").read_text()) if (before / "own").exists() else ast.parse(""); had, held = functions(old), plain(old); verbs = verbs - had.keys() - held.keys(); idle = json.loads((before / "idle.json").read_text()) if had else {}
   used = {node.id for one in programs(log, until=asked) for node in ast.walk(one) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)} & had.keys()
   while more := {name for one in used for name in outside(had[one])} & had.keys() - used: used |= more
-  idle = {name: 0 if name in used else idle[name] + 1 for name in had}; leaves = {name: "two sessions in a row did not use it" for name, n in idle.items() if n > 1}
-  made, rest = {}, {}
-  for one in [old, *programs(log)]: made |= functions(one); rest |= plain(one)
-  rest = {name: node for name, node in rest.items() if node}; new = {name for one in programs(log, since=asked) for name in functions(one)}
-  want, known = (had.keys() - leaves.keys()) | new, verbs | {*dir(builtins)}
-  for name in want & verbs: leaves[name] = "furb has a verb of this name"
-  want -= verbs
-  while True:
-    want |= {name for one in want for name in outside(made[one])} & made.keys() - verbs
-    if not (bad := {name: lacks for name in want if (lacks := outside(made[name]) - known - want - rest.keys())}): break
-    for name, lacks in bad.items(): leaves[name] = f"only that session held {', '.join(sorted(lacks))}"; want.discard(name); made.pop(name)
-  named = {name for one in want for name in outside(made[one])} - verbs; shutil.rmtree(after, ignore_errors=True); after.mkdir(parents=True)
-  if want:
-    for name in want:
-      if not ast.get_docstring(made[name]): made[name].body.insert(0, ast.Expr(ast.Constant("An agent wrote it in an earlier task.")))
-    (after / "own").mkdir(); (after / "own/kit.toml").write_text('title = "Own"\nabout = "Functions that agents wrote in earlier tasks"\nshown = true\n')
-    (after / "own/agent.py").write_text('"""own: functions that agents wrote in earlier tasks."""\n' + "\n\n".join(map(ast.unparse, [*{id(rest[name]): rest[name] for name in rest if name in named}.values(), *(made[name] for name in made if name in want)])) + "\n")
-  (after / "idle.json").write_text(json.dumps({name: 0 if name in new else idle.get(name, 0) for name in want}))
-  return {"kept": sorted(want), "new": sorted(new), "used": sorted(used), "left": leaves}
+  idle = {name: 0 if name in used else idle[name] + 1 for name in had}; stay = {name: node for name, node in had.items() if idle[name] < 2}
+  mine, new, fresh, left = {}, {}, {}, {name: "two sessions in a row did not use it" for name in had.keys() - stay.keys()}
+  for one in programs(log): mine |= {name: node for name, node in plain(one).items() if node} | functions(one)
+  for one in programs(log, since=asked): new |= functions(one)
+  kit, known = held | stay, verbs | {*dir(builtins)}; other = lambda one: one in kit and one in mine and ast.unparse(kit[one]) != ast.unparse(mine[one])
+  for name in new:
+    found, todo, why = {}, [name], "furb has a verb of this name" if name in verbs else f"an older function has a value named {name}" if name in held else ""
+    while todo and not why:
+      one = todo.pop(); found[one] = mine.get(one) or had[one]
+      for need in sorted(outside(found[one]) - found.keys()):
+        own = mine.get(need)
+        if need in new or need not in known | kit.keys() and (own or need in had): todo.append(need)
+        elif need in known and isinstance(own, (ast.Import, ast.ImportFrom)): todo.append(need)
+        elif need in known and own: why = f"its {need} hides a name of furb"
+        elif other(need): why = f"its {need} is not the {need} of an older function"
+        elif need not in known | kit.keys(): why = f"only that session held {need}"
+    if why: left[name] = why
+    else: fresh |= found
+  whole = kit | fresh; names = [name for name in whole if isinstance(whole[name], FUNCTIONS)]
+  def lays(names):
+    """Writes the kit of these functions, each behind what it needs."""
+    out = {}
+    def puts(one):
+      if one not in out:
+        out[one] = None
+        for need in sorted(outside(whole[one]) & whole.keys()): puts(need)
+        out[one] = out.pop(one) or whole[one]
+    for one in names: puts(one)
+    shutil.rmtree(after, ignore_errors=True); after.mkdir(parents=True)
+    if out:
+      for node in out.values():
+        if isinstance(node, FUNCTIONS) and not ast.get_docstring(node): node.body.insert(0, ast.Expr(ast.Constant("An agent wrote it in an earlier task.")))
+      (after / "own").mkdir(); (after / "own/kit.toml").write_text('title = "Own"\nabout = "Functions that agents wrote in earlier tasks"\nshown = true\n')
+      (after / "own/agent.py").write_text('"""own: functions that agents wrote in earlier tasks."""\n' + "\n\n".join(map(ast.unparse, {id(node): node for node in out.values()}.values())) + "\n")
+    return not out or loads(after / "own")
+  if not lays(names):
+    for name in names:
+      if not lays([name]): left[name] = "furb does not load it"
+    names = [name for name in names if left.get(name) != "furb does not load it"]
+    if not lays(names): raise RuntimeError("the kept functions load one by one and not together")
+  (after / "idle.json").write_text(json.dumps({name: 0 if name in fresh else idle[name] for name in names}))
+  return {"kept": sorted(names), "new": sorted(new), "used": sorted(used), "left": {name: why for name, why in left.items() if name not in names or name in new}}
 
 
 # A run
 
 class Meter(board.Meter):
-  """Knows which trial still has a reply under way: furb runs a program while its model writes it, so an answer can come before the tokens of its reply are told."""
+  """Does three things more than the meter of the board. It knows which trial still has a reply under way, since furb runs a program while its model writes it. It hears a reply that its session let go to its end, since that one is paid too. And it notes what it refused since its bound or the credit was reached."""
   flying = collections.Counter()
   def do_POST(self):
     trial = self.path.split("/")[1]
@@ -193,9 +220,22 @@ class Meter(board.Meter):
     try: super().do_POST()
     finally:
       with LOCK: Meter.flying[trial] -= 1
+  def says(self, status, value):
+    if status == 402: note(STORE / "calls.jsonl", {"trial": self.path.split("/")[1], "t": time.time(), "status": 402, "error": value["error"]["message"]})
+    super().says(status, value)
+  def streams(self, chunks):
+    here = True
+    def tries(act):
+      nonlocal here
+      try: here and act()
+      except OSError: here = False
+    def begins(): self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Connection", "close"); self.end_headers()
+    tries(begins)
+    for chunk in chunks: tries(lambda: (self.wfile.write(chunk), self.wfile.flush()))
+    self.close_connection = True
   @classmethod
   def rests(cls, trial):
-    until = time.time() + 180
+    until = time.time() + 600
     while cls.flying[trial] and time.time() < until: time.sleep(0.2)
 
 
@@ -221,19 +261,31 @@ class Room:
     self.runs("mkdir -p /furb/kits && cat > /furb/furb.toml", f'model = "openrouter/{board.MODEL}/{board.EFFORT}"\n[kits.providers]\naccounts = [{{ name = "bench", of = "openrouter", url = "http://127.0.0.1:{PORT}/{trial}/v1" }}]\n[kits.compact]\nlimit = 1000000\nrest = 1000000\n' + "".join(f"[kits.{name}]\non = false\n" for name in off))
     self.runs('ln -sf /opt/furb/furb /usr/local/bin/furb; printf "\\nexport PATH=%s\\n" "$(printf %q "$PATH:$(bash -lc \'printf %s "$PATH"\')")" >> ~/.profile')  # a daemon takes the PATH of a login shell, and the tests have that of the image
     if own: docker("cp", own, f"{self.name}:/furb/kits/own")
-    self.later = self.runs("""later=$(( $(git cat-file --batch-all-objects --batch-check='%(objecttype)' | grep -c '^commit') - $(git rev-list --count HEAD) ))
-if [ $later -gt 0 ]; then git for-each-ref --format='delete %(refname)' | grep -v "$(git symbolic-ref -q HEAD || echo no-branch)$" | git update-ref --stdin; git reflog expire --expire=now --all; git gc -q --prune=now; fi 2>&1 >/dev/null | tail -c 300 >&2; echo $later""").strip()  # no commit from behind the task stays, or its solution could lie there
+    self.later = self.runs("""behind() { echo $(( $(git cat-file --batch-all-objects --batch-check='%(objecttype)' | grep -c '^commit') - $(git rev-list --count HEAD) )); }; later=$(behind)
+if [ $later -gt 0 ]; then git for-each-ref --format='delete %(refname)' | grep -v "$(git symbolic-ref -q HEAD || echo no-branch)$" | git update-ref --stdin; git reflog expire --expire=now --all; git gc -q --prune=now; fi 2>&1 >/dev/null | tail -c 300 >&2; echo $later $(behind)""").split()  # no commit from behind the task stays, or its solution could lie there
+    if self.later.pop() != "0": raise RuntimeError("a commit from behind the task is still in the image")
     self.runs('cp "$(git rev-parse --git-dir)/index" /root/.tree-of-the-start'); self.start = self.tree()
-    said = self.runs("furb begin first > /dev/null && furb run first - && furb end first > /dev/null", "import json\nprint('ON ' + json.dumps([sorted(kits), sorted(__builtins__)]))"); (self.kept / "on.txt").write_text(said)
-    self.on, self.verbs = next(json.loads(line[3:]) for line in said.splitlines() if line.startswith("ON "))
-    if ("own" in self.on) != bool(own): raise RuntimeError(f"the kept functions are {'not ' * bool(own)}on: {said[:600]}")
+    self.on, self.verbs = self.has()
+    if ("own" in self.on) != bool(own): raise RuntimeError(f"the kept functions are {'not ' * bool(own)}on")
 
-  def runs(self, command, words="", most=600, ok=(0,)):
-    got = subprocess.run(["docker", "exec", "-i", "-e", "FURB_HOME=/furb", "-e", "GIT_OPTIONAL_LOCKS=0", self.name, "timeout", "-k", "9", str(most), "bash", "-c", command], input=words, capture_output=True, text=True, errors="replace"); self.code = got.returncode
-    if ok and got.returncode not in ok: raise RuntimeError(f"{command[:160]}: exit {got.returncode}: {(got.stdout + got.stderr)[-500:]}")
-    return got.stdout
+  def runs(self, command, words="", most=600, ok=(0,), raw=False):
+    got = subprocess.run(["docker", "exec", "-i", "-e", "FURB_HOME=/furb", "-e", "GIT_OPTIONAL_LOCKS=0", self.name, "timeout", "-k", "9", str(most), "bash", "-c", command], input=words.encode(), capture_output=True); self.code = got.returncode; text = got.stdout.decode(errors="replace")
+    if ok and got.returncode not in ok: raise RuntimeError(f"{command[:160]}: exit {got.returncode}: {(text + got.stderr.decode(errors='replace'))[-500:]}")
+    return got.stdout if raw else text
+  def has(self, home="/furb"):
+    """The kits and the names that a new session has in this home of furb."""
+    said = self.runs(f"export FURB_HOME={home}; furb begin first > /dev/null && furb run first - ; furb end first > /dev/null", "import json\nprint('ON ' + json.dumps([sorted(kits), sorted(__builtins__)]))", ok=None); (self.kept / "on.txt").write_text(said)
+    return next((json.loads(line[3:]) for line in said.splitlines() if line.startswith("ON ")), ([], []))
+  def loads(self, own):
+    """Whether furb takes the kit in this folder, with each of its functions. It is asked in a home of its own, since a furb that runs sees a changed kit only some seconds later."""
+    home = self.runs("home=$(mktemp -d); mkdir $home/kits; cp /furb/furb.toml $home; echo $home").strip(); docker("cp", own, f"{self.name}:{home}/kits/own"); on, verbs = self.has(home)
+    return "own" in on and functions(ast.parse((own / "agent.py").read_text())).keys() <= {*verbs}
   def tree(self): return self.runs("export GIT_INDEX_FILE=/root/.tree-of-the-start; git add -A . && git write-tree").strip()
-  def patch(self): return self.runs(f"git diff --binary {self.start} {self.tree()}")
+  def patch(self):
+    """What changed, as a text that keeps each byte: where a file is no UTF-8, git writes all as binary, and so in ASCII."""
+    words = f"git diff --binary {self.start} {self.tree()}"
+    try: return self.runs(words, raw=True).decode()
+    except UnicodeDecodeError: return self.runs(f"""at=$(git rev-parse --git-path info/attributes); mkdir -p "$(dirname "$at")"; touch "$at"; cp "$at" /tmp/attributes; printf '\\n* -diff\\n' >> "$at"; {words}; code=$?; cp /tmp/attributes "$at"; exit $code""", raw=True).decode()
   def ask(self, words, most, said):
     """The exit code of a turn, 124 when its clock cut it."""
     (self.kept / said).write_text(self.runs("furb begin main < /dev/null > /dev/null 2>&1; furb ask main - 2>&1", words, most, None)); return self.code
@@ -251,36 +303,47 @@ if [ $later -gt 0 ]; then git for-each-ref --format='delete %(refname)' | grep -
 def done(phase=None): return {row["trial"]: row for row in lines(STORE / "rows.jsonl") if not row.get("broken") and (not phase or row["phase"] == phase)}
 
 
+def plays(trial, row, fact, own, after):
+  """One run, all but its verdict. With `after` the session is asked what to keep, for the kit in that folder. What the machine, the network or the account ended is broken. All else counts as it ended: at its clock, by a refusal or by a fault of its session."""
+  began, told = time.time(), math.inf; room = None; Meter.count.pop(trial, None); Meter.own.pop(trial, None)
+  try:
+    room = Room(fact, trial, own / "own" if own and (own / "own").exists() else None); face = (fact.get("interface") or "").strip()
+    words = fact["problem_statement"].strip() + (f"\n\nHidden tests call this interface:\n\n{face}" if face and "no new interfaces" not in face.lower() else "")
+    row |= {"later": room.later[0], "setup_s": round(time.time() - began)}; asked = time.time(); row["code"] = room.ask(words, TURN, "answer.txt"); row["s"] = round(time.time() - asked); row["clock"] = row["s"] >= TURN; asks = after and not row["clock"]
+    if not asks: room.runs("furb end main > /dev/null 2>&1", ok=None)  # its clock ends only who waits for the session, and what goes on would change the files
+    Meter.rests(trial); (room.kept / "model.patch").write_bytes(room.patch().encode())
+    if asks: KEEPING.add(row["task"]); told = time.time(); row["keep_code"] = room.ask(KEEP, ASKED, "kept.txt"); KEEPING.discard(row["task"])
+    log = room.log(); Meter.rests(trial); calls = [call for call in lines(STORE / "calls.jsonl") if call["trial"] == trial and call["t"] > began]; asked = [call for call in calls if "stray" not in call]; mine = [call for call in asked if call["t"] < told]
+    for name, some in [("", mine)] + [("keep_", [call for call in asked if call["t"] >= told])] * bool(asks): row |= {f"{name}calls": len(some), **{f"{name}{key}": round(sum(call.get(key) or 0 for call in some), 7) for key in ("input", "cached", "output", "usd", "billed")}}
+    row |= {"strays": len(calls) - len(asked), "first_usd": mine[0].get("usd") or 0 if mine else 0}; fails = [bool(call.get("error")) or call.get("status", 200) not in (200, 0) for call in mine]; said = (room.kept / "answer.txt").read_text()[-300:]
+    if any(call.get("status") == 402 for call in calls): row["broken"] = "the bound of this machine, or the credit of the account, is reached"
+    elif not mine: row["broken"] = f"it asked no model: {said}"
+    elif fails[-1] and (not row["clock"] or all(fails[-2:])): row["broken"] = f"its last call failed: {mine[-1].get('status')} {str(mine[-1].get('error'))[:300]}"
+    elif row["code"] >= 125 and not row["clock"]: row["broken"] = f"docker ended its turn with {row['code']}: {said}"
+    else:
+      if had := own and (own / "own").exists() and functions(ast.parse((own / "own/agent.py").read_text())): row["used"] = sorted({node.id for one in programs(log, until=told) for node in ast.walk(one) if isinstance(node, ast.Name) and node.id in had})
+      if after: row["keeps"] = keeps(log, told, own or after.parent / "0", after, {*room.verbs}, room.loads)
+  except Exception as fault: row["broken"] = f"{type(fault).__name__}: {fault}"[:600]
+  finally:
+    KEEPING.discard(row["task"])
+    if room: room.ends()
+  if row.get("broken") and after: shutil.rmtree(after, ignore_errors=True)
+
+
 def played(repo, id, phase, way, n, own, after=None):
-  """One run, up to three times when the machine, the network or the account ended it. With `after` the session is asked what to keep, for the kit in that folder."""
-  trial = f"{id}.{way}.{n}"
+  """One run with its verdict. It is played up to three times when it was broken, and one that only its judge failed is judged again and not played."""
+  trial, fact = f"{id}.{way}.{n}", rows([id])[id]; patch = STORE / "runs" / trial / "model.patch"
   for _ in range(3):
     if (row := done().get(trial)) and (not after or after.exists()): return row
-    began, row = time.time(), {"trial": trial, "repo": repo, "task": id, "phase": phase, "way": way, "n": n, "t": round(time.time()), "furb": FURB.name}; room, told, over = None, math.inf, math.inf
-    Meter.count.pop(trial, None); Meter.own.pop(trial, None)
-    try:
-      fact = rows([id])[id]; room = Room(fact, trial, own / "own" if own and (own / "own").exists() else None); face = (fact.get("interface") or "").strip()
-      words = fact["problem_statement"].strip() + (f"\n\nHidden tests call this interface:\n\n{face}" if face and "no new interfaces" not in face.lower() else "")
-      row |= {"later": room.later, "setup_s": round(time.time() - began)}; asked = time.time(); row["code"] = room.ask(words, TURN, "answer.txt"); ended = time.time(); row["s"] = round(ended - asked); Meter.rests(trial)
-      patch = room.patch(); (room.kept / "model.patch").write_text(patch)
-      if after and row["code"] != 124: KEEPING.add(id); told = time.time(); row["keep_code"] = room.ask(KEEP, ASKED, "kept.txt"); KEEPING.discard(id); over = time.time(); Meter.rests(trial)
-      log = room.log(); calls = [call for call in lines(STORE / "calls.jsonl") if call["trial"] == trial and call["t"] > began]; mine = [call for call in calls if "stray" not in call and call["t"] < ended]
-      for name, some in [("", mine)] + [("keep_", [call for call in calls if "stray" not in call and told <= call["t"] < over])] * (told < math.inf): row |= {f"{name}calls": len(some), **{f"{name}{key}": round(sum(call.get(key) or 0 for call in some), 7) for key in ("input", "cached", "output", "usd", "billed")}}
-      row["strays"] = sum("stray" in call for call in calls)
-      if not mine: row["broken"] = "it asked no model: " + (room.kept / "answer.txt").read_text()[-300:]
-      elif (last := mine[-1]).get("error") or last.get("status", 200) not in (200, 0): row["broken"] = f"its last call failed: {last.get('status')} {str(last.get('error'))[:300]}"
-      elif row["code"] not in (0, 124): row["broken"] = f"furb ended its turn with {row['code']}: " + (room.kept / "answer.txt").read_text()[-300:]
-      if not row.get("broken"):
-        if had := own and (own / "own").exists() and functions(ast.parse((own / "own/agent.py").read_text())): row["used"] = sorted({node.id for one in programs(log, until=told) for node in ast.walk(one) if isinstance(node, ast.Name) and node.id in had})
-        if after: row["keeps"] = keeps(log, told, own or after.parent / "0", after, {*room.verbs})
-        row["judge"] = judged(fact, patch); row["solved"] = row["judge"]["ok"]
-    except Exception as fault: row["broken"] = f"{type(fault).__name__}: {fault}"[:600]
-    finally:
-      if room: room.ends()
-    if row.get("broken") and after: shutil.rmtree(after, ignore_errors=True)
+    last = [row for row in lines(STORE / "rows.jsonl") if row["trial"] == trial][-1:]
+    if last and last[0].get("unjudged") and patch.exists(): row = {key: value for key, value in last[0].items() if key not in ("broken", "unjudged")}
+    else: row = {"trial": trial, "repo": repo, "task": id, "phase": phase, "way": way, "n": n, "t": round(time.time()), "furb": FURB.name, "model": f"{board.MODEL}/{board.EFFORT}"}; plays(trial, row, fact, own, after)
+    if not row.get("broken"):
+      try: row["judge"] = judged(fact, patch.read_bytes().decode()); row["solved"] = row["judge"]["ok"]
+      except Exception as fault: row |= {"broken": f"the judge: {type(fault).__name__}: {fault}"[:600], "unjudged": True}
     note(STORE / "rows.jsonl", row); print(json.dumps(row), flush=True)
     if not row.get("broken"): return row
-    if "reached" in row["broken"]: break
+    if "is reached" in row["broken"]: break
   raise RuntimeError(f"{trial} was ended three times: {row['broken']}")
 
 
@@ -338,26 +401,31 @@ def gather(runs):
 
 def table():
   """The plan of the head, judged on what was played."""
-  ran = [*done().values()]; of = collections.defaultdict(list)
+  ran = [*done().values()]; of, tasks = collections.defaultdict(list), json.loads((TOP / "kept.json").read_text())
   for row in ran: of[row["repo"], row["task"], row["way"]].append(row)
+  if twice := [trial for trial, n in collections.Counter(row["trial"] for row in lines(STORE / "rows.jsonl") if not row.get("broken")).items() if n > 1]: sys.exit(f"two machines played the same: {', '.join(twice)}")
+  if len(those := {(row["furb"], row["model"]) for row in ran}) > 1: sys.exit(f"these runs are of more than one release or model: {sorted(those)}")
   if free := [row for row in ran if not row.get("usd")]: return print(f"{len(free)} of {len(ran)} runs asked no model that costs, {sum(row['solved'] for row in free)} of them solved, so there are no dollars to judge")
-  log = lambda some: statistics.mean(math.log(row["usd"]) for row in some); paid = lambda phase: sum(row.get("usd", 0) + row.get("keep_usd", 0) for row in ran if row["phase"] == phase)
-  practised = [row for row in ran if row["phase"] == "practice"]; twins = [math.log(of[repo, id, "practice"][0]["usd"]) - log(some) for (repo, id, way), some in of.items() if way == "twin" and of.get((repo, id, "practice"))]
-  print(f"practice: {sum(row['solved'] for row in practised)} of {len(practised)} solved, ${paid('practice'):.2f}, of which the messages took ${sum(row.get('keep_usd', 0) for row in practised):.2f}")
-  if twins: print(f"two equal runs: a standard deviation of {math.sqrt(statistics.mean(one * one for one in twins) / 2):.2f} in the log of the dollars of one run, by {len(twins)} pairs")
-  whole = sorted({(repo, id) for repo, id, way in of if way in WAYS and all(len(of.get((repo, id, way), ())) == WAYS.count(way) for way in {*WAYS})}); repos = sorted({repo for repo, _ in whole})
-  for way in dict.fromkeys(WAYS): some = [row for repo, id in whole for row in of[repo, id, way]]; some and print(f"{way}: {sum(row['solved'] for row in some)} of {len(some)} solved for ${sum(row['usd'] for row in some):.2f}, and {sum(bool(row.get('used')) for row in some)} used a kept function")
+  log = lambda some: statistics.mean(math.log(row["usd"]) for row in some); paid = lambda phase: sum(row.get("usd", 0) + row.get("keep_usd", 0) for row in ran if row["phase"] == phase); share = lambda some: statistics.mean(row["solved"] for row in some)
+  practised = [row for row in ran if row["phase"] == "practice"]; twins = [math.log(of[repo, id, "practice"][0]["usd"]) - log(some) for (repo, id, way), some in [*of.items()] if way == "twin" and of.get((repo, id, "practice"))]
+  print(*sorted(those)[0]); print(f"practice: {sum(row['solved'] for row in practised)} of {len(practised)} solved, ${paid('practice'):.2f}, of which the messages took ${sum(row.get('keep_usd', 0) for row in practised):.2f}")
+  moves = math.sqrt(statistics.mean(one * one for one in twins) / 2) if twins else 0; each = SEALED + 2 * (moves > 0.20); due = {(repo, id) for repo, some in tasks.items() for id in some[PRACTICE:PRACTICE + each]}
+  print(f"two equal runs: a standard deviation of {moves:.2f} in the log of the dollars of one run, by {len(twins)} pairs, so the plan takes up to {each} sealed tasks of each repository, {len(due)} in all")
+  whole = sorted((repo, id) for repo, id in due if all(len(of.get((repo, id, way), ())) == WAYS.count(way) for way in {*WAYS})); repos = sorted({repo for repo, _ in whole})
+  for way in dict.fromkeys(WAYS): some = [row for repo, id in whole for row in of[repo, id, way]]; some and print(f"{way}: {sum(row['solved'] for row in some)} of {len(some)} solved for ${sum(row['usd'] for row in some):.2f}, {statistics.mean(row.get('first_usd', 0) for row in some):.4f} of it for the first call of a run, {sum(bool(row.get('clock')) for row in some)} met the clock, and {sum(bool(row.get('used')) for row in some)} used a kept function")
   if len(repos) < 2: return print("fewer than two repositories have a whole sealed task, so nothing is judged")
-  def over(one, other, first=slice(None), second=slice(None)): return [math.exp(end) for end in board.ends([statistics.mean(log(of[repo, id, one][first]) - log(of[repo, id, other][second]) for name, id in whole if name == repo) for repo in repos])]
-  says = lambda what, got: print(f"{what}: {got[0]:.2f} [{got[1]:.2f} {got[2]:.2f}] of the dollars, over {len(repos)} repositories")
-  own = over("own", "none"); says("own beside none", own); says("foreign beside none", over("foreign", "none")); says("own beside foreign", over("own", "foreign")); says("none beside none", over("none", "none", slice(1), slice(1, 2)))
-  solved = {way: sum(statistics.mean(row["solved"] for row in of[repo, id, way]) for repo, id in whole) for way in {*WAYS}}; fewer = solved["none"] - solved["own"]
-  print(f"solved of {len(whole)}: own {solved['own']:g}, none {solved['none']:g}, foreign {solved['foreign']:g}, and with none at the second try too {sum(any(row['solved'] for row in of[repo, id, 'none']) for repo, id in whole)}")
+  def spread(worth, some): return board.ends([statistics.mean(worth(repo, id) for name, id in some if name == repo) for repo in sorted({repo for repo, _ in some})]) if len({repo for repo, _ in some}) > 1 else [math.nan] * 3
+  def over(one, other, some=whole, first=slice(None), second=slice(None)): return [math.exp(end) for end in spread(lambda repo, id: log(of[repo, id, one][first]) - log(of[repo, id, other][second]), some)]
+  says = lambda what, got, some=whole: print(f"{what}: {got[0]:.2f} [{got[1]:.2f} {got[2]:.2f}] of the dollars, over {len(some)} tasks of {len({repo for repo, _ in some})} repositories")
+  both = [(repo, id) for repo, id in whole if all(row["solved"] for way in ("own", "none") for row in of[repo, id, way])]
+  own, alike = over("own", "none"), over("own", "none", both); says("own beside none", own); says("own beside none where all four runs solved", alike, both); says("foreign beside none", over("foreign", "none")); says("own beside foreign", over("own", "foreign")); says("none beside none", over("none", "none", first=slice(1), second=slice(1, 2)))
+  solved = {way: sum(share(of[repo, id, way]) for repo, id in whole) for way in {*WAYS}}; fewer = solved["none"] - solved["own"]; points = spread(lambda repo, id: 100 * (share(of[repo, id, "own"]) - share(of[repo, id, "none"])), whole)
+  print(f"solved of {len(whole)}: own {solved['own']:g}, none {solved['none']:g}, foreign {solved['foreign']:g}, and with none at the second try too {sum(any(row['solved'] for row in of[repo, id, 'none']) for repo, id in whole)}. Own beside none: {points[0]:+.1f} [{points[1]:+.1f} {points[2]:+.1f}] points")
   saved = statistics.mean(statistics.mean(row["usd"] for row in of[repo, id, "none"]) - statistics.mean(row["usd"] for row in of[repo, id, "own"]) for repo, id in whole)
   asked = sum(row.get("keep_usd", 0) for row in practised) / max(1, len({row["repo"] for row in practised}))
   print(f"the messages of one repository cost ${asked:.3f}, and " + (f"are paid after {asked / saved:.0f} tasks" if saved > 0 else "nothing is saved that pays for them"))
-  if len(whole) < 10 * SEALED: print(f"{len(whole)} of {10 * SEALED} sealed tasks are whole, so the rule does not speak yet")
-  else: print("The functions that earlier agents kept make a task cheaper:", "HOLDS" if own[2] < 1 and fewer <= len(whole) / 8 else "is REFUTED" if own[1] > 1 else "is NOT SHOWN")
+  if len(whole) < len(due): print(f"{len(whole)} of {len(due)} sealed tasks are whole, so the rule does not speak yet")
+  else: print("The functions that earlier agents kept make a task cheaper:", "HOLDS" if own[2] < 1 and alike[0] < 1 and fewer <= len(due) / 8 else "is REFUTED" if own[1] > 1 else "is NOT SHOWN")
 
 
 if __name__ == "__main__":
