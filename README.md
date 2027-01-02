@@ -4,10 +4,42 @@ The same real coding tasks in [furb](https://github.com/uael/furb), Claude Code,
 
 ## Measured
 
+Twenty-six feature requests in 26 open source repositories, from [DeepSWE](https://github.com/datacurve-ai/deep-swe), played by furb and Pi side by side on 2 January 2027. Ten of them are [the ten below](#ten-tasks-with-claude-code-and-codex). The other sixteen come next in the same order, by the same rule, and were chosen before any of them was played in this round. Each model works at medium effort, and each agent has one try for each task. Cost is at list price. Cost and replies are averages for each task:
+
+<!-- measured by measured.py -->
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="measured-narrow-dark.svg"><source media="(max-width: 767px)" srcset="measured-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="measured-dark.svg"><img src="measured.svg" alt="Claude Sonnet 5.6: furb solved 20 of 26 for $0.45 and 10 replies, Pi solved 21 of 26 for $0.61 and 12 replies. GPT-6.2 Sol: furb solved 19 of 26 for $0.32 and 18 replies, Pi solved 18 of 26 for $0.38 and 33 replies."></picture>
+
+<details>
+<summary>The same numbers as a table</summary>
+
+| Model | Agent | Solved | Cost | Replies |
+|---|---|---|---|---|
+| Claude Sonnet 5.6 | furb 0.6.0 | 20 of 26 | $0.45 | 10 |
+|  | Pi 1.10.0 | 21 of 26 | $0.61 | 12 |
+| GPT-6.2 Sol | furb 0.6.0 | 19 of 26 | $0.32 | 18 |
+|  | Pi 1.10.0 | 18 of 26 | $0.38 | 33 |
+
+</details>
+<!-- end of measured -->
+
+**furb cost 27% less than Pi with Sonnet, and 15% less with Sol.** That compares the sums over all tasks, and the 95% intervals go from 21% to 33% and from 9% to 21%. furb was the cheaper one on 25 of the 26 tasks with Sonnet and on 22 with Sol. For each solved task furb cost $0.58 and Pi $0.75 with Sonnet, and $0.43 and $0.54 with Sol.
+
+What these numbers do not say:
+
+- **Who solves more.** The two are one task apart on each model. With Sol, Pi lost mashumaro by 3 of 66 hidden tests. With Sonnet, furb lost kombu by 1 of 85, and Pi solves that task more often: in all runs with Sonnet that count, before, in and after the round, Pi solved it in 7 of 7 and furb in 7 of 17, over several builds. furb passed 84 of the 85 tests each time that it lost.
+- **What furb cost to the cent.** furb stops some replies before they end, and then no provider says how much they wrote. That was 9 of its 258 requests with Sonnet and 58 of 458 with Sol, and none of Pi's. We count such a reply as if it had written at the fastest speed of its run, and with Sol we also have to reckon what it read. These replies are 6% of what furb cost here with Sonnet and 18% with Sol. `round1-requests.jsonl` holds every request, and `./counted.py round1-requests.jsonl` adds them up.
+- **That furb had never seen these tasks.** Earlier builds played the first ten, and anko and ts-pattern of the others, and what went wrong there changed furb. All 52 runs of furb that count here are of one build, 7236cfc25, which is a trial of 0.6.0 and not the release itself.
+- **That this was the first try.** Some hours earlier another build played seven of the first ten tasks beside Pi. furb solved 6 with Sonnet and 4 with Sol, Pi 7 and 5. We changed furb after that. Two more builds played four of these tasks with Sol, and solved 1 and 2 of them. Then we began anew with all 26 tasks and a fourth build. `runs.jsonl` holds those runs with the labels `r2`, `r2-kombu`, `sol-mend` and `sol-mend2`, and what we tried on furb after the round with labels that begin with `trial`. None of them counts in the table.
+- **That nothing was played again.** In that first try a connection was cut, so both agents played their seven tasks with Sonnet once more, and the earlier runs are marked as replaced. Each agent had solved 6 of 7 in them. In the round itself two runs of Pi on pebble with Sol broke off when their connection failed, and its third one counts. It began 19 minutes after that of furb. The judge of pebble leaves out three tests that build blocks of over 4 GB, for both agents.
+- **Which tasks were passed over.** Between the tenth task and the last one stand 13 that we did not play. testem-per-launcher-reports and obsidian-linter-link-format-conversion are from a repository that is there already. wasmi, fd and pest need Rust. drizzle-orm did not install, and the judge of mobly refused the known solution. For cliffy, igel, prometheus, gql, langchain and arcane we kept no note of the reason.
+- **What we asked furb afterwards.** Once a task is judged, we ask furb in the same session what held it up. Pi gets no such question, so its cost is left out here: $0.55 for all tasks with Sonnet and $0.26 with Sol.
+
+## Ten tasks, with Claude Code and Codex
+
 Ten feature requests in ten open source repositories. The tasks are from [DeepSWE](https://github.com/datacurve-ai/deep-swe). They were chosen before their first run: we sorted all tasks by the hash of their names and took the first ten from ten different repositories that a Mac plays with git, uv, npm, pnpm and go alone, and whose judge passes the known solution and refuses an unchanged project. Each model works at medium effort, and each agent has one try for each task. Cost is at list price. Cost and replies are averages for each task:
 
-<!-- made by measured.py -->
-<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="measured-narrow-dark.svg"><source media="(max-width: 767px)" srcset="measured-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="measured-dark.svg"><img src="measured.svg" alt="Claude Sonnet 5.6: furb solved 8 of 10 for $0.49 and 11 replies, Claude Code solved 8 of 10 for $0.74 and 11 replies, Pi solved 9 of 10 for $0.54 and 9 replies. Claude Opus 5.6: furb solved 7 of 10 for $1.22 and 8 replies, Claude Code solved 7 of 10 for $1.70 and 10 replies, Pi solved 8 of 10 for $1.31 and 8 replies. GPT-6.3 Astra: furb solved 8 of 10 for $0.89 and 27 replies, Codex solved 8 of 10 for $1.55 and 43 replies."></picture>
+<!-- ten by measured.py -->
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="ten-narrow-dark.svg"><source media="(max-width: 767px)" srcset="ten-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="ten-dark.svg"><img src="ten.svg" alt="Claude Sonnet 5.6: furb solved 8 of 10 for $0.49 and 11 replies, Claude Code solved 8 of 10 for $0.74 and 11 replies, Pi solved 9 of 10 for $0.54 and 9 replies. Claude Opus 5.6: furb solved 7 of 10 for $1.22 and 8 replies, Claude Code solved 7 of 10 for $1.70 and 10 replies, Pi solved 8 of 10 for $1.31 and 8 replies. GPT-6.3 Astra: furb solved 8 of 10 for $0.89 and 27 replies, Codex solved 8 of 10 for $1.55 and 43 replies."></picture>
 
 <details>
 <summary>The same numbers as a table</summary>
@@ -24,7 +56,7 @@ Ten feature requests in ten open source repositories. The tasks are from [DeepSW
 |  | Codex 0.180.0 | 8 of 10 | $1.55 | 43 |
 
 </details>
-<!-- end of what measured.py makes -->
+<!-- end of ten -->
 
 What these numbers do not say:
 

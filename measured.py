@@ -1,6 +1,6 @@
-"""The charts and the table of the part Measured in README.md, made from the recorded runs.
+"""The charts and the tables of each round in README.md, made from the recorded runs.
 
-  uv run -q --no-project measured.py --write   draws measured*.svg and writes the block between the two marks of README.md
+  uv run -q --no-project measured.py --write   draws the charts and writes each block of README.md between its two marks
   uv run -q --no-project measured.py           says what differs from the recorded runs, and ends with 1
 
 GitHub shows the file that fits: light or dark by the theme of the reader, narrow on a phone, where the wide one would be too small to read."""
@@ -9,18 +9,20 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-MODELS = {"sonnet": ("Claude Sonnet 5.6", "v0.5.0", "claude", "pi"), "opus": ("Claude Opus 5.6", "v0.5.0", "claude", "pi"), "astra": ("GPT-6.3 Astra", "", "codex")}  # its name, the label of the round that counts, or none for each run, and who stands beside furb
+ROUNDS = {  # the start of the names of its charts, then each model: its name, the label of the runs that count, or none for each run, and who stands beside furb
+  "measured": {"sonnet": ("Claude Sonnet 5.6", "round1", "pi"), "sol": ("GPT-6.2 Sol", "round1", "pi")},
+  "ten": {"sonnet": ("Claude Sonnet 5.6", "v0.5.0", "claude", "pi"), "opus": ("Claude Opus 5.6", "v0.5.0", "claude", "pi"), "astra": ("GPT-6.3 Astra", "", "codex")}}
 AGENTS = {"furb": "furb", "claude": "Claude Code", "pi": "Pi", "codex": "Codex"}
-MARKS = "<!-- made by measured.py -->\n", "<!-- end of what measured.py makes -->"
+MARKS = "<!-- {} by measured.py -->\n", "<!-- end of {} -->"
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 INKS = {"": dict(text="#1f2328", quiet="#59636e", empty="#d1d9e0", furb="#7c3aed", other="#818b98"),
         "-dark": dict(text="#f0f6fc", quiet="#9198a1", empty="#3d444d", furb="#a78bfa", other="#8b949e")}
 
 
-def measured():
+def measured(models):
   """Each model with its agents, as `bench.py table` counts them: [name, [[agent, version, solved, runs, dollars, replies]]]."""
   made, every = [], [json.loads(line) for line in (ROOT / "runs.jsonl").read_text().splitlines()]
-  for model, (name, label, *beside) in MODELS.items():
+  for model, (name, label, *beside) in models.items():
     version = lambda key: " and ".join(sorted({re.search(r"\d+(\.\d+)+", row["version"])[0] for row in every if (row["harness"], row["model"]) == (key, model) and label in ("", row["label"])}))
     said = subprocess.run(["uv", "run", "-q", "--no-project", "-p", "3.14", "python", "-I", "bench.py", "table", "--model", model, "--label", label], cwd=ROOT, text=True, capture_output=True); said = said.stdout + said.stderr
     table = [[cell.strip() for cell in line.strip("| ").split("|")] for line in said.split("\n\n")[0].splitlines() if line.startswith("|")]
@@ -63,22 +65,25 @@ def chart(models, ink, narrow):
   return f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{y - 11}" viewBox="0 0 {width} {y - 11}" font-family="{FONT}"><title>What was measured</title>\n' + "\n".join(out) + "\n</svg>\n"
 
 
-def block(models):
-  """What README.md shows: the chart that fits, and the same numbers as a table for who cannot see it."""
+def block(called, models):
+  """What README.md shows of a round: the chart that fits, and the same numbers as a table for who cannot see it."""
   told = " ".join(f"{name}: " + ", ".join(f"{row[0]} solved {said[0]} for {said[1]} and {said[2]} replies" for row in rows for said in [words(row)]) + "." for name, rows in models)
   sources = [("(max-width: 767px) and (prefers-color-scheme: dark)", "-narrow-dark"), ("(max-width: 767px)", "-narrow"), ("(prefers-color-scheme: dark)", "-dark")]
-  picture = "<picture>" + "".join(f'<source media="{when}" srcset="measured{which}.svg">' for when, which in sources) + f'<img src="measured.svg" alt="{escape(told)}"></picture>'
+  picture = "<picture>" + "".join(f'<source media="{when}" srcset="{called}{which}.svg">' for when, which in sources) + f'<img src="{called}.svg" alt="{escape(told)}"></picture>'
   rows = [f"| {name if row is those[0] else ''} | " + " | ".join([f"{row[0]} {row[1]}", *words(row)]) + " |" for name, those in models for row in those]
-  return f"{MARKS[0]}{picture}\n\n<details>\n<summary>The same numbers as a table</summary>\n\n| Model | Agent | Solved | Cost | Replies |\n|---|---|---|---|---|\n" + "\n".join(rows) + f"\n\n</details>\n{MARKS[1]}"
+  return f"{picture}\n\n<details>\n<summary>The same numbers as a table</summary>\n\n| Model | Agent | Solved | Cost | Replies |\n|---|---|---|---|---|\n" + "\n".join(rows) + f"\n\n</details>\n"
 
 
 def made():
-  """Each file as the runs say it: the four charts, and README.md with its block."""
-  models = measured()
-  files = {f"measured{narrow}{dark}.svg": chart(models, ink, bool(narrow)) for narrow in ("", "-narrow") for dark, ink in INKS.items()}
-  page = (ROOT / "README.md").read_text()
-  if any(page.count(mark) != 1 for mark in MARKS): sys.exit("README.md lacks the two marks between which the numbers stand: " + " ".join(MARKS))
-  return files | {"README.md": page[:page.index(MARKS[0])] + block(models) + page[page.index(MARKS[1]) + len(MARKS[1]):]}
+  """Each file as the runs say it: the charts of each round, and README.md with their blocks."""
+  files, page = {}, (ROOT / "README.md").read_text()
+  for called, models in ROUNDS.items():
+    began, ended = (mark.format(called) for mark in MARKS)
+    if page.count(began) != 1 or page.count(ended) != 1: sys.exit(f"README.md lacks the two marks between which the numbers of {called} stand: {began}{ended}")
+    counted = measured(models)
+    files |= {f"{called}{narrow}{dark}.svg": chart(counted, ink, bool(narrow)) for narrow in ("", "-narrow") for dark, ink in INKS.items()}
+    page = page[:page.index(began)] + began + block(called, counted) + page[page.index(ended):]
+  return files | {"README.md": page}
 
 
 def late(files):
