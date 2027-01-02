@@ -29,6 +29,11 @@ def text(db, sha):
   return unpacked(db, pack)[at:at + size].decode()
 
 
+def length(db, sha):
+  """How long a text is: in letters, or in bytes where it stands in a pack."""
+  return (db.execute("select length(text) from text where sha = ?", (sha,)).fetchone() or db.execute("select size from packed where sha = ?", (sha,)).fetchone())[0]
+
+
 # Of its rows `program replyN` is what an agent wrote, a statement each, and `you ran replyN` only what a cut kept: whoever counts use takes the first alone.
 def whole(db, said):
   """The words of a row. A long text stands apart from it, once for all rows that say it."""
@@ -42,9 +47,10 @@ def replies(log):
     except sqlite3.OperationalError: continue
     asked, past, last = {}, [], None
     for row, at, kind, said in rows:
-      said = whole(db, said)
+      said = json.loads(said)
       if kind == "reply":
-        new = [(name, len(text)) for name, text in said[3]]
+        # Of a long text the length alone: each request names its past anew, and to unpack all of it took over 20 minutes for a day
+        new = [(name if isinstance(name, str) else text(db, name["the text"]), len(words) if isinstance(words, str) else length(db, words["the text"])) for name, words in said[3]]
         cut, past = said[2] < len(past), past[:said[2]] + new
         asked["reply%d" % row] = dict(at=at, past=past, fresh=new, cut=cut)
       elif isinstance(said[2], dict) and "read" in said[2] and size(said[2]) and said[1] in asked:
