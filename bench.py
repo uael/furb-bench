@@ -217,6 +217,7 @@ git config core.hooksPath /dev/null; {TASKS[task]}; git ls-files -o --exclude-st
   with concurrent.futures.ThreadPoolExecutor(3) as side: found = [*side.map(ready, asked())]
   for task, right, wrong in found:
     fits = right["reward"] == 1 and wrong["reward"] == 0
+    for one in ("right", "wrong") if fits else (): shutil.rmtree(ROOMS / "judge" / f"{task}-{one}", ignore_errors=True)
     print("holds" if fits else "BROKEN", task, "solution", [right[k] for k in ("f2p_passed", "f2p_total", "p2p_passed", "p2p_total")], "no change", [wrong[k] for k in ("f2p_passed", "f2p_total", "p2p_passed", "p2p_total")])
   sys.exit(any(right["reward"] != 1 or wrong["reward"] for _, right, wrong in found))
 
