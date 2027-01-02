@@ -33,7 +33,7 @@ The plan, as it was written down before the first run that counts:
 - It says nothing of other models, of minutes, or of repositories that differ from these ten.
 
 The box of a run is the image of its task with no network at all, as its judge has it. A second container in the same network of one machine carries what it asks there to the meter of board.py, and nowhere else."""
-import argparse, ast, builtins, collections, concurrent.futures, contextlib, json, math, os, pathlib, shlex, shutil, socketserver, sqlite3, statistics, subprocess, sys, symtable, tempfile, threading, time
+import argparse, ast, builtins, collections, concurrent.futures, json, math, os, pathlib, shlex, shutil, socketserver, sqlite3, statistics, subprocess, sys, symtable, tempfile, threading, time
 import board, tokens
 
 TOP = pathlib.Path(__file__).resolve().parent
@@ -239,7 +239,7 @@ def keeps(log, asked, before, after, verbs, loads):
 
 class Meter(board.Meter):
   """Does two things more than the meter of the board. It knows which trial still has a reply under way, since furb runs a program while its model writes it. And it notes what it refused since its bound or the credit was reached."""
-  flying, runs, room = collections.Counter(), 0, threading.Condition()
+  flying, free = collections.Counter(), FREE
   def do_POST(self):
     trial = self.path.split("/")[1]
     with LOCK: Meter.flying[trial] += 1
@@ -249,18 +249,6 @@ class Meter(board.Meter):
   def says(self, status, value):
     if status == 402: note(STORE / "calls.jsonl", {"trial": self.path.split("/")[1], "t": time.time(), "status": 402, "error": value["error"]["message"]})
     super().says(status, value)
-  @classmethod
-  @contextlib.contextmanager
-  def share(cls):
-    """Lets a run begin once a whole FREE is left for it and for each one beside it, so the bound ends none that stays below that."""
-    fits = lambda: cls.way.startswith("known") or cls.spent + FREE * (cls.runs + 1) <= cls.bound
-    with cls.room:
-      cls.room.wait_for(lambda: fits() or not cls.runs)
-      if not fits(): raise RuntimeError(f"no run begins: {cls.spent:.2f} of the {cls.bound:.2f} dollars of this machine are spent, and a run needs {FREE:.2f} free")
-      cls.runs += 1
-    try: yield
-    finally:
-      with cls.room: cls.runs -= 1; cls.room.notify_all()
   @classmethod
   def rests(cls, trial):
     until = time.time() + 600

@@ -19,7 +19,7 @@ The plan, as it was written down before the first run with a real model:
 - Behind these ten, on 1 January 2027 from 14:00 on, furb practises on 20 of the 163, those of PRACTISED, and once more on gcode-to-text of the ten. They are the first 20 by the sha256 of their names, and none of the 20 with which the round begins. What they teach is repaired where it hurts any work, and nothing is changed for one task. They count in the round as all others, and its result is told with them and without them.
 - What is on in furb: of the kits of its release those for what Pi has in itself, which are providers, rules, images and compact, and no other, so this is not quite the furb of a first start. Nothing of a person is there. furb shortens its past at 629,000 tokens, and the longest of the ten tasks had 160,000. on.txt of each trial shows all of it.
 - The round begins with 20 of the 163, drawn by chance, which count in it as all others. It ends there when the interval of the dollars of furb over those of Pi lies above 1 already, or when at their price the whole would pass the bound. Then that is told as its result.
-- The bound of 25 is that of four runs together: 2.4 for the first 20 of each harness, for which the board says 0.63 for Pi, and 10.1 for the rest of each, for which it is some 7.8. A machine gets its share of it, so a run has room for one that draws the dear tasks.
+- The bound of 25 is that of four runs together: 2.4 for the first 20 of each harness, for which the board says 0.63 for Pi, and 10.1 for the rest of each, for which it is some 7.8. A machine gets its share of it, so a run has room for one that draws the dear tasks. Since 2 January 2027, before the round, a try begins only while 0.20 is left for it and for each beside it, so the bound ends none in its middle: one that did not begin is played by a run more, for both harnesses alike.
 - First question: does furb cost less? Its dollars over those of Pi, both here, by the mean over the tasks of what the logs differ. It HOLDS when the 95 % interval lies below 1, is REFUTED when it lies above, and is NOT SHOWN else.
 - Second question: does furb solve no fewer? It is REFUTED when the interval of what furb solves more than Pi, in points of 100, lies below 0, HOLDS when it lies above -8, and is NOT SHOWN else.
 - A try that the clock of its task cut has the dollars of a part of the work, and furb and Pi are not cut at the same place. So a second row, which decides nothing, leaves out each task where the clock cut a try of either side.
@@ -28,7 +28,7 @@ The plan, as it was written down before the first run with a real model:
 - A reply that its harness left before its end counted for nothing in the ten and the practice, so their dollars are too low where furb cut one. Since 2 January 2027, before the round, the meter then stops the host too and takes what OpenRouter bills for the part that came.
 - It says nothing of minutes, of other models or of long work.
 """
-import argparse, base64, collections, concurrent.futures, csv, datetime, gzip, http.client, http.server, io, json, math, os, pathlib, random, re, shutil, socket, statistics, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request
+import argparse, base64, collections, concurrent.futures, contextlib, csv, datetime, gzip, http.client, http.server, io, json, math, os, pathlib, random, re, shutil, socket, statistics, subprocess, sys, tarfile, threading, time, urllib.error, urllib.request
 
 TOP = pathlib.Path(__file__).resolve().parent
 STORE = pathlib.Path(os.environ.get("BOARD_STORE", TOP / "board"))
@@ -80,6 +80,20 @@ def known(harness, task, asked):
 class Meter(http.server.BaseHTTPRequestHandler):
   """Stands between the boxes and the model at /<trial>/v1. It gives each harness the same model, host and effort, counts what each reply took, and lets nothing through above the bound."""
   protocol_version, way, bound, spent, count, own = "HTTP/1.1", "", 0, 0, collections.Counter(), {}
+  class Spent(RuntimeError): pass
+  free, runs, room = 0.2, 0, threading.Condition()  # the dollars that are left for a try when it begins. The dearest of 123 took 0.14
+  @classmethod
+  @contextlib.contextmanager
+  def share(cls):
+    """Lets a run begin once its `free` dollars are left for it and for each one beside it, so the bound ends none that stays below that."""
+    fits = lambda: cls.way.startswith("known") or cls.spent + cls.free * (cls.runs + 1) <= cls.bound
+    with cls.room:
+      cls.room.wait_for(lambda: fits() or not cls.runs)
+      if not fits(): raise cls.Spent(f"no run begins: {cls.spent:.2f} of the {cls.bound:.2f} dollars of this machine are spent, and a run needs {cls.free:.2f} free")
+      cls.runs += 1
+    try: yield
+    finally:
+      with cls.room: cls.runs -= 1; cls.room.notify_all()
   later, last = (1, 2, 4, 8, 15, 30), {}  # the seconds between the asks what a reply cost, and the input of the last reply of each trial
   def log_message(self, *_): pass
 
@@ -179,6 +193,12 @@ def play(way, names, tries, beside, bound):
   harness = way.removeprefix("known-")
 
   def one(name, n):
+    """One try, with its row. One that the money of this machine no longer covers does not begin, and its row says so."""
+    try:
+      with Meter.share(): return tries_(name, n)
+    except Meter.Spent as why: row = {"task": name, "set": all_[name].parent.parent.name, "way": way, "try": n, "reward": None, "calls": 0, "no": "not begun", "why": str(why), "input": 0, "cached": 0, "output": 0, "usd": 0, "billed": 0}; note("rows.jsonl", row); print(json.dumps(row), flush=True); return row
+
+  def tries_(name, n):
     trial, began = f"{name}.{way}.{n}", time.time()
     url = f"http://{GATE}:{server.server_port}/{trial}/v1"
     words = {"furb": ["boxes:Furb", "--model", MODEL], "pi": ["boxes:Pi", "--model", "openai/" + MODEL, "--base-url", url, "--api-key-name", "BOARD_KEY", "--ak", "version=" + PI, "--ak", "model_api=openai-completions", "--ak", "thinking=" + EFFORT, "--ak", f"context_window={WINDOW}", "--ak", f"max_output_tokens={LONGEST}", "--ae", f"npm_config_before={BEFORE}"]}.get(harness, [harness])
@@ -199,6 +219,7 @@ def play(way, names, tries, beside, bound):
 
   with concurrent.futures.ThreadPoolExecutor(beside) as pool: rows = list(pool.map(lambda name: [one(name, n) for n in range(1, tries + 1)], names))
   print(f"{sum(row['reward'] == 1 for some in rows for row in some)} of {sum(map(len, rows))} solved")
+  if lacks := sorted({row["task"] for some in rows for row in some if row.get("no") == "not begun"}): print("not begun for want of money, so play them by `go` again:", ",".join(lacks))
 
 
 def public(host=""):
