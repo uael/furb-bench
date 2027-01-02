@@ -237,7 +237,7 @@ def theirs():
 class Meter(http.server.BaseHTTPRequestHandler):
   """Stands between each harness and ChatGPT. It holds the login, asks the same model at the same effort for each harness and counts what each call used.
   That server names no type of what it sends, and Pi packs what it asks as zstd: so each answer goes on as `text/event-stream`, and what comes is unpacked."""
-  protocol_version, flying, ended = "HTTP/1.1", 0, set()
+  protocol_version, flying, ended, past = "HTTP/1.1", 0, set(), collections.defaultdict(list)
 
   def log_message(self, *_): pass
 
@@ -270,7 +270,8 @@ class Meter(http.server.BaseHTTPRequestHandler):
     kept = STORE / "bodies" / row["trial"]; kept.mkdir(parents=True, exist_ok=True)
     for name in ["first"] * (not (kept / "first.json.gz").exists()) + ["last"]: (kept / f"{name}.json.gz").write_bytes(gzip.compress(json.dumps(body).encode(), 3))
     name, effort = MODELS[given["model"]]
-    row["asked"] = {"items": len(body.get("input") or []), "tools": len(body.get("tools") or []), "effort": body.get("reasoning")}
+    items, wrote = body.get("input") or [], []
+    row["asked"] = {"items": len(items), "tools": len(body.get("tools") or []), "effort": body.get("reasoning")}
     body, heads = asked_by_codex(body, self.headers, name, effort) if row["trial"].startswith("codex-") else from_others(body, row["trial"], name, effort)
     began, used, sent, head, closed = time.time(), {}, False, None, False
     up = http.client.HTTPSConnection("chatgpt.com", timeout=600)
@@ -294,6 +295,7 @@ class Meter(http.server.BaseHTTPRequestHandler):
             closed = closed or event.get("type") in ("response.completed", "response.failed", "response.incomplete")
             if event.get("type") in ("response.failed", "response.incomplete"): row["error"] = json.dumps(last.get("error") or last.get("incomplete_details"))[:400]
             if event.get("error"): row["error"] = json.dumps(event["error"])[:400]
+            if (kind := event.get("type") or "").endswith(".delta") and "reasoning" not in kind: wrote.append(event.get("delta") or "")
           with theirs(): self.wfile.write(line)
         if not closed: row.setdefault("error", "the answer was cut before its end")
     except Left: row["left"] = True
@@ -302,7 +304,22 @@ class Meter(http.server.BaseHTTPRequestHandler):
       if not sent: self.plain(502, {"error": {"message": f"chatgpt.com does not answer: {fault}", "code": 502}})
     finally: up.close()
     took, whole, out = time.time() - began, used.get("input_tokens") or 0, used.get("output_tokens") or 0; read = (used.get("input_tokens_details") or {}).get("cached_tokens") or 0
+    if not whole and row.get("status") == 200 and (row.get("left") or not closed): whole, read, out, row["derived"] = *derived(body, Meter.past[row["trial"]]), size("".join(wrote)), True
     note(CALLS, {**row, "s": round(took, 2), "first_s": head and round(head - began, 2), "input": whole, "cached": read, "output": out, "thought": (used.get("output_tokens_details") or {}).get("reasoning_tokens"), "usd": price(given["model"], whole, read, out)})
+    if whole: Meter.past[row["trial"]].append((body.get("input") or [], whole, (used.get("output_tokens_details") or {}).get("reasoning_tokens") or 0))
+
+
+def words(item):
+  """Each text of a part of a request that a model reads."""
+  if isinstance(item, str): return [item]
+  return [text for key, value in (item.items() if isinstance(item, dict) else enumerate(item) if isinstance(item, list) else ()) if key not in ("type", "role", "id", "encrypted_content", "phase", "status", "call_id", "image_url") for text in words(value)]
+def derived(body, past):
+  """What a call read, and what of it came from the cache, when no count came back since its harness left: what the call before it in the same session had read and thought, and what was added since. On 398 known calls of furb and Pi the cache was off by 70 tokens at most and the input by 78, but for 300 too few behind a call that was cut itself, whose thoughts nobody counts. An agent that a session began has calls of its own between, so the one before is the one that shares most of its beginning."""
+  items = body.get("input") or []; weigh = lambda some: sum(4 + sum(map(size, words(one))) for one in some)
+  shares = lambda other: next((n for n, (one, its) in enumerate(zip(items, other)) if one != its), min(len(items), len(other)))
+  if not past: return weigh(items) + size(body.get("instructions")) + size(body.get("tools")), 0
+  before, whole, thought = max(reversed(past), key=lambda one: shares(one[0])); n = shares(before)
+  kept = whole - weigh(before[n:]); return max(0, kept + (thought if n == len(before) else 0) + weigh(items[n:])), max(0, kept - 11)
 
 
 @functools.cache
@@ -708,8 +725,8 @@ def replies(log):
 def asks(run, since=0):
   """The calls of a run in their order: what each read, what of it came from the cache, what it wrote, what it keeps for an hour, and the dollars that furb says. A run that was taken away gave its name to the next, so what came before this one began is not its own."""
   if run.model not in KEEPS:
-    calls = [c for c in lines(CALLS) if c["trial"] == run.id and c.get("status") == 200 and c["t"] > since - 1]; whole = [c for c in calls if c.get("output")]; speed, rows = sum(c["output"] for c in whole) / max(1, sum(c["s"] for c in whole)), []
-    for c in calls: rows.append((rows[-1][0], rows[-1][0], round(speed * c["s"])) if rows and c.get("left") and not c.get("output") else (c.get("input") or 0, c.get("cached") or 0, c.get("output") or 0))  # one that its harness stopped has no count: it wrote for its seconds as fast as the others, and what was new to it is left out
+    calls = [c for c in lines(CALLS) if c["trial"] == run.id and c.get("status") == 200 and c["t"] > since - 1]; whole = [c for c in calls if c.get("output") and not c.get("derived")]; wrote = lambda c: c["s"] - (c.get("first_s") or 0); speed, rows = sum(c["output"] for c in whole) / max(1, sum(map(wrote, whole))), []
+    for c in calls: rows.append((c.get("input") or 0, c.get("cached") or 0, max(c.get("output") or 0, round(speed * wrote(c)) if c.get("derived") else 0)))  # no count tells what a reply that its harness cut still thought, so it takes the dearer one: its text, or its seconds as fast as the others wrote
   elif run.harness == "furb": rows = [(*row[:3], 0, row[3]) for log in run.logs() for row in replies(log)]
   else:
     seen = {}
