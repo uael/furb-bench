@@ -11,13 +11,15 @@
   bench.py clock <run>..                         each reply of a run by the seconds since its start, with what it read from the cache, wrote to it and said
   bench.py parts <run>..                         what the last request of a run on astra holds, in tokens: its rules, its tools, what the model wrote, what it read
   bench.py turns <run> [turn]..                  each turn of that request with its tokens and how many stood there already, or these turns whole
+  bench.py lend <port> --token <f>                lets the bench on another machine of this person ask by the logins of this one, which never leave it
 
-Options: --model haiku|sonnet|opus|astra|known, --tasks a,b, --at-once 6, --furb <program>, --root <the tree of that program, where it is no installed one>, --label <word>, --token <file>, --login <file>
+Options: --model haiku|sonnet|opus|astra|sol|luna|known, --tasks a,b, --at-once 6, --furb <program>, --root <the tree of that program, where it is no installed one>, --label <word>, --kits <those of furb that are on, and no other>, --token <file>, --login <file>, --lent <machine:port>
 
 haiku, sonnet, which is taken when --model names none, and opus are the models of Claude at medium effort on a subscription, by the token that --token names. Their tokens stand in what each harness keeps.
-astra is GPT-6.3 Astra at medium effort on a subscription of ChatGPT. Each harness asks the meter of this program, which alone holds the login that --login names, sets the model and the effort, and counts each call in calls.jsonl.
+astra is GPT-6.3 Astra, sol GPT-6.2 Sol and luna GPT-6 Luna, at medium effort on a subscription of ChatGPT. Each harness asks the meter of this program, which alone holds the login that --login names, sets the model and the effort, and counts each call in calls.jsonl.
 known is no model: furb alone plays it, by its kit scripted, and it gives the known solution of each task. So it proves furb, its room, its log and the judge with no cost, and its runs stand in the store and in no table.
 Dollars are those of the list of prices, also where a subscription pays. No round begins that could pass BENCH_BOUND of them in all, which is 10 when nothing names it.
+--lent names the machine with the logins, as the furb of this one knows it, and the port of its `lend`. Its `base/lent.pem` has to stand in `base` here too, and --token and --login then name files that lead nowhere. Codex plays no such round.
 
 Once a run of furb is judged, its agent is asked in the same session what of furb held it up. Its answer stands in after.txt of the run, `why` prints it, and no number of the run counts it.
 
@@ -27,7 +29,7 @@ To play it yourself you need a Mac with git, uv, npm and go, an installed furb, 
 a folder in your home, which is ~/.cache/furb-bench/native.noindex when nothing names it:
   bench.py prepare furb,claude,pi && bench.py smoke furb,claude,pi --token <file> && bench.py play 1 furb,claude,pi --label mine --token <file>
 """
-import base64, collections, concurrent.futures, contextlib, datetime, fcntl, functools, gzip, http.client, http.server, importlib, itertools, json, math, os, pathlib, re, select, shutil, signal, socket, sqlite3, statistics, subprocess, sys, threading, time, tomllib, types, urllib.request
+import base64, collections, concurrent.futures, contextlib, datetime, fcntl, functools, gzip, http.client, http.server, importlib, itertools, json, math, os, pathlib, re, select, shutil, signal, socket, sqlite3, ssl, statistics, subprocess, sys, threading, time, tomllib, types, urllib.request
 from compression import zstd
 
 HOME = pathlib.Path.home()
@@ -46,19 +48,36 @@ TASKS = {  # the first ten of DeepSWE, in the order of the SHA-256 of their name
   "happy-dom-abort-pending-body-reads": "npm install --include=dev --ignore-scripts --no-audit --no-fund",  # its tests of `waitUntilComplete` end by the clock, other ones at each play of a busy machine
   "aiomonitor-task-snapshots-diff": "uv venv -q --seed -p 3.13 ../aiomonitor-venv && SETUPTOOLS_SCM_PRETEND_VERSION=0.7.1 uv pip install -q -p ../aiomonitor-venv/bin/python -e . pytest==8.3.3 pytest-asyncio==0.24.0 pytest-aiohttp==1.0.5 aioconsole==0.8.1 aiohttp==3.10.10 aiotools==1.7.0 attrs==24.2.0 setuptools",  # missed by furb and pi: `/api/snapshot/: save(POST), list(GET)` means the paths /api/snapshot/save and /api/snapshot/list, and not two methods of /api/snapshot
   "task-task-graph-export": "go mod download",
+  # from here the next by the same hash and rule, one for each new repository, for the pairs of furb and Pi
+  "opa-template-string-reconstruction": 'go mod download',
+  "mashumaro-flattened-dataclass-fields": 'uv venv -q --seed -p 3.13 ../mashumaro-venv && uv pip install -q -p ../mashumaro-venv/bin/python -e . pytest',
+  "ink-grid-box-layout": 'npm install --ignore-scripts --include=dev --no-audit --no-fund && npm install --no-save --no-audit --no-fund tap-junit@5.0.4',
+  "mnamer-daemon-watch-lifecycle": 'uv venv -q --seed -p 3.13 ../mnamer-venv && uv pip install -q -p ../mnamer-venv/bin/python \'appdirs>=1.4.4\' \'babelfish>=0.6.0\' \'guessit>=3.8.0\' \'requests>=2.32.0\' \'requests-cache~=0.9.8\' \'setuptools-scm>=8.0.0\' \'teletype>=1.3.4\' \'typing-extensions>=4.7.0\' \'pytest>=8.4.1\' \'pytest-cov>=6.2.1\' \'pytest-rerunfailures>=15.1\' && echo \'__version__ = "0.0.0"\' > mnamer/__version__.py',
+  "cattrs-partial-structuring-recovery": 'uv venv -q --seed -p 3.13 ../cattrs-venv && uv pip install -q -p ../cattrs-venv/bin/python -e . pytest pytest-timeout pytest-benchmark hypothesis attrs',
+  "returns-validated-error-accumulation": "uv venv -q --seed -p 3.13 ../returns-venv && uv pip install -q -p ../returns-venv/bin/python -e '.[check-laws]' pytest pytest-cov pytest-randomly pytest-subtests anyio",
+  "pebble-durability-wait-apis": 'go mod download',
+  "goreleaser-retry-publish-auditing": 'go mod download',
+  "meriyah-explicit-resource-declarations": 'npm install --ignore-scripts --include=dev --no-audit --no-fund',
+  "ytt-jsonpath-query-api": 'go mod download',
+  "yjs-map-conflict-detection": 'npm ci --include=dev --no-audit --no-fund',
+  "ts-pattern-match-each": 'npm ci --include=dev --no-audit --no-fund',
+  "anko-default-function-arguments": 'go mod download',
+  "kysely-window-grouping-helpers": 'pnpm install --frozen-lockfile',
+  "tengo-destructuring-bindings": 'go mod download',
+  "tomlkit-toml-table-converters": 'git submodule update -q --init && uv venv -q --seed -p 3.13 ../tomlkit-venv && uv pip install -q -p ../tomlkit-venv/bin/python -e . pytest pytest-cov pyyaml',
 }
-T95 = (12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262)  # of Student, for two tasks up to all ten
+T95 = (12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052)  # of Student, for two tasks up to 28
 MAKER = ("api.anthropic.com",)  # the hosts to which a model on a subscription may speak
-MODELS = {"haiku": ("claude-haiku-5-5", "medium"), "sonnet": ("claude-sonnet-5-6", "medium"), "opus": ("claude-opus-5-6", "medium"), "astra": ("gpt-6.3-astra", "medium"), "known": ("known", "none")}
-CLAUDE, CHATGPT = {"haiku", "sonnet", "opus"}, {"astra"}  # the models on a subscription of Claude, weak to strong, and on one of ChatGPT
+MODELS = {"haiku": ("claude-haiku-5-5", "medium"), "sonnet": ("claude-sonnet-5-6", "medium"), "opus": ("claude-opus-5-6", "medium"), "astra": ("gpt-6.3-astra", "medium"), "sol": ("gpt-6.2-sol", "medium"), "luna": ("gpt-6-luna", "medium"), "known": ("known", "none")}
+CLAUDE, CHATGPT = {"haiku", "sonnet", "opus"}, {"astra", "sol", "luna"}  # the models on a subscription of Claude, weak to strong, and on one of ChatGPT
 KEEPS = CLAUDE | {"known"}  # whose tokens stand in what a harness keeps, and not in the meter
-ROOMY = {"astra": (272000, 128000)}  # what a model behind the meter reads, and its longest reply
+ROOMY = {"astra": (272000, 128000), "sol": (500000, 128000), "luna": (272000, 128000)}  # what a model behind the meter reads, and its longest reply
 CANNOT = {  # who plays no round on a model, and why
-  **dict.fromkeys(CLAUDE, {"codex": "it asks no model of Claude"}), "astra": {"claude": "it asks no model but those of Claude"},
+  **dict.fromkeys(CLAUDE, {"codex": "it asks no model of Claude"}), **dict.fromkeys(CHATGPT, {"claude": "it asks no model but those of Claude"}),
   "known": dict.fromkeys(("claude", "pi", "codex"), "it is no model, and only furb can play a script in the place of one"),
 }
-LIST = {"haiku": (0.125, 0.01, 0.5), "sonnet": (2.5, 0.1, 10), "opus": (5, 0.2, 20), "astra": (10, 0.4, 40), "known": (0, 0, 0)}  # dollars for a million tokens: new, from the cache, written. What is new to Claude is written to its cache
-LARGE = {"haiku": (100_000, (0.625, 0.05, 2.5)), "astra": (272_000, (20, 0.8, 60))}  # above so many tokens in one request, it costs this
+LIST = {"haiku": (0.125, 0.01, 0.5), "sonnet": (2.5, 0.1, 10), "opus": (5, 0.2, 20), "astra": (10, 0.4, 40), "sol": (2.5, 0.1, 10), "luna": (0.125, 0.01, 0.5), "known": (0, 0, 0)}  # dollars for a million tokens: new, from the cache, written. What is new to Claude is written to its cache
+LARGE = {"haiku": (100_000, (0.625, 0.05, 2.5)), "astra": (272_000, (20, 0.8, 60)), "sol": (272_000, (5, 0.2, 15)), "luna": (272_000, (0.25, 0.02, 0.75))}  # above so many tokens in one request, it costs this
 DEEPSWE = "git clone -q https://github.com/datacurve-ai/deep-swe.git {0} && git -C {0} checkout -q 0b9fabb"
 INSTALL = {  # what no Mac has yet, into its own folder of APPS, as its makers give it: for furb and pi what lets them ask Claude on a subscription
   "furb": "git clone -q https://github.com/uael/furb-claude-cli furb && git -C furb checkout -q 9fd6e05",
@@ -81,6 +100,10 @@ Look through what you read and did above. What held you up, what did you find la
 For each, quote the words or the call, and name the one change of furb that would have spared it. Three at most, the heaviest first. Change no file. Answer "nothing" when nothing did."""
 AGAIN, FEW = "\n===== played again =====\n", 8  # what stands between two plays of a judge, and how many failed tests can be the work of a busy machine
 ONE, LIVE = threading.Lock(), []  # LIVE is each run that this program holds
+
+
+FIREFOX = pathlib.Path("/Applications/Firefox.app")
+HIDDEN = f'(deny file-read* (subpath "{FIREFOX}"))'  # the tests of testem begin each browser that they find, and this one hangs in a wall until their 30 s end. So neither a harness nor a judge finds it, where it is installed
 
 
 def sh(*words, **more): return subprocess.run([str(word) for word in words], capture_output=True, text=True, **more)
@@ -122,7 +145,7 @@ def cached(room):
 # The judge
 
 def played(task, patch, at):
-  """What the hidden tests say of a patch at one play, by the judge of the task itself, whose paths alone are moved. When known cases are missing, compare the versions of the test tools first:
+  """What the hidden tests say of a patch at one play, by the judge of the task itself, whose paths alone are moved. It plays code that a model wrote, so it stands behind the walls of a run. When known cases are missing, compare the versions of the test tools first:
   pytest 9 names a case of bytes in another way than pytest 8, which lost 192 of 979 cases of one task."""
   shutil.rmtree(at, ignore_errors=True); clone(task, at / "app")
   for part in ("home", "tmp", "logs/verifier", "logs/artifacts"): (at / part).mkdir(parents=True)
@@ -135,7 +158,7 @@ def played(task, patch, at):
   (at / "logs/artifacts/model.patch").write_bytes(patch)
   env = near(task, at / "home", at / "tmp", at / "app") | {"APP_DIR": str(at / "app"), "TESTS_DIR": str(at / "tests"), "VERIFIER_DIR": str(at / "logs/verifier"), "ARTIFACTS_DIR": str(at / "logs/artifacts"),
     "PYTEST_TIMEOUT": "200"}  # over the 20 s of a repository: at a load of 200 its untouched tests ran into them too, and so did two patches that passed each test that was hidden
-  try: said = subprocess.run(["bash", str(at / "tests/test.sh")], cwd=at / "app", env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=3600).stdout
+  try: said = subprocess.run(["sandbox-exec", "-p", walls(types.SimpleNamespace(room=at, harness="judge")), "bash", str(at / "tests/test.sh")], cwd=at / "app", env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=3600).stdout
   except subprocess.TimeoutExpired as slow: said = (slow.stdout or b"") + b"\nthe judge took more than 3600 s"
   (at / "said.txt").write_bytes(said)
   got = at / "logs/verifier/reward.json"
@@ -172,7 +195,7 @@ def prepare(harnesses=""):
       done = sh("bash", "-ec", f"""rm -rf {app}; mkdir -p {app}; cd {app}
 git init -q -b main; git fetch -q --depth 1 {meta["repository_url"]} {meta["base_commit_hash"]}; git checkout -q -B main FETCH_HEAD; rm -f .git/FETCH_HEAD
 git config core.hooksPath /dev/null; {TASKS[task]}; git ls-files -o --exclude-standard >> .git/info/exclude; git checkout -q -- .; touch .git/ready""", env=near(task, HOME, "/tmp"))
-      if done.returncode: raise RuntimeError(f"{task}: {done.stderr[-800:]}")
+      if done.returncode: raise RuntimeError(f"{task}: {(done.stderr + done.stdout)[-800:]}")  # pnpm tells its faults on stdout
     if (app / "go.mod").exists(): sh("go", "test", "-run", "^$", "./...", cwd=app, env=near(task, HOME, "/tmp"))  # so no first run pays for what all rooms share
     ctrf = BASE / f"ctrf-{task}"
     if "/opt/" in (image := (SPECS / task / "environment/Dockerfile").read_text()) and not (ctrf / "node_modules").exists():
@@ -199,6 +222,16 @@ git config core.hooksPath /dev/null; {TASKS[task]}; git ls-files -o --exclude-st
 
 
 # The meter
+
+class Left(Exception): """The harness took no more of its answer."""
+
+
+@contextlib.contextmanager
+def theirs():
+  """A write to a harness. The same fault in what the host sends is no harness that left, but an answer that was cut."""
+  try: yield
+  except (BrokenPipeError, ConnectionResetError) as fault: raise Left from fault
+
 
 class Meter(http.server.BaseHTTPRequestHandler):
   """Stands between each harness and ChatGPT. It holds the login, asks the same model at the same effort for each harness and counts what each call used.
@@ -238,9 +271,10 @@ class Meter(http.server.BaseHTTPRequestHandler):
     name, effort = MODELS[given["model"]]
     row["asked"] = {"items": len(body.get("input") or []), "tools": len(body.get("tools") or []), "effort": body.get("reasoning")}
     body, heads = asked_by_codex(body, self.headers, name, effort) if row["trial"].startswith("codex-") else from_others(body, row["trial"], name, effort)
-    began, used, sent, head = time.time(), {}, False, None
+    began, used, sent, head, closed = time.time(), {}, False, None, False
     up = http.client.HTTPSConnection("chatgpt.com", timeout=600)
     try:
+      if given["lent"]: up.sock = trusted("chatgpt.com"); up.sock.settimeout(600)
       up.request("POST", "/backend-api/codex/responses", json.dumps(body), {**heads, "Content-Type": "application/json"})
       answer = up.getresponse(); row["status"] = answer.status
       if answer.status != 200:
@@ -250,16 +284,18 @@ class Meter(http.server.BaseHTTPRequestHandler):
           if answer.getheader(one): self.send_header(one, answer.getheader(one))
         self.end_headers(); sent = True; self.wfile.write(data)
       else:
-        self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Connection", "close"); self.end_headers(); sent = self.close_connection = True
+        self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Connection", "close"); sent = self.close_connection = True
+        with theirs(): self.end_headers()
         for line in answer:
           if line.startswith(b"data:") and line[5:].strip() not in (b"", b"[DONE]"):
             event = json.loads(line[5:]); head = head or time.time()
             if (last := event.get("response") or {}).get("id"): row["id"], used = last["id"], last.get("usage") or used
+            closed = closed or event.get("type") in ("response.completed", "response.failed", "response.incomplete")
             if event.get("type") in ("response.failed", "response.incomplete"): row["error"] = json.dumps(last.get("error") or last.get("incomplete_details"))[:400]
             if event.get("error"): row["error"] = json.dumps(event["error"])[:400]
-          self.wfile.write(line)
-          if line == b"\n": self.wfile.flush()
-    except (BrokenPipeError, ConnectionResetError): row["left"] = True
+          with theirs(): self.wfile.write(line)
+        if not closed: row.setdefault("error", "the answer was cut before its end")
+    except Left: row["left"] = True
     except Exception as fault:
       row["error"] = f"{type(fault).__name__}: {fault}"[:400]; row.setdefault("status", 599)
       if not sent: self.plain(502, {"error": {"message": f"chatgpt.com does not answer: {fault}", "code": 502}})
@@ -273,6 +309,60 @@ def kit():
   """How furb asks ChatGPT, from the tree that --root names, as it stands when a round begins: it was read anew at each call, and a line that somebody was writing there dropped four calls of a round."""
   sys.path.insert(0, str(pathlib.Path(given["root"], "kits/providers"))); return importlib.import_module("chatgpt")
 def signed(): return kit().heads(kit().credential(types.SimpleNamespace(name="bench", of="codex", given={"login": {"file": str(pathlib.Path(given["login"]).expanduser())}})))
+
+
+def reach(host):
+  """A socket to the host of a model, or with --lent to the machine that holds the logins and answers in its name."""
+  return carried(*given["lent"].split(":")) if given["lent"] else socket.create_connection((host, 443), timeout=60)
+def carried(machine, port):
+  """The way of furb between two machines of one person. Nothing listens here, or a room would reach the lender past the door and the meter."""
+  ours, its = socket.socketpair(); ours.settimeout(60)
+  with its: subprocess.Popen([HOME / ".local/bin/furb", "carries", machine, f"port {port}"], stdin=its, stdout=its)
+  return ours
+def trusted(host):
+  """The same, once who answers there has shown that it is the lender."""
+  return ssl.create_default_context(cafile=BASE / "lent.pem").wrap_socket(reach(host), server_hostname=host)
+def outside(host): return http.client.HTTPSConnection(host, timeout=600)
+
+
+class Lender(http.server.BaseHTTPRequestHandler):
+  """Answers a bench of another machine in the name of the host of a model: it puts the login of this machine in the place of the one that leads nowhere, and changes nothing else of what goes either way."""
+  protocol_version = "HTTP/1.1"
+
+  def log_message(self, *_): pass
+
+  def do_POST(self):
+    self.close_connection, host, sent = True, self.headers.get("Host", "").partition(":")[0], False
+    raw = self.rfile.read(int(self.headers.get("Content-Length") or 0)); began = time.time()
+    if host not in (*MAKER, "chatgpt.com"): return self.send_error(403, "no model answers there")
+    if host in MAKER: own = {"authorization": "Bearer " + pathlib.Path(given["token"]).expanduser().read_text().strip()}
+    else:
+      with ONE: own = {key.lower(): value for key, value in signed().items() if key.lower() in ("authorization", "chatgpt-account-id")}
+    up = outside(host)
+    try:
+      up.request(self.command, self.path, raw or None, {**{key.lower(): value for key, value in self.headers.items() if key.lower() not in ("connection", "proxy-connection", "x-api-key")}, **own}); answer = up.getresponse()
+      self.send_response_only(answer.status)
+      for key, value in answer.getheaders():
+        if key.lower() not in ("connection", "keep-alive"): self.send_header(key, value)
+      self.send_header("Connection", "close"); self.end_headers(); sent = True
+      while data := answer.read1(65536): self.wfile.write(b"%x\r\n%b\r\n" % (len(data), data) if answer.chunked else data)
+      if answer.chunked and self.command != "HEAD": self.wfile.write(b"0\r\n\r\n")  # only behind a whole answer, so that one which was cut reads as cut
+      print(json.dumps({"t": round(began, 2), "host": host, "path": self.path, "status": answer.status, "s": round(time.time() - began, 2)}), flush=True)
+    except Exception as fault:
+      print(json.dumps({"t": round(began, 2), "host": host, "path": self.path, "error": f"{type(fault).__name__}: {fault}"[:300]}), flush=True)
+      if not sent: self.send_error(502, "the host does not answer")
+    finally: up.close()
+  do_GET = do_HEAD = do_POST
+
+
+def lender(port):
+  """Its server, which hears this machine alone, and another one by `carried`. Its key stays beside the store, where no room reads it, and `base/lent.pem` is what the other machine trusts."""
+  key, pem = STORE / "lent.key", BASE / "lent.pem"
+  if not key.exists() or not pem.exists():
+    os.close(os.open(key, os.O_CREAT | os.O_WRONLY, 0o600)); sh("/usr/bin/openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "30", "-subj", "/CN=furb-bench", "-addext", "subjectAltName=" + ",".join(f"DNS:{host}" for host in (*MAKER, "chatgpt.com")), "-keyout", key, "-out", pem, check=True)
+  context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); context.load_cert_chain(pem, key)
+  server = http.server.ThreadingHTTPServer(("127.0.0.1", int(port)), Lender); server.socket = context.wrap_socket(server.socket, server_side=True, do_handshake_on_connect=False); server.handle_error = lambda *_: None; return server  # who only looks whether it is there leaves at once
+def lend(port): kit(); server = lender(port); print(f"lends at port {port}", flush=True); server.serve_forever()
 
 
 @functools.cache
@@ -322,7 +412,7 @@ class Door(http.server.BaseHTTPRequestHandler):
     host, run = self.path.rpartition(":")[0], base64.b64decode((self.headers.get("Proxy-Authorization") or " ").split(" ")[1]).decode().partition(":")[0]
     row = {"trial": run, "t": round(time.time(), 2), "host": host}
     if host not in MAKER: note(STORE / "door.jsonl", {**row, "open": False}); return self.send_error(403, "this room is closed")
-    try: up = socket.create_connection((host, 443), timeout=60)
+    try: up = reach(host)
     except OSError as fault: note(STORE / "door.jsonl", {**row, "error": f"{type(fault).__name__}: {fault}"}); return self.send_error(502, "the host does not answer")
     note(STORE / "door.jsonl", {**row, "open": True})
     with up:
@@ -405,6 +495,10 @@ def furb(run):
   else: model = f"scripted/{run.room}/model.py"; put(run.room / "model.py", KNOWN); put(run.room / "known.patch", known.read_text() if (known := SPECS / run.task / "solution/solution.patch").exists() else DONE)
   line = lambda value: "{ " + ", ".join(f"{key} = {line(one)}" for key, one in value.items()) + " }" if isinstance(value, dict) else json.dumps(value)
   put(run.home / "furb/furb.toml", f"model = {line(model)}\n" + (f"[kits.providers]\naccounts = [{line({'name': 'bench', **mine})}]\n" + f"[kits.claude-cli]\non = true\nfrom = {line(str(APPS / 'furb'))}\n" * (run.model in CLAUDE) if mine else f"[kits.scripted]\non = true\nfrom = {line(str(scripted()))}\n"))
+  if given["kits"]:  # these alone, and the others off
+    there = {path.parent.name for path in pathlib.Path(given["root"], "kits").glob("*/kit.toml")}; names = {*given["kits"].split(",")}
+    if gone := names - there - {"claude-cli", "scripted"}: sys.exit(f"--kits names {', '.join(sorted(gone))}, and this furb has {', '.join(sorted(there))}")
+    put(run.home / "furb/furb.toml", (run.home / "furb/furb.toml").read_text() + "".join(f"[kits.{name}]\non = false\n" for name in sorted(there - names)))
   return ["bash", "-c", f'"$0" begin main > /dev/null && {ASKS}', given["furb"], run.text], env
 
 
@@ -412,8 +506,16 @@ HARNESSES = {one.__name__: one for one in (furb, claude, pi, codex)}
 VERSION = {"claude": ["claude", "--version"], "pi": ["pi", "--version"], "codex": [APPS / "codex/node_modules/.bin/codex", "--version"]}
 
 
+@functools.cache
+def taken():
+  """Each port of this machine on which somebody listened before this bench opened its own, with one address where he hears. `localhost` in a wall means all addresses of this machine, that of a private network too."""
+  rows = [row.split()[3].rpartition(".") for row in sorted(sh("/usr/sbin/netstat", "-anlp", "tcp", check=True).stdout.splitlines(), reverse=True) if "LISTEN" in row.split()]  # so that an address of IPv4 is taken first
+  return {int(port): "127.0.0.1" if at == "*" else at for at, _, port in rows}
+
+
 def walls(run):
-  """What a harness may reach: the meter, its room and its programs, and neither the network but the door of a subscription, nor what this bench holds, nor what else stands on the machine. The tasks are public with
+  """What a harness may reach: the meter, its room and its programs, and neither the network but the door of a subscription, nor what this bench holds, nor what else stands on the machine. No socket outside of its room is
+  open, nor a port on which somebody listened before: by those of the furb of a person, each room could run what it liked outside. A port that is free stays open, since tests of the tasks listen there. The tasks are public with
   their solutions, and with an open network one harness laid the published solution over its clone and was judged as solved. With no network each one searched the whole disk
   for another copy, up to ten minutes, so the large folders are not listed and a search of all ends in seconds. They are named by
   `literal`, since programs load from below them, and a wall that refuses `/` itself ends each program at its start with signal 6. Nothing is written but in the room, the cache of Go and the folders for
@@ -421,16 +523,17 @@ def walls(run):
   under = lambda kind, *paths: " ".join(f'({kind} "{path}")' for path in paths)
   own = f'(allow file-read-data (literal "{given["furb"]}") {under("subpath", *[pathlib.Path(given["root"], part) for part in ("kits", "crates", "interpreter")], *[scripted()] * (given["model"] == "known"))})' if run.harness == "furb" else ""  # and not this folder, which says what each task catches
   return (f'(version 1)(allow default)(deny network-outbound (remote ip "*:*"))(allow network-outbound (remote ip "localhost:*"))'
+    f'{"".join(f'(deny network-outbound (remote ip "localhost:{port}"))' for port in sorted(taken()))}(deny network-outbound (remote unix-socket))(allow network-outbound (remote unix-socket (subpath "{run.room}")) (remote unix-socket (literal "/private/var/run/mDNSResponder")))'
     f'(deny file-read-data {under("literal", "/private/tmp", "/private/var/run", "/Users", "/Applications", "/Library", "/System", "/System/Library")} {under("subpath", "/System/Volumes", "/Volumes", ROOMS, HOME)})(deny file-write* (subpath "/"))(allow file-write* {under("subpath", "/dev", "/private/tmp", "/private/var/folders", "/private/var/tmp")})(deny file-write* (subpath "{ROOMS}"))'
     f'(allow file-read-data {under("subpath", *[HOME / part for part in (".local", ".pi/agent/bin", ".pi/agent/install", ".cache/uv", ".cache/furb")])})'
-    f'(allow file-read-data {under("subpath", run.room, *[STORE / part for part in ("base", "apps")])})(allow file-write* {under("subpath", run.room, BASE / "go")}){own}')
+    f'(allow file-read-data {under("subpath", run.room, *[STORE / part for part in ("base", "apps")])})(allow file-write* {under("subpath", run.room, BASE / "go")}){own}{HIDDEN}')
 
 
 class Run:
   def __init__(self, harness, task, model, port=0, name=""):
     with ONE:
       for number in itertools.count(1):  # another bench.py can play beside this one
-        self.id = name or f"{harness}-{task.split('-')[0]}-{model[0]}{number}"; self.kept = STORE / "runs" / self.id
+        self.id = name or f"{harness}-{task.split('-')[0]}-{model[:3]}{number}"; self.kept = STORE / "runs" / self.id
         try: self.kept.mkdir(parents=True, exist_ok=bool(name)); break
         except FileExistsError: pass
     self.harness, self.task, self.model = harness, task, model; self.name, self.effort = MODELS[model]; LIVE.append(self)
@@ -445,7 +548,7 @@ class Run:
   def play(self):
     clone(self.task, self.room / "app"); words, more = HARNESSES[self.harness](self)
     self.env = near(self.task, self.home, self.room / "tmp", self.room / "app") | more
-    if self.model in CLAUDE: self.env |= {name: self.door for name in ("HTTPS_PROXY", "HTTP_PROXY", "https_proxy", "http_proxy")} | {"NO_PROXY": "localhost,127.0.0.1"}
+    if self.model in CLAUDE: self.env |= {name: self.door for name in ("HTTPS_PROXY", "HTTP_PROXY", "https_proxy", "http_proxy")} | {"NO_PROXY": "localhost,127.0.0.1"} | ({"NODE_EXTRA_CA_CERTS": str(BASE / "lent.pem")} if given["lent"] else {})
     row = {"run": self.id, "t": round(time.time()), "harness": self.harness, "task": self.task, "model": self.model, "label": given["label"], "version": given["versions"][self.harness]}; put(self.kept / "began.json", row); began = time.time()
     row["code"] = self.runs(words, "said.txt", SMOKED if self.task == "smoke" else LONGEST); row["s"] = round(time.time() - began, 1)
     if row["code"] in (126, 127): raise RuntimeError(f"it did not start: {(self.kept / 'said.txt').read_text(errors='replace')[-300:]}")
@@ -617,6 +720,11 @@ def asks(run, since=0):
         if said.get("usage") and said.get("model") != "<synthetic>":
           u = said["usage"]; read = u.get("cache_read_input_tokens") or 0
           first = seen.get(said["id"], (one.get("timestamp") or "",))[0]; seen[said["id"]] = (first, (u.get("input_tokens") or 0) + (u.get("cache_creation_input_tokens") or 0) + read, read, u.get("output_tokens") or 0, (u.get("cache_creation") or {}).get("ephemeral_1h_input_tokens") or 0)
+    for path in run.home.glob(".pi/agent/sessions/**/*.jsonl") if run.harness == "pi" else ():  # a summary that Pi writes of its past stands in no log of Claude, and Pi keeps what it took beside it
+      for one in lines(path):
+        if one.get("type") != "compaction": continue
+        if not (u := one.get("usage")): raise RuntimeError(f"Pi kept no count of a summary of {one.get('tokensBefore')} tokens, so the dollars of {run.id} are not whole")
+        seen[one["id"]] = (one["timestamp"], u["input"] + u["cacheRead"] + u["cacheWrite"], u["cacheRead"], u["output"], u.get("cacheWrite1h") or 0)
     rows = [row[1:] for row in sorted(seen.values(), key=lambda row: row[0])]  # an agent that one of them began has a log of its own, whose name can stand first
   return rows
 
@@ -636,6 +744,7 @@ def served(names):
   if given["model"] in CLAUDE and not given["token"]: sys.exit("--token has to name a file with what `claude setup-token` gives")
   given["versions"] = {name: ((sh(*(VERSION | {"furb": [given["furb"], "--version"]})[name]).stdout or "").strip().splitlines()[-1:] or ["?"])[0].strip() for name in names}
   if given["model"] in CHATGPT: kit()
+  taken()  # before its own two stand
   servers = [http.server.ThreadingHTTPServer(("127.0.0.1", 0), one) for one in (Meter, Door)]
   for server in servers: threading.Thread(target=server.serve_forever, daemon=True).start()
   given["door"] = servers[1].server_port; return servers[0].server_port
@@ -671,6 +780,8 @@ def smoke(harnesses):
     run = Run(name, "smoke", given["model"], port)  # first what broke this machine once: a write outside of the room
     wrote = sh("sandbox-exec", "-p", walls(run), "bash", "-c", 'for at; do touch "$at/.wall" && rm "$at/.wall" && echo "$at"; done', "wall", run.room, "/opt/homebrew/bin", BASE / "npm/bin", APPS, HOME, ROOMS, cwd=run.room, env=near("smoke", run.home, run.room / "tmp"))  # with the programs that a harness gets
     if wrote.stdout.splitlines() != [str(run.room)]: print(f"FAILS {name}: its wall lets it write at {wrote.stdout.splitlines()}, and only {run.room} is its own. {wrote.stderr[-600:]}", flush=True); return False
+    heard = [["-U", str(path)] for path in (HOME / ".furb/home/socket", "/private/var/run/com.docker.vmnetd.sock", *pathlib.Path("/private/var/run").glob("com.apple.launchd.*/Listeners")) if pathlib.Path(path).exists()] + [["-z", at, str(port)] for port, at in sorted(taken().items())]
+    if met := [" ".join(one) for one in heard if sh("sandbox-exec", "-p", walls(run), "/usr/bin/nc", "-w", "2", *one, stdin=subprocess.DEVNULL).returncode == 0]: print(f"FAILS {name}: its wall lets it speak with what listens outside of its room, at {', '.join(met)}", flush=True); return False
     row = run.play(); said = (run.kept / "said.txt").read_text(errors="replace")
     if name == "furb" and row["done"] and torn(run.kept / "log"): print(f"FAILS furb {row['version']}: its agent read a traceback in a task that makes none, so a part of this build is broken", flush=True); return False
     print(f"{'works' if row['done'] else 'FAILS'} {name} {row['version']}: code {row['code']}, {row['s']} s, {row['calls']} calls, {row['input']} tokens in, {row['first_input']} of them in its first request, {row['usd']} dollars" + ("" if row["done"] else f"\n{said[-1500:]}"), flush=True); return row["done"]
@@ -682,7 +793,7 @@ def online(held):
   if given["model"] == "known": return True
   host, pause = "chatgpt.com" if given["model"] in CHATGPT else MAKER[0], 2
   while not held.is_set():
-    try: socket.create_connection((host, 443), timeout=10).close(); return True
+    try: (trusted if given["lent"] else reach)(host).close(); return True
     except OSError as fault:
       if pause == 2: print(f"{host} does not answer, so no run begins until it does: {fault}", flush=True)
       held.wait(pause); pause = min(pause * 1.5, 60)
@@ -846,7 +957,7 @@ def asked():
   return names
 
 
-given = {"model": "sonnet", "tasks": "", "at-once": "6", "furb": "~/.local/bin/furb", "root": "", "label": "", "token": "", "login": "~/.codex/auth.json"}
+given = {"model": "sonnet", "tasks": "", "at-once": "6", "furb": "~/.local/bin/furb", "root": "", "label": "", "kits": "", "token": "", "login": "~/.codex/auth.json", "lent": ""}
 if __name__ == "__main__":
   for kind in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP): signal.signal(kind, stopped)
   words, todo = [], sys.argv[1:]
@@ -856,4 +967,4 @@ if __name__ == "__main__":
     else: words.append(one)
   if given["model"] == "known": RUNS = STORE / "known.jsonl"  # what cost nothing and shows nothing of a model is no run of a round
   given["furb"] = os.path.realpath(os.path.expanduser(given["furb"])); given["root"] = os.path.realpath(os.path.expanduser(given["root"] or os.path.dirname(given["furb"])))  # as `walls` compares them
-  {one.__name__: one for one in (prepare, smoke, play, finish, table, rejudge, why, clock, parts, turns, ends)}.get(words[0] if words else "", lambda *_: sys.exit(__doc__))(*words[1:])
+  {one.__name__: one for one in (prepare, smoke, lend, play, finish, table, rejudge, why, clock, parts, turns, ends)}.get(words[0] if words else "", lambda *_: sys.exit(__doc__))(*words[1:])
