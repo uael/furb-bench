@@ -1,0 +1,49 @@
+# Plays kept.py, whose head is the plan: first `practice`, then, once somebody looked at it, `sealed` with the run of the practice as `from`. What a machine did not finish goes on in a new run with the old one as `from`.
+name: kept
+run-name: ${{ inputs.phase }}${{ inputs.known && ' with known solutions' || '' }}
+on:
+  workflow_dispatch:
+    inputs:
+      phase: {required: true, type: choice, options: [practice, sealed]}
+      repositories: {required: true, description: "a JSON list of names in kept.json"}
+      known: {type: boolean, default: true}
+      from: {default: "", description: "runs of this workflow, with a comma between them"}
+      first: {default: "6,4"}
+      beside: {default: "2"}
+      furb: {default: v0.5.0}
+      bound: {default: "0", description: "dollars for each machine"}
+permissions: {contents: read, actions: read}
+jobs:
+  play:
+    strategy:
+      fail-fast: false
+      matrix:
+        repository: ${{ fromJSON(inputs.repositories) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          pip install -q --user --break-system-packages uv
+          gh release download "$FURB" -R uael/furb -p 'furb-x86_64-unknown-linux-musl.tar.gz' -D /tmp
+          mkdir "/tmp/$FURB" && tar xzf /tmp/furb-*.tar.gz -C "/tmp/$FURB" && find "/tmp/$FURB" -maxdepth 2; df -h /; nproc; free -g
+        env: {GH_TOKEN: "${{ github.token }}", FURB: "${{ inputs.furb }}"}
+      - if: inputs.from != ''
+        run: ./kept.py gather "$FROM" && rm -rf kept/runs kept/calls-*
+        env: {GH_TOKEN: "${{ github.token }}", FROM: "${{ inputs.from }}"}
+      - run: KEPT_FURB=$(dirname "$(find "/tmp/$FURB" -name furb -type f | head -1)") ./kept.py "$PHASE" "$REPOSITORY" --first "$FIRST" --beside "$BESIDE" --bound "$BOUND" $KNOWN
+        env:
+          PHASE: ${{ inputs.phase }}
+          REPOSITORY: ${{ matrix.repository }}
+          FIRST: ${{ inputs.first }}
+          BESIDE: ${{ inputs.beside }}
+          BOUND: ${{ inputs.bound }}
+          FURB: ${{ inputs.furb }}
+          KNOWN: ${{ inputs.known && '--known' || '' }}
+          OPENROUTER_API_KEY: ${{ !inputs.known && secrets.OPENROUTER_API_KEY || '' }}
+      - if: always()
+        run: cd kept && tar czf /tmp/share.tgz $(ls -d rows.jsonl calls.jsonl kits runs)
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: "${{ inputs.phase }}-${{ strategy.job-index }}", path: /tmp/share.tgz}

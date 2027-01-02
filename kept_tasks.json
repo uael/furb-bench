@@ -1,0 +1,1530 @@
+{
+ "getmoto/moto": [
+  {
+   "id": "getmoto__moto-8005",
+   "made": "2024-08-19 21:59:01",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:d1b33743913fd61217c3735de13c56aa4e741f009846f95bfa51032d200b59f7",
+   "lines": 34,
+   "hidden": 1,
+   "hold": 38
+  },
+  {
+   "id": "getmoto__moto-8007",
+   "made": "2024-08-20 08:57:41",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:bff0ff9e68075029284baa41f798b99a9a1baca9fc7b52d758aca2adcebc2b03",
+   "lines": 81,
+   "hidden": 6,
+   "hold": 393
+  },
+  {
+   "id": "getmoto__moto-8031",
+   "made": "2024-08-23 08:15:53",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:df9f1cbd7ac4aa6c8add92b7afa097c1a148833a04e796b0894af0cbbf33f475",
+   "lines": 31,
+   "hidden": 1,
+   "hold": 45
+  },
+  {
+   "id": "getmoto__moto-8055",
+   "made": "2024-08-29 18:46:52",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:542b4e42c416eedd6463317b328686c368d3802a4fd674725ab4a3b85d5906ac",
+   "lines": 43,
+   "hidden": 1,
+   "hold": 149
+  },
+  {
+   "id": "getmoto__moto-8131",
+   "made": "2024-09-19 01:27:28",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:17f4c590b71db7e183a3d843c25b16f8722f22a9ba13a1ff9aa9edbe54aa82d2",
+   "lines": 30,
+   "hidden": 2,
+   "hold": 77
+  },
+  {
+   "id": "getmoto__moto-8202",
+   "made": "2024-10-05 09:38:13",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:fea14f4b89cd7b47475ab0d038fb44ba43d45e871e1af880e4fcc683ad2f18e4",
+   "lines": 21,
+   "hidden": 2,
+   "hold": 118
+  },
+  {
+   "id": "getmoto__moto-8215",
+   "made": "2024-10-08 20:45:19",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:835a3b1d729c2b48133e86539bb4fb0225531cb539619d0cdcbb5ac3716b1535",
+   "lines": 87,
+   "hidden": 1,
+   "hold": 47
+  },
+  {
+   "id": "getmoto__moto-8296",
+   "made": "2024-11-07 20:51:42",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:5fbc5ab5cd167258392e8fe5a6a3386a0ee587f7af5c0536437dfef8ac312a0b",
+   "lines": 240,
+   "hidden": 1,
+   "hold": 121
+  },
+  {
+   "id": "getmoto__moto-8315",
+   "made": "2024-11-14 20:56:44",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:7ea67805abbb0e8b8331c2e9fcd4fa1c7804bf5a381aad9787ed23ae9b30f2b2",
+   "lines": 88,
+   "hidden": 1,
+   "hold": 11
+  },
+  {
+   "id": "getmoto__moto-8316",
+   "made": "2024-11-14 22:29:12",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:f0c02eb685fc0d7d2d62b4b8eb3a440d6d93be5faadfd4cdd24d59155ea2e9c1",
+   "lines": 104,
+   "hidden": 2,
+   "hold": 30
+  },
+  {
+   "id": "getmoto__moto-8342",
+   "made": "2024-11-22 21:22:13",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:d618cf379b218a9b37d1acb9b73b836e0c114dd9a8a0cd92fb5946461ad9013f",
+   "lines": 46,
+   "hidden": 5,
+   "hold": 15
+  },
+  {
+   "id": "getmoto__moto-8350",
+   "made": "2024-11-30 11:56:38",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:cf754f5c7750ee4ff0f7d4ebd06ab6a2501fc53f2c5449a3a995de1f7673aedb",
+   "lines": 53,
+   "hidden": 1,
+   "hold": 13
+  },
+  {
+   "id": "getmoto__moto-8392",
+   "made": "2024-12-12 08:10:18",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:935fb1f7827c9547852881ea886a310c63fe37325c83d2bda0771ccfc70aa4f9",
+   "lines": 96,
+   "hidden": 1,
+   "hold": 261
+  },
+  {
+   "id": "getmoto__moto-8423",
+   "made": "2024-12-21 12:43:11",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:8cb16d4fea86daadae74c76f3687eb0acce819cf5cd5cbd83fe50fe29b7ed8aa",
+   "lines": 67,
+   "hidden": 3,
+   "hold": 16
+  },
+  {
+   "id": "getmoto__moto-8581",
+   "made": "2025-02-09 20:45:08",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:099afdd9aee381c99d085761d1dc7def7a266664c9d8f7cde0de0588bd0ff2d9",
+   "lines": 365,
+   "hidden": 1,
+   "hold": 209
+  },
+  {
+   "id": "getmoto__moto-8739",
+   "made": "2025-03-31 11:21:18",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:a06d8099a01a521f4b14a35bc6ec87088b251d6c1cfc4c91600debb7e13f3d59",
+   "lines": 237,
+   "hidden": 1,
+   "hold": 496
+  },
+  {
+   "id": "getmoto__moto-8745",
+   "made": "2025-04-01 04:29:38",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:852a783f8046205b8ed92537fe791d568eaf4fc5f244862dbe0045d628d9c86d",
+   "lines": 234,
+   "hidden": 1,
+   "hold": 496
+  },
+  {
+   "id": "getmoto__moto-8984",
+   "made": "2025-06-15 11:48:03",
+   "image": "docker.io/swerebenchv2/getmoto-moto@sha256:0af01987992fa6d122e4808de2edac0269a421e02208de50bc8aea30d92218c1",
+   "lines": 20,
+   "hidden": 1,
+   "hold": 53
+  }
+ ],
+ "narwhals-dev/narwhals": [
+  {
+   "id": "narwhals-dev__narwhals-1342",
+   "made": "2024-11-09 20:41:41",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals@sha256:f0fb717503ac2b64574045ef3aed3f86772df83739cc6d53e86db91916569a3e",
+   "lines": 268,
+   "hidden": 124,
+   "hold": 10
+  },
+  {
+   "id": "narwhals-dev__narwhals-1417",
+   "made": "2024-11-21 15:40:01",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals:1417-21b8436@sha256:92293d23b10a79936f5d4bd3eb0443d87af40dcc1c47447ed7cc5fccb7257f14",
+   "lines": 210,
+   "hidden": 7,
+   "hold": 11
+  },
+  {
+   "id": "narwhals-dev__narwhals-1424",
+   "made": "2024-11-22 12:53:50",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals:1424-ea1a64f@sha256:df7bb279a4bf241fc6e8eeaeb875bc22a06b2da49659233d179c4ea1280872c5",
+   "lines": 370,
+   "hidden": 66,
+   "hold": 418
+  },
+  {
+   "id": "narwhals-dev__narwhals-1455",
+   "made": "2024-11-28 12:29:06",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals:1455-8aa4937@sha256:2c2fee4ccff4f5bff96a6303ef487503582fc219ae954117e8327f1ee8d62330",
+   "lines": 193,
+   "hidden": 7,
+   "hold": 12
+  },
+  {
+   "id": "narwhals-dev__narwhals-1475",
+   "made": "2024-11-30 19:46:32",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals:1475-87d7e66@sha256:a4638917f413cd786370f5e73427055389661b874d4869bc8ca7d531bc1fbe38",
+   "lines": 25,
+   "hidden": 1,
+   "hold": 40
+  },
+  {
+   "id": "narwhals-dev__narwhals-1565",
+   "made": "2024-12-11 15:03:21",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals:1565-6a0c43e@sha256:a3a591bf12af32802e2616cc3361cc51c7e7abaaa1183aa29470a0b96dd9c6e9",
+   "lines": 94,
+   "hidden": 4,
+   "hold": 159
+  },
+  {
+   "id": "narwhals-dev__narwhals-1584",
+   "made": "2024-12-13 16:00:30",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals:1584-d995d2c@sha256:748cbe25b0be133b94d19a9ae112d224ade7aaeba9a2f28fecf75e8c400e100f",
+   "lines": 89,
+   "hidden": 1,
+   "hold": 99
+  },
+  {
+   "id": "narwhals-dev__narwhals-1603",
+   "made": "2024-12-16 06:29:09",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals:1603-6a0c43e@sha256:14fc76ed6e882e0f49a1a3000fe43305a5a9fa7945a362eb6a4acd7c2b704647",
+   "lines": 101,
+   "hidden": 7,
+   "hold": 163
+  },
+  {
+   "id": "narwhals-dev__narwhals-1613",
+   "made": "2024-12-18 12:05:09",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals:1613-79de457@sha256:4039185a68b64f84e3a47e44a9e3e046965f73ba163d2bfbdde448d83927007a",
+   "lines": 83,
+   "hidden": 1,
+   "hold": 146
+  },
+  {
+   "id": "narwhals-dev__narwhals-1679",
+   "made": "2024-12-29 21:33:39",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals:1679-0a67642@sha256:833fcae59144dca4af313f1683cf87226633cbc77ea30cd4a42eb169ac65a719",
+   "lines": 27,
+   "hidden": 1,
+   "hold": 27
+  },
+  {
+   "id": "narwhals-dev__narwhals-1803",
+   "made": "2025-01-13 09:08:21",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals@sha256:923e88913d0e1ca2e0bd75ceb74b4b32a031b18bef717ccdbbfd459b6334e4fd",
+   "lines": 258,
+   "hidden": 10,
+   "hold": 68
+  },
+  {
+   "id": "narwhals-dev__narwhals-1810",
+   "made": "2025-01-14 22:24:07",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals@sha256:c406b22b8c82c01fd44675049230be420a70312d8640f0ff07d6d63369333b6a",
+   "lines": 56,
+   "hidden": 4,
+   "hold": 94
+  },
+  {
+   "id": "narwhals-dev__narwhals-2106",
+   "made": "2025-02-27 05:36:11",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals@sha256:6c5259db121767d06e8657873d960b0574bbcf943d87c74cba50440ed7cb353d",
+   "lines": 61,
+   "hidden": 4,
+   "hold": 45
+  },
+  {
+   "id": "narwhals-dev__narwhals-2176",
+   "made": "2025-03-09 16:20:42",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals@sha256:6bf748f4769f1c8a18a8579cdcc1ce2450abc1a7551877d917c50998d330e839",
+   "lines": 58,
+   "hidden": 2,
+   "hold": 84
+  },
+  {
+   "id": "narwhals-dev__narwhals-2206",
+   "made": "2025-03-14 11:09:22",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals@sha256:b830e783697c36ee7b62713bd48bb0e1309f78c1243d74cd3e97157b0b3b1801",
+   "lines": 53,
+   "hidden": 4,
+   "hold": 85
+  },
+  {
+   "id": "narwhals-dev__narwhals-2372",
+   "made": "2025-04-11 18:55:13",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals@sha256:a5c756a1f55ddcaefa6b80317ddde8e4b31c5be3534f8be5220999f6251c0afa",
+   "lines": 33,
+   "hidden": 2,
+   "hold": 68
+  },
+  {
+   "id": "narwhals-dev__narwhals-2421",
+   "made": "2025-04-23 11:00:53",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals@sha256:31e00df741c2ca1f32eb99c28303e2e101dc5a59bd4988502213fd12fb6d4452",
+   "lines": 83,
+   "hidden": 1,
+   "hold": 70
+  },
+  {
+   "id": "narwhals-dev__narwhals-2849",
+   "made": "2025-07-18 13:29:35",
+   "image": "docker.io/swerebenchv2/narwhals-dev-narwhals@sha256:1f719dd12d9d57d5590adb677aae3477ebdeed13334f05628f11ffc6c6697257",
+   "lines": 38,
+   "hidden": 1,
+   "hold": 201
+  }
+ ],
+ "JoshuaKGoldberg/create-typescript-app": [
+  {
+   "id": "joshuakgoldberg__create-typescript-app-1822",
+   "made": "2024-12-31 09:04:16",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:1822-f109519@sha256:0462ca2b935000450a411dcc6f0082a1012837e395f77fb35b0ba8e080105765",
+   "lines": 53,
+   "hidden": 1,
+   "hold": 417
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-1827",
+   "made": "2025-01-01 17:20:38",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:1827-ff5c1b1@sha256:59239fbb20f4eb86ff76916ab66077cdbde1bdf8158ccaf7344e4b9780ea250c",
+   "lines": 27,
+   "hidden": 2,
+   "hold": 424
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-1861",
+   "made": "2025-01-15 00:28:53",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:1861-493e076@sha256:a694895f4d48e16f4100e1508e3f0e021f59c5c304bc69b836b736952460604c",
+   "lines": 36,
+   "hidden": 4,
+   "hold": 423
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-1871",
+   "made": "2025-01-15 13:29:37",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:1871-a15277b@sha256:21932e0fa1b05c020402cba0ae0150ec2adbe0ca5b38bb0713d1866898b3c09a",
+   "lines": 32,
+   "hidden": 15,
+   "hold": 422
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-1879",
+   "made": "2025-01-15 14:23:03",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:1879-1fac1a1@sha256:2912f23c2ae2c6226c0d06fe1f41323f238d1919971b4d5459f2d5e2fa19b53c",
+   "lines": 31,
+   "hidden": 2,
+   "hold": 431
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-1958",
+   "made": "2025-03-06 13:21:41",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:1958-8ca464e@sha256:14bb160eae971ed62e960fba33375635fd9298e2d39fe54626c52e68f91d9fec",
+   "lines": 53,
+   "hidden": 2,
+   "hold": 173
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2021",
+   "made": "2025-03-26 13:07:03",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2021-bab5313@sha256:88a19b0e13c3fbef0dcd0a1c378671cf881f5bfc914a655f7d95b374dfa587ea",
+   "lines": 55,
+   "hidden": 1,
+   "hold": 291
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2028",
+   "made": "2025-03-26 14:39:37",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2028-fb56085@sha256:d6b42a1684141ffe3ba2088ac55ef7ae7072505b328af6a5cf9eb6d92a92bde4",
+   "lines": 107,
+   "hidden": 4,
+   "hold": 302
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2051",
+   "made": "2025-03-27 17:58:13",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2051-f551102@sha256:edab756658e13627c0002b1036ab324ab335fd87f5733f35828d81fd1d6b97a1",
+   "lines": 98,
+   "hidden": 44,
+   "hold": 283
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2084",
+   "made": "2025-04-01 19:40:48",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2084-713a00d@sha256:86e1792bed879dce0f2eb340a4d275fb2c1fcd523d3408a116d21da86c556fa3",
+   "lines": 25,
+   "hidden": 3,
+   "hold": 358
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2107",
+   "made": "2025-04-02 21:12:07",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2107-bbb355e@sha256:b1ba57ff26721593e37580aa7de14803c6f17cac0497b5e0fca9cfeae4a60a13",
+   "lines": 22,
+   "hidden": 1,
+   "hold": 381
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2112",
+   "made": "2025-04-02 21:54:04",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2112-9648653@sha256:99de2cdcde37c5cb521185ed05f1c7e4eb5f2f951a04784d35f3a4e246a5f9d4",
+   "lines": 38,
+   "hidden": 3,
+   "hold": 385
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2143",
+   "made": "2025-04-04 12:52:20",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2143-c71dbbf@sha256:98cf6ed6f8aa0a242e0a96e770149c521d8be3426e3866206960d604efcb9f81",
+   "lines": 26,
+   "hidden": 1,
+   "hold": 411
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2155",
+   "made": "2025-04-04 19:22:00",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2155-d0f4edd@sha256:79b459c3317c70a50d76417acd48c4ee19849ef133715c27f16cf0ed72d89373",
+   "lines": 52,
+   "hidden": 1,
+   "hold": 415
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2170",
+   "made": "2025-04-08 14:39:16",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2170-7568b55@sha256:f57af8e1cacc3554ada1e07da7949762f7cf0e62a8126ca2ddc91d857e0c9943",
+   "lines": 48,
+   "hidden": 88,
+   "hold": 380
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2178",
+   "made": "2025-04-08 15:57:23",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2178-3bd32e3@sha256:b799f1f7c1edb1d9cfc61f2ec445770f5795c1dffb0c371a5e65f6bad3638ce3",
+   "lines": 75,
+   "hidden": 1,
+   "hold": 470
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2189",
+   "made": "2025-04-08 21:39:13",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2189-c5e6c46@sha256:36d2c96e5baffb2025badc90bf96c0b74f3d20df807af4af59dee692bb8f7c51",
+   "lines": 41,
+   "hidden": 3,
+   "hold": 484
+  },
+  {
+   "id": "joshuakgoldberg__create-typescript-app-2193",
+   "made": "2025-04-09 10:41:02",
+   "image": "docker.io/swerebenchv2/joshuakgoldberg-create-typescript-app:2193-f76157d@sha256:13a933c8d274bea951d1118d1c9a8b872b83a9ab4b59f6672913355c1595d70e",
+   "lines": 25,
+   "hidden": 1,
+   "hold": 484
+  }
+ ],
+ "gleam-lang/gleam": [
+  {
+   "id": "gleam-lang__gleam-3654",
+   "made": "2024-09-29 10:46:51",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:3654-fcfc553@sha256:534b2013f0917dcf7ead7d83edeef0d8766b3ff862846a556790c813b4644227",
+   "lines": 91,
+   "hidden": 31,
+   "hold": 2812
+  },
+  {
+   "id": "gleam-lang__gleam-3672",
+   "made": "2024-10-06 09:09:10",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:3672-6afffcb@sha256:257db6bfd238272793d352dba3756188baead3796a2d88ff60761d2b849c5960",
+   "lines": 124,
+   "hidden": 33,
+   "hold": 2814
+  },
+  {
+   "id": "gleam-lang__gleam-3721",
+   "made": "2024-10-20 11:55:07",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:3721-83763b7@sha256:c5be32cd849d71ed23b340a5b31cd8cbcfd6de54b3ea5ea0ecc96b5d51c8de90",
+   "lines": 26,
+   "hidden": 31,
+   "hold": 2892
+  },
+  {
+   "id": "gleam-lang__gleam-4131",
+   "made": "2025-01-01 14:26:34",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4131-4e6e7a2@sha256:c9d2c2eeadccf17d0622d06ab1ca057c24a6bf4b1b87ca49c8acc353f99d59fd",
+   "lines": 137,
+   "hidden": 40,
+   "hold": 3200
+  },
+  {
+   "id": "gleam-lang__gleam-4169",
+   "made": "2025-01-12 13:38:02",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4169-252a35d@sha256:802b304e22442da2c509e8122e1f6a7ff7966c653e33b793bac72e215b0ba24f",
+   "lines": 124,
+   "hidden": 39,
+   "hold": 3261
+  },
+  {
+   "id": "gleam-lang__gleam-4184",
+   "made": "2025-01-17 18:16:20",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4184-00b0755@sha256:a17a998b37ca63a610d0ff2e600b534c7e260506c3df5ca624967e29471a827c",
+   "lines": 101,
+   "hidden": 39,
+   "hold": 3267
+  },
+  {
+   "id": "gleam-lang__gleam-4245",
+   "made": "2025-02-14 15:26:44",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4245-7d19a26@sha256:fde956facd090dfa2a23acc802f183185ab109a841986d34647c03d8828de63b",
+   "lines": 122,
+   "hidden": 39,
+   "hold": 3356
+  },
+  {
+   "id": "gleam-lang__gleam-4272",
+   "made": "2025-02-21 09:59:57",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4272-51e4b6d@sha256:d6f4fe9bee573e65389426308f759623d2c2771a92d5a7c28c39c83309b076b0",
+   "lines": 20,
+   "hidden": 38,
+   "hold": 3380
+  },
+  {
+   "id": "gleam-lang__gleam-4323",
+   "made": "2025-03-09 14:20:21",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4323-dea1fb7@sha256:743b7774ec469173c95936aa5cdd74b650a0aa773cf6c751cc248df146a0befd",
+   "lines": 75,
+   "hidden": 12,
+   "hold": 3473
+  },
+  {
+   "id": "gleam-lang__gleam-4367",
+   "made": "2025-03-17 11:43:09",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4367-2699286@sha256:305cbc47286eaa40909c7a344bf0e5da1cb3dc4c79a0867c930a3847e5f27455",
+   "lines": 80,
+   "hidden": 14,
+   "hold": 3576
+  },
+  {
+   "id": "gleam-lang__gleam-4398",
+   "made": "2025-03-26 22:02:39",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4398-363a21b@sha256:f027c8c4dbb44be4a2099963ab6dbbc973e8546542abd644e04af8bb601e3bbe",
+   "lines": 184,
+   "hidden": 18,
+   "hold": 3699
+  },
+  {
+   "id": "gleam-lang__gleam-4425",
+   "made": "2025-04-02 15:16:06",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4425-1861365@sha256:7a417e61f14838bc7d15f3ea5dd98a88d0361e7a0f3a530971aa503c5ec03ab6",
+   "lines": 82,
+   "hidden": 14,
+   "hold": 3725
+  },
+  {
+   "id": "gleam-lang__gleam-4433",
+   "made": "2025-04-02 19:24:46",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4433-168ca68@sha256:92169e9b232f3f434d8280d6b3abd67c2689d34a258059e1056be81cb0baea4a",
+   "lines": 49,
+   "hidden": 15,
+   "hold": 3718
+  },
+  {
+   "id": "gleam-lang__gleam-4437",
+   "made": "2025-04-02 21:42:38",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4437-168ca68@sha256:5eb2346408e7a4878577aaf6a3e3a80b0ec53f2ad4398503434eea7bad411bc6",
+   "lines": 86,
+   "hidden": 13,
+   "hold": 3719
+  },
+  {
+   "id": "gleam-lang__gleam-4508",
+   "made": "2025-04-26 18:17:00",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4508-4513aca@sha256:eb868708ae0fc3cf8eafcc41825681489eaba7624f7c290c890021b02e559772",
+   "lines": 60,
+   "hidden": 13,
+   "hold": 3916
+  },
+  {
+   "id": "gleam-lang__gleam-4554",
+   "made": "2025-05-03 21:37:54",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4554-3555e7b@sha256:18d858f421ec823377325fbf5727dba8c5a413d4aeaaab75e558d118c54af6c5",
+   "lines": 119,
+   "hidden": 14,
+   "hold": 4053
+  },
+  {
+   "id": "gleam-lang__gleam-4629",
+   "made": "2025-05-27 19:43:35",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4629-5721354@sha256:934da2788383b5311bede6d06de4504df7d5e7c7e6eb9454eddaf3c35c533eaa",
+   "lines": 49,
+   "hidden": 45,
+   "hold": 4135
+  },
+  {
+   "id": "gleam-lang__gleam-4633",
+   "made": "2025-05-28 19:54:08",
+   "image": "docker.io/swerebenchv2/gleam-lang-gleam:4633-97a84cd@sha256:81832a3fd362fa0ad35df3fefe4d27a93c12e73c2131c4a4019ebf8e26a1b790",
+   "lines": 61,
+   "hidden": 14,
+   "hold": 4144
+  }
+ ],
+ "pyccel/pyccel": [
+  {
+   "id": "pyccel__pyccel-2029",
+   "made": "2024-10-29 18:18:43",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:c94a1f7af78855f598bb4fb965cb602bbdaacc3da1dc0305c0b3856bc0fe8143",
+   "lines": 27,
+   "hidden": 1,
+   "hold": 20
+  },
+  {
+   "id": "pyccel__pyccel-2038",
+   "made": "2024-11-05 09:48:01",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:e0f80b49e70473b4e784e86c1e59486fe859fa73558e1c0c6f3b15f9f6d8c831",
+   "lines": 20,
+   "hidden": 2,
+   "hold": 204
+  },
+  {
+   "id": "pyccel__pyccel-2044",
+   "made": "2024-11-06 18:32:50",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:a6efca4e8891c57c68e3380061855a4c9f55562d9c60d8c98a5d9b2ea06b579c",
+   "lines": 26,
+   "hidden": 3,
+   "hold": 21
+  },
+  {
+   "id": "pyccel__pyccel-2063",
+   "made": "2024-11-08 10:29:24",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:bdac0129441bdbb4a60b2bd2a8f6e5e7c6259ab0118c46ec9bffb609c8939715",
+   "lines": 71,
+   "hidden": 4,
+   "hold": 184
+  },
+  {
+   "id": "pyccel__pyccel-2072",
+   "made": "2024-11-17 14:55:30",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:39c1f320194b53b98598be15ca5dee15a2d126310c3441fe52c8fb6eb049006a",
+   "lines": 33,
+   "hidden": 7,
+   "hold": 107
+  },
+  {
+   "id": "pyccel__pyccel-2082",
+   "made": "2024-11-27 14:31:06",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:e6a2c0cf20b7991c6e66cb318de10256cec9f90600893b96259a81eec72c9999",
+   "lines": 66,
+   "hidden": 3,
+   "hold": 944
+  },
+  {
+   "id": "pyccel__pyccel-2143",
+   "made": "2025-01-11 14:28:22",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:f925f34f6e128e238894b316d389426410f3661e61adfa119ce8ca9c03d1ef86",
+   "lines": 70,
+   "hidden": 3,
+   "hold": 26
+  },
+  {
+   "id": "pyccel__pyccel-2151",
+   "made": "2025-01-13 17:25:18",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:8417fba7d0ec585ca26e6eeac91f9c86c5e5047281197f153e9b19048fb8aea0",
+   "lines": 47,
+   "hidden": 2,
+   "hold": 118
+  },
+  {
+   "id": "pyccel__pyccel-2158",
+   "made": "2025-01-16 14:33:34",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:425e3daa2ec077a82c1899f1f71f4d58a70617970c69465e5679b0a2f1b65052",
+   "lines": 60,
+   "hidden": 2,
+   "hold": 40
+  },
+  {
+   "id": "pyccel__pyccel-2184",
+   "made": "2025-01-27 12:58:52",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:71027bc1fa324a6d68c19b1eb3b5de2d77ce36fc3258a5fb5201612b330d2ce2",
+   "lines": 70,
+   "hidden": 2,
+   "hold": 51
+  },
+  {
+   "id": "pyccel__pyccel-2196",
+   "made": "2025-02-06 22:06:13",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:e511d4daf325f83cb8653321a81e08306b103987b19fb7dee56bd5175a40e94d",
+   "lines": 58,
+   "hidden": 3,
+   "hold": 18
+  },
+  {
+   "id": "pyccel__pyccel-2200",
+   "made": "2025-02-06 23:28:55",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:950cc459106050e065fe83f72bec4382f80ac49626c151cb01915e7d589ad7dd",
+   "lines": 192,
+   "hidden": 2,
+   "hold": 22
+  },
+  {
+   "id": "pyccel__pyccel-2231",
+   "made": "2025-03-09 16:36:33",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:b4fa43c7322a4fa4a4518cb4cfe77c215c7f9422d405fee806faf3e51f68b0f3",
+   "lines": 99,
+   "hidden": 3,
+   "hold": 174
+  },
+  {
+   "id": "pyccel__pyccel-2277",
+   "made": "2025-04-11 22:57:41",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:10bc74593857540825f80e14abde633e5e8491a8daaa8b2d652399a4cfee84a7",
+   "lines": 108,
+   "hidden": 2,
+   "hold": 62
+  },
+  {
+   "id": "pyccel__pyccel-2289",
+   "made": "2025-04-17 20:41:39",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:789b6bfee974b0ccd115846cfe30315edf2b4ae72fd9e073aded68754a4f13b1",
+   "lines": 80,
+   "hidden": 1,
+   "hold": 83
+  },
+  {
+   "id": "pyccel__pyccel-2313",
+   "made": "2025-05-29 10:03:31",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:7a82b4b2de1c014c66cedcdcd3666dd5f7737eccb9351221050e8a622f66f1b6",
+   "lines": 77,
+   "hidden": 4,
+   "hold": 98
+  },
+  {
+   "id": "pyccel__pyccel-2366",
+   "made": "2025-06-23 13:06:29",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:6c8dc955fd4456581cbbd45eade6ad73afe09312d3a58699b9107ffa306cd405",
+   "lines": 44,
+   "hidden": 7,
+   "hold": 281
+  },
+  {
+   "id": "pyccel__pyccel-2392",
+   "made": "2025-07-08 13:38:35",
+   "image": "docker.io/swerebenchv2/pyccel-pyccel@sha256:449054d2dff95717ca26b5621c65d986fb4b6258ccba269f26f8faba75328817",
+   "lines": 80,
+   "hidden": 42,
+   "hold": 526
+  }
+ ],
+ "aio-libs/aiohttp": [
+  {
+   "id": "aio-libs__aiohttp-8482",
+   "made": "2024-07-04 23:00:48",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:7ac66b360bc20aa1d67e857d168e1ac26fd2fb0dcf5df203a57e6a489a7b67fd",
+   "lines": 24,
+   "hidden": 1,
+   "hold": 87
+  },
+  {
+   "id": "aio-libs__aiohttp-8641",
+   "made": "2024-08-08 00:02:48",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:52e1fd0ba31b855b77b094478134691c31d584a8a39a34568933834f8fd2212b",
+   "lines": 77,
+   "hidden": 2,
+   "hold": 39
+  },
+  {
+   "id": "aio-libs__aiohttp-8680",
+   "made": "2024-08-11 12:15:02",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:448e99695e72b5ce8238b4aac394d57ea22d6ed39c2e794ac307169bb8e348eb",
+   "lines": 24,
+   "hidden": 1,
+   "hold": 33
+  },
+  {
+   "id": "aio-libs__aiohttp-8742",
+   "made": "2024-08-19 16:03:27",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:ef9d7d8d8cd45e2a2fa5c11321bfab2d9f569f97f498645eaaa12b60f77e6158",
+   "lines": 183,
+   "hidden": 1,
+   "hold": 54
+  },
+  {
+   "id": "aio-libs__aiohttp-8745",
+   "made": "2024-08-19 16:42:18",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:096e45027ebfc8df6ff65e9dbc8dbdd6269f97c86f473f969643b3cf052e66df",
+   "lines": 188,
+   "hidden": 1,
+   "hold": 55
+  },
+  {
+   "id": "aio-libs__aiohttp-8845",
+   "made": "2024-08-22 23:37:09",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:76d18e65e931a372da740dd94ec44b130df5246df8d06cceffbeed0091325a3c",
+   "lines": 36,
+   "hidden": 2,
+   "hold": 585
+  },
+  {
+   "id": "aio-libs__aiohttp-8920",
+   "made": "2024-08-27 13:43:24",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:3e2d5968223197b91ba3b69c0eab9138e09020b76d0fc5473caf5cd08d4c9f48",
+   "lines": 105,
+   "hidden": 1,
+   "hold": 453
+  },
+  {
+   "id": "aio-libs__aiohttp-8939",
+   "made": "2024-08-29 21:21:07",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:863c1dcacae432654bbfffc6784b70b89cac4b08eeed12f754836d7a5d6c93c6",
+   "lines": 73,
+   "hidden": 1,
+   "hold": 162
+  },
+  {
+   "id": "aio-libs__aiohttp-9047",
+   "made": "2024-09-06 19:48:25",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:6b3d1a820f23149a08fd7aa7022264a61bae5ff71b70dd521b4c76876e819f10",
+   "lines": 98,
+   "hidden": 4,
+   "hold": 166
+  },
+  {
+   "id": "aio-libs__aiohttp-9237",
+   "made": "2024-09-22 16:24:31",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:b10971d7c27cb36a9c98e4d913fe3e224dcc2b3890bfb88127667978fe2beec9",
+   "lines": 74,
+   "hidden": 6,
+   "hold": 412
+  },
+  {
+   "id": "aio-libs__aiohttp-9309",
+   "made": "2024-09-27 08:21:28",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:80c1e74154b136f989798c4ca808575d5698405f5eda5075b329e65563e77c0c",
+   "lines": 125,
+   "hidden": 2,
+   "hold": 185
+  },
+  {
+   "id": "aio-libs__aiohttp-9511",
+   "made": "2024-10-20 17:11:02",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:398f6ed935f8a506594e5915d6202e37b3d6d3c2e389c5b30362b82dccfaad1c",
+   "lines": 41,
+   "hidden": 7,
+   "hold": 284
+  },
+  {
+   "id": "aio-libs__aiohttp-9530",
+   "made": "2024-10-23 18:39:04",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:2ac6db549d07af1c56ccec72c081028b8e0ae3c0bcbc6d05fdaca86b4c07127c",
+   "lines": 23,
+   "hidden": 3,
+   "hold": 402
+  },
+  {
+   "id": "aio-libs__aiohttp-10300",
+   "made": "2025-01-06 12:42:19",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:47daa90c9554b6c987f109d7c5c8333952b07ce5adfd3bf4b16425a62dded6f1",
+   "lines": 169,
+   "hidden": 1,
+   "hold": 239
+  },
+  {
+   "id": "aio-libs__aiohttp-10564",
+   "made": "2025-03-16 00:53:58",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:706a14621733cc54d07b065787c141a9d0899f6e8e645fa2353b2b5035473077",
+   "lines": 23,
+   "hidden": 1,
+   "hold": 19
+  },
+  {
+   "id": "aio-libs__aiohttp-10971",
+   "made": "2025-05-23 16:00:14",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:dabf54ec32542e1285aecab0cea0f66f7b5884ce7b214a1161a56957db55cf06",
+   "lines": 102,
+   "hidden": 1,
+   "hold": 544
+  },
+  {
+   "id": "aio-libs__aiohttp-11129",
+   "made": "2025-06-03 22:10:04",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:41cc8a4838fe176965583180d2cad59a514ae141ad459b85decb49bcb1e51283",
+   "lines": 92,
+   "hidden": 4,
+   "hold": 101
+  },
+  {
+   "id": "aio-libs__aiohttp-11296",
+   "made": "2025-07-10 10:58:40",
+   "image": "docker.io/swerebenchv2/aio-libs-aiohttp@sha256:df29adc7b482498a645942e5c348beb55ec8e1d3125d69192b70fdd96f21e2f4",
+   "lines": 36,
+   "hidden": 1,
+   "hold": 340
+  }
+ ],
+ "tobymao/sqlglot": [
+  {
+   "id": "tobymao__sqlglot-3731",
+   "made": "2024-07-03 12:26:23",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:3731-1e07c4d@sha256:6f72df5bd4b6ca1416b5f097acf5257444bf670ad1d0f3aecd9fe45ccd5619ad",
+   "lines": 45,
+   "hidden": 2,
+   "hold": 35
+  },
+  {
+   "id": "tobymao__sqlglot-3765",
+   "made": "2024-07-15 08:31:58",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:3765-5df3f52@sha256:c1e8c90ce2532c7fc3eee700fba7e8955dce6943f5c1b3b466ce516aefffcfa1",
+   "lines": 28,
+   "hidden": 1,
+   "hold": 26
+  },
+  {
+   "id": "tobymao__sqlglot-3798",
+   "made": "2024-07-23 08:57:29",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:3798-44d6506@sha256:9ea779a8bcd262f96dd33a820ba975b95588a95f1eab3280ab7db7be39b17994",
+   "lines": 37,
+   "hidden": 2,
+   "hold": 10
+  },
+  {
+   "id": "tobymao__sqlglot-3816",
+   "made": "2024-07-25 09:45:58",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:3816-804edc5@sha256:76adefcd53ff70812f339511bb74d66e900ab46c45627431a732ba2abd9bd442",
+   "lines": 27,
+   "hidden": 1,
+   "hold": 10
+  },
+  {
+   "id": "tobymao__sqlglot-3840",
+   "made": "2024-07-26 15:14:04",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:3840-e37d63a@sha256:4e0555efdcf1ad79fa7dbcfe9099528d07793d0935149ad7af2826adadd73340",
+   "lines": 24,
+   "hidden": 1,
+   "hold": 20
+  },
+  {
+   "id": "tobymao__sqlglot-3883",
+   "made": "2024-08-07 08:18:11",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:3883-3e4fcf7@sha256:61e2ba29a9cfef76b330567401feff9fe675090cd23bc8136494bfdd404e91ff",
+   "lines": 44,
+   "hidden": 1,
+   "hold": 45
+  },
+  {
+   "id": "tobymao__sqlglot-3971",
+   "made": "2024-08-26 15:19:48",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:3971-378500f@sha256:56121f2485a373569f00fc6ef07a124c66a8123738507a71b996564c9ad5ce6f",
+   "lines": 38,
+   "hidden": 1,
+   "hold": 10
+  },
+  {
+   "id": "tobymao__sqlglot-4081",
+   "made": "2024-09-06 17:29:07",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:4081-dbb1dde@sha256:289e017ad43e5f2ced5b1cde59064ec7579ce12222d93a427ef05aa05fefeded",
+   "lines": 20,
+   "hidden": 1,
+   "hold": 21
+  },
+  {
+   "id": "tobymao__sqlglot-4106",
+   "made": "2024-09-10 16:10:45",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:4106-f8d4dc4@sha256:b115c0fcdcee39b5f2c4e6951d484a2b4e738e1c6a2613443714647ce6f92e29",
+   "lines": 23,
+   "hidden": 1,
+   "hold": 12
+  },
+  {
+   "id": "tobymao__sqlglot-4110",
+   "made": "2024-09-11 10:24:12",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:4110-3cb0041@sha256:090dc1bb86fc5902017bbd9403c1ef1377127562cabe56b709e41d292489c55a",
+   "lines": 26,
+   "hidden": 1,
+   "hold": 41
+  },
+  {
+   "id": "tobymao__sqlglot-4141",
+   "made": "2024-09-20 15:51:46",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:4141-8822d6c@sha256:0aa2a42a7c01bc10d56d500d107ee91a0da2458fec1666a3292d7f82b755246d",
+   "lines": 21,
+   "hidden": 1,
+   "hold": 10
+  },
+  {
+   "id": "tobymao__sqlglot-4165",
+   "made": "2024-09-26 06:37:21",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:4165-3ab6dfb@sha256:749a33dfcc3130b1b534538a006e13e9751f0311e47179da9c575a35e4cd0366",
+   "lines": 20,
+   "hidden": 1,
+   "hold": 10
+  },
+  {
+   "id": "tobymao__sqlglot-4252",
+   "made": "2024-10-16 09:55:13",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:4252-94013a2@sha256:b13750a952fc72f2bb45d97e6c58f854e9298bcf94ddb253b4549a356785d200",
+   "lines": 31,
+   "hidden": 1,
+   "hold": 10
+  },
+  {
+   "id": "tobymao__sqlglot-4253",
+   "made": "2024-10-16 15:54:19",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:4253-ed97954@sha256:f2e30f154a4e8eafa7f7626cad8aa8aa316c11b5cc9e8cce245d43a4ffcfa317",
+   "lines": 22,
+   "hidden": 1,
+   "hold": 74
+  },
+  {
+   "id": "tobymao__sqlglot-4317",
+   "made": "2024-10-30 13:25:32",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:4317-50a1c91@sha256:debc9eb88a67640e732e78f4598ccfb1af9ad80a3d8151ace40d3f7a951988d3",
+   "lines": 25,
+   "hidden": 2,
+   "hold": 161
+  },
+  {
+   "id": "tobymao__sqlglot-4370",
+   "made": "2024-11-11 13:28:59",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:4370-a665030@sha256:94b66c74052d0df199bc45a18137549bff1d622c29b8afc6c3ef48b89275cd70",
+   "lines": 36,
+   "hidden": 1,
+   "hold": 11
+  },
+  {
+   "id": "tobymao__sqlglot-4545",
+   "made": "2024-12-23 16:28:45",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:4545-810d935@sha256:26d42de023b88b9692a2584efef4a081a96ac1e7f0cf88670e08bd91c0819697",
+   "lines": 51,
+   "hidden": 1,
+   "hold": 14
+  },
+  {
+   "id": "tobymao__sqlglot-4628",
+   "made": "2025-01-16 10:56:28",
+   "image": "docker.io/swerebenchv2/tobymao-sqlglot:4628-59d886d@sha256:00dc2c8814c53dfc82d1ab5b426b91cba39dade8aa06806f02fa25d4be9ef068",
+   "lines": 28,
+   "hidden": 1,
+   "hold": 43
+  }
+ ],
+ "pandas-dev/pandas": [
+  {
+   "id": "pandas-dev__pandas-59214",
+   "made": "2024-07-08 23:01:55",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:0719309042c3e8573cc0167ff8fb9722206ed7b764e9e57f226515258bd3ec1d",
+   "lines": 23,
+   "hidden": 1,
+   "hold": 927
+  },
+  {
+   "id": "pandas-dev__pandas-59337",
+   "made": "2024-07-27 19:33:58",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:663364321998849127e9d6c284713dec9550fd3fb372b5d0158d106fbef31846",
+   "lines": 92,
+   "hidden": 3,
+   "hold": 2227
+  },
+  {
+   "id": "pandas-dev__pandas-59392",
+   "made": "2024-08-02 21:00:26",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:8457281453ad5f050b3d4eb831a747ec4c254d9c1e2361d60e211ec042413888",
+   "lines": 23,
+   "hidden": 4,
+   "hold": 65
+  },
+  {
+   "id": "pandas-dev__pandas-59624",
+   "made": "2024-08-27 15:22:41",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:930ed10d068f53f2e998fc6ed4ffa22e4e6111f6028ba64f0e464e22b05852fd",
+   "lines": 53,
+   "hidden": 1,
+   "hold": 504
+  },
+  {
+   "id": "pandas-dev__pandas-59636",
+   "made": "2024-08-28 00:10:49",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:7eedad060bfa11b3ba536f580d72e6606efe43bfaa47e123069c31b8d91949a7",
+   "lines": 53,
+   "hidden": 182,
+   "hold": 692
+  },
+  {
+   "id": "pandas-dev__pandas-59974",
+   "made": "2024-10-05 03:03:31",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:d2982eef2afd64f79f185a2311f25a84391db2977508f43670333727c5d62bf5",
+   "lines": 23,
+   "hidden": 3,
+   "hold": 390
+  },
+  {
+   "id": "pandas-dev__pandas-60081",
+   "made": "2024-10-22 03:56:45",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:6b88b5eb96fdf32ae0a45836c6d485671f2ef109d70505cf9fb002fec7876914",
+   "lines": 58,
+   "hidden": 1,
+   "hold": 5796
+  },
+  {
+   "id": "pandas-dev__pandas-60549",
+   "made": "2024-12-12 06:01:33",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:baeccb60fc3530f7e06ca5a9be6e27043db0f8ab3ef3554dfce968d7e8e3594b",
+   "lines": 21,
+   "hidden": 9,
+   "hold": 5003
+  },
+  {
+   "id": "pandas-dev__pandas-60985",
+   "made": "2025-02-22 15:30:08",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:af64a2723d0d135a8d2500def06d8ef9c49020be88fbf70c6494bc258d554558",
+   "lines": 197,
+   "hidden": 2,
+   "hold": 974
+  },
+  {
+   "id": "pandas-dev__pandas-61087",
+   "made": "2025-03-08 22:15:38",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:92bda9fbfedca48f6f67a1d54ba65286c07d4bdd16455692c705c3a8e60ce561",
+   "lines": 160,
+   "hidden": 17,
+   "hold": 4312
+  },
+  {
+   "id": "pandas-dev__pandas-61116",
+   "made": "2025-03-13 20:23:53",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:a30af79acb8b6dd79096b8a2d10c0ef75ba3727f6d2d6b81f379ac8f7f4f4138",
+   "lines": 42,
+   "hidden": 2,
+   "hold": 276
+  },
+  {
+   "id": "pandas-dev__pandas-61244",
+   "made": "2025-04-07 16:50:39",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:263b54b7f3d66bbaf525c5a9f52fe2afa8da3c3cf556e5db522d69537931d0d0",
+   "lines": 72,
+   "hidden": 1,
+   "hold": 3943
+  },
+  {
+   "id": "pandas-dev__pandas-61340",
+   "made": "2025-04-23 00:58:23",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:6cb3c3ed6e11825310732ce530f87e2223fb3119e96b220450bd665b273b1c35",
+   "lines": 31,
+   "hidden": 14,
+   "hold": 3845
+  },
+  {
+   "id": "pandas-dev__pandas-61364",
+   "made": "2025-04-27 14:19:18",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:ed9c3e674365d60d06f3cececda43e2f4e3b8690e179002a45317a8dcd0c4fec",
+   "lines": 30,
+   "hidden": 2,
+   "hold": 1876
+  },
+  {
+   "id": "pandas-dev__pandas-61393",
+   "made": "2025-05-02 22:00:03",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:56c0fee28c15587d26e19486c5166f8f3c3337e6b5daffdd4e66f1573b34c92f",
+   "lines": 23,
+   "hidden": 3,
+   "hold": 902
+  },
+  {
+   "id": "pandas-dev__pandas-61514",
+   "made": "2025-05-29 11:53:41",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:3a891b1017b92eeff82927794e1eff12dc4ca38e897381aa9246c7221e630913",
+   "lines": 34,
+   "hidden": 1,
+   "hold": 534
+  },
+  {
+   "id": "pandas-dev__pandas-61883",
+   "made": "2025-07-16 20:38:53",
+   "image": "docker.io/swerebenchv2/pandas-dev-pandas@sha256:e504f0dda38ed3ed8ffb63c5519f98b35e34ecaa2c0fcb7a178ed24acb7e2337",
+   "lines": 94,
+   "hidden": 1,
+   "hold": 15500
+  }
+ ],
+ "aws-cloudformation/cfn-lint": [
+  {
+   "id": "aws-cloudformation__cfn-lint-3498",
+   "made": "2024-07-12 14:54:40",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:4d6a59855340e8ea414fe0c8db34800f1599cbe10597932e0fd09172505ab002",
+   "lines": 24,
+   "hidden": 1,
+   "hold": 10
+  },
+  {
+   "id": "aws-cloudformation__cfn-lint-3552",
+   "made": "2024-07-31 22:43:06",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:12a61dda2529a1649be01abbf5e8814bfb8fe8fed5cc3b923abeaf8e3657e4bd",
+   "lines": 155,
+   "hidden": 1,
+   "hold": 12
+  },
+  {
+   "id": "aws-cloudformation__cfn-lint-3563",
+   "made": "2024-08-02 23:42:54",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:97f04b6850c59da1f0101e63e700b03883d0963f4a4b7d1a7438c8dbcad04ebf",
+   "lines": 60,
+   "hidden": 1,
+   "hold": 16
+  },
+  {
+   "id": "aws-cloudformation__cfn-lint-3593",
+   "made": "2024-08-13 10:22:39",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:e76291ee69275720fca52989dc932e97dccb421074efdbe12523b2d410942856",
+   "lines": 33,
+   "hidden": 2,
+   "hold": 12
+  },
+  {
+   "id": "aws-cloudformation__cfn-lint-3688",
+   "made": "2024-09-13 17:08:19",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:f59c5d128563262baf3d769c49dc6a7276dca97b36ebf390cb8619c14485b255",
+   "lines": 55,
+   "hidden": 2,
+   "hold": 54
+  },
+  {
+   "id": "aws-cloudformation__cfn-lint-3714",
+   "made": "2024-09-24 16:33:44",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:ba06bca5df345d1418516d673541790848b7b3a6e21e97907986feae8f95459a",
+   "lines": 20,
+   "hidden": 2,
+   "hold": 12
+  },
+  {
+   "id": "aws-cloudformation__cfn-lint-3798",
+   "made": "2024-10-28 22:14:55",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:8332058ed181a4e668d80444f6e29a56f30997d106fb3e72cf27a0b1ab0df931",
+   "lines": 26,
+   "hidden": 1,
+   "hold": 115
+  },
+  {
+   "id": "aws-cloudformation__cfn-lint-3862",
+   "made": "2024-12-09 20:03:09",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:be88d2bc25694fe35c8e4b63b5f28184332ce1c42f3b6ac8db1afdf8af9b022e",
+   "lines": 30,
+   "hidden": 1,
+   "hold": 40
+  },
+  {
+   "id": "aws-cloudformation__cfn-lint-3947",
+   "made": "2025-02-04 18:45:48",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:72d5202eb57bf8ccffd9024f1dd99c3661aceb4508b2a4c70318a6ac1c8b3084",
+   "lines": 60,
+   "hidden": 4,
+   "hold": 43
+  },
+  {
+   "id": "aws-cloudformation__cfn-lint-4009",
+   "made": "2025-03-11 15:14:31",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:75e96272efd4950d82bcfc73c6851d29ce5fa38f72324377e898ae50d030330c",
+   "lines": 22,
+   "hidden": 1,
+   "hold": 29
+  },
+  {
+   "id": "aws-cloudformation__cfn-lint-4026",
+   "made": "2025-03-18 16:49:26",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:88b37a9d5b62b5d5023e9d9e5583df0300993c8d51c12a6b6cfb64c1817f8dd6",
+   "lines": 51,
+   "hidden": 2,
+   "hold": 36
+  },
+  {
+   "id": "aws-cloudformation__cfn-lint-4032",
+   "made": "2025-03-19 04:18:46",
+   "image": "docker.io/swerebenchv2/aws-cloudformation-cfn-lint@sha256:db10625897784833b8dc1205607ee7c2cce68e58e734dff876186ac1a4c9db88",
+   "lines": 20,
+   "hidden": 1,
+   "hold": 32
+  }
+ ],
+ "mgechev/revive": [
+  {
+   "id": "mgechev__revive-1023",
+   "made": "2024-08-14 11:36:08",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1023-e54773e@sha256:98763161d4ecf34fc1bb19705093c5f03deedbc5afe2a61debe70c77750c8efc",
+   "lines": 25,
+   "hidden": 1,
+   "hold": 193
+  },
+  {
+   "id": "mgechev__revive-1024",
+   "made": "2024-08-14 12:29:20",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1024-a638ed6@sha256:b66ab5d3fba6167a789df5b35be33b2dfcdb99c3a891035a10a6dd474c93e5b9",
+   "lines": 35,
+   "hidden": 1,
+   "hold": 193
+  },
+  {
+   "id": "mgechev__revive-1046",
+   "made": "2024-09-21 11:17:42",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1046-a65fb8d@sha256:3a84d614b8a91f187a1287ddf307a40078a3ab9031c44ee2c59dc959d80835df",
+   "lines": 77,
+   "hidden": 1,
+   "hold": 198
+  },
+  {
+   "id": "mgechev__revive-1048",
+   "made": "2024-09-22 18:39:19",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1048-a65fb8d@sha256:449e8fa3b779ddf7f2d1e43b0855934eb5901342a44a6b5099e610704f5b5605",
+   "lines": 62,
+   "hidden": 1,
+   "hold": 199
+  },
+  {
+   "id": "mgechev__revive-1154",
+   "made": "2024-12-01 16:12:55",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1154-72b91f0@sha256:f676c88608e8770602fcab8e2524902cd4fdf67fd7ddb2e50502d7d45cf6e9bd",
+   "lines": 128,
+   "hidden": 2,
+   "hold": 235
+  },
+  {
+   "id": "mgechev__revive-1175",
+   "made": "2024-12-07 11:39:26",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1175-3e1dbc0@sha256:4a7ac452924f5bcaeca806e8e01b6f90f1188f641e855ddda01151f2240be86d",
+   "lines": 56,
+   "hidden": 1,
+   "hold": 244
+  },
+  {
+   "id": "mgechev__revive-1209",
+   "made": "2025-01-26 17:41:11",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1209-d9c61c1@sha256:ca39f2eee6f4de9152a2a013e16b94c52cf0b1153ddf38cb8933f44120cbd1ec",
+   "lines": 27,
+   "hidden": 1,
+   "hold": 255
+  },
+  {
+   "id": "mgechev__revive-1214",
+   "made": "2025-01-29 07:36:31",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1214-8c5d8fc@sha256:fe5c3ecad3f34b2c0f6acd50e28b5154d748a78496d2c439f9e9d50187e65666",
+   "lines": 40,
+   "hidden": 1,
+   "hold": 255
+  },
+  {
+   "id": "mgechev__revive-1268",
+   "made": "2025-03-12 16:57:58",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1268-6d0498c@sha256:4513e82437beca750c408d003ced163b37b7098a59b8a41aa2a72c0921262d62",
+   "lines": 24,
+   "hidden": 1,
+   "hold": 275
+  },
+  {
+   "id": "mgechev__revive-1286",
+   "made": "2025-04-02 19:11:28",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1286-9f5f957@sha256:260ccef646ef23982d7580814bb881f95e7a1561571f477d8339756cd3608b95",
+   "lines": 61,
+   "hidden": 1,
+   "hold": 422
+  },
+  {
+   "id": "mgechev__revive-1289",
+   "made": "2025-04-04 06:35:43",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1289-379856a@sha256:72a03441d0328dfe6a3e5768b277cf20ef77d6308032040bc6159cccd34a9606",
+   "lines": 40,
+   "hidden": 1,
+   "hold": 422
+  },
+  {
+   "id": "mgechev__revive-1370",
+   "made": "2025-05-22 21:07:35",
+   "image": "docker.io/swerebenchv2/mgechev-revive:1370-bbcfa7f@sha256:2c638d7c72a0aedb72ab75b65b54fe49f24c8b358d914b6e7fd7a6dd30e04b31",
+   "lines": 287,
+   "hidden": 1,
+   "hold": 482
+  }
+ ],
+ "zarr-developers/zarr-python": [
+  {
+   "id": "zarr-developers__zarr-python-2058",
+   "made": "2024-07-29 22:11:41",
+   "image": "docker.io/swerebenchv2/zarr-developers-zarr-python:2058-cbc0887@sha256:c84d448ae1eb43e29e6bd478b047f17a0367a795d51feb1bbed8e2704be961ea",
+   "lines": 43,
+   "hidden": 1,
+   "hold": 146
+  },
+  {
+   "id": "zarr-developers__zarr-python-2128",
+   "made": "2024-08-27 15:25:16",
+   "image": "docker.io/swerebenchv2/zarr-developers-zarr-python:2128-60b4f57@sha256:cb8b03298008caa0f9bd900ad943cf8eb1a84cf762cddf1215596625472571d0",
+   "lines": 210,
+   "hidden": 8,
+   "hold": 154
+  },
+  {
+   "id": "zarr-developers__zarr-python-2158",
+   "made": "2024-09-08 23:51:58",
+   "image": "docker.io/swerebenchv2/zarr-developers-zarr-python:2158-5ca080d@sha256:8ca8a81f45a83f12141e3a7033a0dd4c7bce2ab20a18e8e0500a9c0539347771",
+   "lines": 110,
+   "hidden": 1,
+   "hold": 17
+  },
+  {
+   "id": "zarr-developers__zarr-python-2180",
+   "made": "2024-09-12 21:33:04",
+   "image": "docker.io/swerebenchv2/zarr-developers-zarr-python:2180-4515671@sha256:a1ef6dd052966e7592aeb5abc52c3ee67be1c24ee8581e9d7beb097b9f250e31",
+   "lines": 28,
+   "hidden": 216,
+   "hold": 168
+  },
+  {
+   "id": "zarr-developers__zarr-python-2198",
+   "made": "2024-09-17 16:16:55",
+   "image": "docker.io/swerebenchv2/zarr-developers-zarr-python:2198-54060d3@sha256:1be4bcb21388561497386502e628047a1411b0d289987335c27ac51579d3ccb5",
+   "lines": 211,
+   "hidden": 1,
+   "hold": 119
+  },
+  {
+   "id": "zarr-developers__zarr-python-2210",
+   "made": "2024-09-18 22:25:31",
+   "image": "docker.io/swerebenchv2/zarr-developers-zarr-python:2210-06e3215@sha256:8d1787bf1ff1a6c32f09818c403376f06371c9c0a63b13ce414dc0a8fcb35c2c",
+   "lines": 95,
+   "hidden": 6,
+   "hold": 257
+  },
+  {
+   "id": "zarr-developers__zarr-python-2213",
+   "made": "2024-09-19 17:53:26",
+   "image": "docker.io/swerebenchv2/zarr-developers-zarr-python:2213-32540b4@sha256:e2df8234e63779dc5de321710b83c5b458ee3df02212ebea627e9ae4248b145a",
+   "lines": 63,
+   "hidden": 6,
+   "hold": 251
+  },
+  {
+   "id": "zarr-developers__zarr-python-2417",
+   "made": "2024-10-19 20:55:14",
+   "image": "docker.io/swerebenchv2/zarr-developers-zarr-python:2417-37fde7d@sha256:1235ad5cb6b3d46fbf5094764fc0641de2ce30de1904bf83f0304af1c1a4b8b2",
+   "lines": 63,
+   "hidden": 1,
+   "hold": 103
+  },
+  {
+   "id": "zarr-developers__zarr-python-2548",
+   "made": "2024-12-10 13:03:41",
+   "image": "docker.io/swerebenchv2/zarr-developers-zarr-python:2548-4e53a70@sha256:6bfe07e687460058ed505cedb98e57691857baf62fb2377ff9633ff4c9692369",
+   "lines": 88,
+   "hidden": 108,
+   "hold": 336
+  },
+  {
+   "id": "zarr-developers__zarr-python-2576",
+   "made": "2024-12-19 12:53:59",
+   "image": "docker.io/swerebenchv2/zarr-developers-zarr-python:2576-5bf7bcf@sha256:d7a18f7d796f4902d84d691a00853493ba4a91ad51057e1a71aaf3da77118710",
+   "lines": 22,
+   "hidden": 8,
+   "hold": 105
+  },
+  {
+   "id": "zarr-developers__zarr-python-2795",
+   "made": "2025-02-04 13:28:09",
+   "image": "docker.io/swerebenchv2/zarr-developers-zarr-python:2795-3c25dac@sha256:f50e88a32bffccbc8ad598fb0c400cc76042e3ac47837b3f1ad00a056f885ede",
+   "lines": 85,
+   "hidden": 2,
+   "hold": 145
+  }
+ ],
+ "modin-project/modin": [
+  {
+   "id": "modin-project__modin-7394",
+   "made": "2024-09-12 20:55:48",
+   "image": "docker.io/swerebenchv2/modin-project-modin@sha256:1a4ba30e23c8a87536f2dac18009c3c5f9d87ca56562b9b3aa44da87a99ffba5",
+   "lines": 209,
+   "hidden": 17,
+   "hold": 2170
+  },
+  {
+   "id": "modin-project__modin-7430",
+   "made": "2025-01-28 00:02:02",
+   "image": "docker.io/swerebenchv2/modin-project-modin@sha256:4e0bc6e9a87179045af5897d3c538fb00c96471907e2a51c6a23025217a224fb",
+   "lines": 85,
+   "hidden": 1,
+   "hold": 369
+  },
+  {
+   "id": "modin-project__modin-7440",
+   "made": "2025-02-14 00:00:03",
+   "image": "docker.io/swerebenchv2/modin-project-modin@sha256:0bfab8356f9a9fe1760c3cf2cf2d28c619d1fc4c5da65d9e03ec8fc38674b6c8",
+   "lines": 70,
+   "hidden": 1,
+   "hold": 3459
+  },
+  {
+   "id": "modin-project__modin-7481",
+   "made": "2025-03-26 23:44:22",
+   "image": "docker.io/swerebenchv2/modin-project-modin:7481-a0ca39b@sha256:ed26856110297a6494bb4561d00fb7338a76fa0790133c851e907320acc24274",
+   "lines": 23,
+   "hidden": 4,
+   "hold": 20
+  },
+  {
+   "id": "modin-project__modin-7496",
+   "made": "2025-04-03 22:47:11",
+   "image": "docker.io/swerebenchv2/modin-project-modin@sha256:b1f8b327a49d63f2edde0045502d6163e65633059b9a808c8e06fb6da14827f7",
+   "lines": 130,
+   "hidden": 4,
+   "hold": 2960
+  },
+  {
+   "id": "modin-project__modin-7502",
+   "made": "2025-04-08 02:46:39",
+   "image": "docker.io/swerebenchv2/modin-project-modin@sha256:df8aad92b68f67e3efcfdd451180ffa89ec1727d5c0f9c4ac037869bcbfce4ba",
+   "lines": 90,
+   "hidden": 22,
+   "hold": 27
+  },
+  {
+   "id": "modin-project__modin-7529",
+   "made": "2025-04-25 19:36:49",
+   "image": "docker.io/swerebenchv2/modin-project-modin@sha256:8a3f4bd5bc2ce1198cf09ef0cf336063a4d44d7d5f60a60c985ee7838a878746",
+   "lines": 191,
+   "hidden": 2,
+   "hold": 149
+  },
+  {
+   "id": "modin-project__modin-7561",
+   "made": "2025-05-06 17:27:14",
+   "image": "docker.io/swerebenchv2/modin-project-modin@sha256:bf673faa5dd691608573dcb39922620378ff6915b3ea5718869d2c801a9df115",
+   "lines": 54,
+   "hidden": 2,
+   "hold": 73
+  },
+  {
+   "id": "modin-project__modin-7563",
+   "made": "2025-05-08 00:00:45",
+   "image": "docker.io/swerebenchv2/modin-project-modin@sha256:784bb601fd1cbcd859130a2dee8c17fc62b35faaa10ca2f30f1b1269a4f1e2c1",
+   "lines": 56,
+   "hidden": 2,
+   "hold": 62
+  },
+  {
+   "id": "modin-project__modin-7579",
+   "made": "2025-05-22 18:44:10",
+   "image": "docker.io/swerebenchv2/modin-project-modin@sha256:97a2d7c098753980104001f24829c9d5e41807da526d9e62cd114f60cd038a96",
+   "lines": 35,
+   "hidden": 4,
+   "hold": 22
+  }
+ ]
+}
