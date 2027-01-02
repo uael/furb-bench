@@ -39,21 +39,23 @@ def share():
   assert Meter.runs == 0
 
 def table():
-  """With four sealed tasks each the table went on to ask for six, and said for ever that the rule does not speak yet."""
+  """With four sealed tasks each the table went on to ask for six, and said for ever that the rule does not speak yet. And between two rounds it told how the ways compare, which nobody may see before the last one."""
   tasks = json.loads((kept.TOP / "kept.json").read_text())
-  def says(own, lacks=0, solved=True):
+  def says(own, lacks=0, solved=True, rounds=kept.SEALED, over=False):
     kept.STORE = pathlib.Path(tempfile.mkdtemp(dir="/tmp")); rows = []
     def row(repo, id, phase, way, n, usd, **more): rows.append({"trial": f"{id}.{way}.{n}", "repo": repo, "task": id, "phase": phase, "way": way, "n": n, "furb": "v", "model": "m", "usd": usd, "solved": True, **more})
     for at, (repo, some) in enumerate(tasks.items()):
       row(repo, some[0], "spread", "twin", 1, 0.1); row(repo, some[0], "practice", "practice", 1, 0.2, keep_usd=0.01)  # far above 0.20 in the log
-      for k, id in enumerate(some[kept.PRACTICE:kept.PRACTICE + kept.SEALED]):
+      for k, id in enumerate(some[kept.PRACTICE:kept.PRACTICE + rounds]):
         for turn, way in enumerate(kept.WAYS): row(repo, id, "sealed", way, kept.WAYS[:turn + 1].count(way), (0.1 + 0.01 * k) * (own * (1 + 0.01 * at) if way == "own" else 1), **({"solved": solved} if way == "own" else {}))
     rows = rows[:len(rows) - lacks] + [{"trial": "x.practice.1", "broken": "the bound of this machine, or the credit of the account, is reached", "usd": 0.5, "phase": "practice"}]
     (kept.STORE / "rows.jsonl").write_text("".join(json.dumps(one) + "\n" for one in rows))
-    with contextlib.redirect_stdout(said := io.StringIO()): kept.table()
+    with contextlib.redirect_stdout(said := io.StringIO()): kept.table(over)
     return said.getvalue()
   good = says(0.7); assert "HOLDS" in good and "over 40 tasks of 10 repositories" in good and "40 in all" in good and "ended 1 runs in their middle, which were played anew: x.practice.1" in good, good
   assert "is REFUTED" in says(1.3) and "is NOT SHOWN" in says(0.7, solved=False) and "is NOT SHOWN" in says(0.955)
-  short = says(0.7, lacks=1); assert "39 of 40 sealed tasks are whole, so the rule does not speak yet" in short and "HOLDS" not in short, short
+  short = says(0.7, lacks=1); assert "3 of 4 rounds are whole. How the ways compare stays closed" in short and "own" not in short, short
+  three = says(0.7, lacks=1, over=True); assert "HOLDS" in three and "over 30 tasks of 10 repositories" in three, three  # a round in part counts in no result
+  two = says(0.7, rounds=2, over=True); assert "2 of 4 rounds are whole, so the rule does not speak" in two and "HOLDS" not in two, two
 
 for name in sys.argv[1:] or ("keeps", "share", "table"): globals()[name](); print(name, "holds:", globals()[name].__doc__)

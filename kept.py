@@ -9,7 +9,7 @@
       --first 6,4    so many practice and sealed tasks of each repository
       --beside 2     so many runs at once
   kept.py gather RUN,..                             lays what runs of kept.yml at GitHub played beside what lies here
-  kept.py table                                     judges what was played by the plan below
+  kept.py table [over]                              judges what was played by the plan below. `over` says that money ended the sealed runs before their fourth round
 
 The plan, as it was written down before the first run that counts:
 - The tasks are of SWE-rebench V2.1: ten repositories with ten tasks each, by their dates. The six older ones are practice, the four later ones are sealed. Each is a fresh session at the commit of its task, and the judge is that of the makers. A task gets the words of its issue and, where its makers wrote one down, the interface that the hidden tests call.
@@ -27,6 +27,8 @@ The plan, as it was written down before the first run that counts:
   - The tasks stay, though the rule above for other ones was met: 54 of the 59 were solved, and its end was 52. The first question is the cost, for which solved runs are good, and other tasks would need a practice of their own. The price of it: where nearly all is solved with no function, the round can show that functions lose tasks and hardly that they win some.
   - The dollars that are judged are `usd`, the tokens at the list price of the model. `billed` is what OpenRouter took. All replies came from one host, and yet it took from 0.6 to 1.7 times the list price for nine of ten replies, which no function changes, so it only says what the round cost.
   - The bound of a machine ends no run any more. It had ended two in their middle, moto-8316 and pyccel-2200, which were played anew, and that takes out dear runs. Now a run begins only while a whole dollar is free for it and for each one beside it, more than any run of the practice took. What the bound still ends, since runs took more than that, stands beside the result.
+  - The sealed runs go in rounds, and a round is the next task of all ten repositories, the older first: `--first 6,1`, then `6,2` with the runs before it as `from`. Between two rounds we look at the credit alone. Only money stops them: a round begins when what is left of the dollars that were given covers what 95 of 100 rounds take, each drawn from the practice runs of its repositories. The person who pays may also set three rounds as the most, before the first one.
+  - Only whole rounds are judged, and a run of a round that stayed in part counts as spent and in no result. Nobody sees how the ways compare before the last round: `table` tells it after four, or by `table over` once money ended them. With three or four rounds the rule above speaks, and own functions may then solve an eighth of the tasks fewer, which is 5 of 40 and 3 of 30. With one or two it says neither that it holds nor that it is refuted, and the numbers stand there alone.
   - Two practice runs were ended by a fault of keeps() here and not by a machine: pyccel-2158, whose agent defined a plain function with an await in it, and cfn-lint-3593, where a function called one that the session had deleted again. Both were played anew, so the functions of these two repositories come from the second session. The first ones took 0.36 and 0.12 dollars and count in no result. Such a function now leaves with its reason. No sealed run calls keeps().
 - It says nothing of other models, of minutes, or of repositories that differ from these ten.
 
@@ -430,7 +432,7 @@ def gather(runs):
   print(f"{len(done())} runs stand in {STORE}")
 
 
-def table():
+def table(over_=False):
   """The plan of the head, judged on what was played."""
   ran = [*done().values()]; of, tasks = collections.defaultdict(list), json.loads((TOP / "kept.json").read_text())
   for row in ran: of[row["repo"], row["task"], row["way"]].append(row)
@@ -443,7 +445,10 @@ def table():
   moves = math.sqrt(statistics.mean(one * one for one in twins) / 2) if twins else 0; due = {(repo, id) for repo, some in tasks.items() for id in some[PRACTICE:PRACTICE + SEALED]}
   print(f"two equal runs: a standard deviation of {moves:.2f} in the log of the dollars of one run, by {len(twins)} pairs. The plan takes {SEALED} sealed tasks of each repository, {len(due)} in all")
   if ended := [row for row in lines(STORE / "rows.jsonl") if "is reached" in row.get("broken", "")]: print(f"the bound of a machine ended {len(ended)} runs in their middle, which were played anew: {', '.join(row['trial'] for row in ended)}")
-  whole = sorted((repo, id) for repo, id in due if all(len(of.get((repo, id, way), ())) == WAYS.count(way) for way in {*WAYS})); repos = sorted({repo for repo, _ in whole})
+  whole = sorted((repo, id) for repo, id in due if all(len(of.get((repo, id, way), ())) == WAYS.count(way) for way in {*WAYS}))
+  rounds = next((n for n in range(SEALED) if any((repo, some[PRACTICE + n]) not in whole for repo, some in tasks.items())), SEALED)
+  if rounds < SEALED and not over_: return print(f"{rounds} of {SEALED} rounds are whole. How the ways compare stays closed until all are, or by `table over` once money ended them")
+  whole = sorted((repo, id) for repo, some in tasks.items() for id in some[PRACTICE:PRACTICE + rounds]); repos = sorted({repo for repo, _ in whole})
   for way in dict.fromkeys(WAYS): some = [row for repo, id in whole for row in of[repo, id, way]]; some and print(f"{way}: {sum(row['solved'] for row in some)} of {len(some)} solved for ${sum(row['usd'] for row in some):.2f}, {statistics.mean(row.get('first_usd', 0) for row in some):.4f} of it for the first call of a run, {sum(bool(row.get('clock')) for row in some)} met the clock, {sum(row.get('cuts', 0) for row in some)} replies were cut, and {sum(bool(row.get('used')) for row in some)} used a kept function")
   if len(repos) < 2: return print("fewer than two repositories have a whole sealed task, so nothing is judged")
   def spread(worth, some): return board.ends([statistics.mean(worth(repo, id) for name, id in some if name == repo) for repo in sorted({repo for repo, _ in some})]) if len({repo for repo, _ in some}) > 1 else [math.nan] * 3
@@ -456,8 +461,8 @@ def table():
   saved = statistics.mean(statistics.mean(row["usd"] for row in of[repo, id, "none"]) - statistics.mean(row["usd"] for row in of[repo, id, "own"]) for repo, id in whole)
   asked = sum(row.get("keep_usd", 0) for row in practised) / max(1, len({row["repo"] for row in practised}))
   print(f"the messages of one repository cost ${asked:.3f}, and " + (f"are paid after {asked / saved:.0f} tasks" if saved > 0 else "nothing is saved that pays for them"))
-  if len(whole) < len(due): print(f"{len(whole)} of {len(due)} sealed tasks are whole, so the rule does not speak yet")
-  else: print("The functions that earlier agents kept make a task cheaper:", "HOLDS" if own[2] < 1 and alike[0] < 1 and fewer <= len(due) / 8 else "is REFUTED" if own[1] > 1 else "is NOT SHOWN")
+  if rounds < 3: print(f"{rounds} of {SEALED} rounds are whole, so the rule does not speak")
+  else: print("The functions that earlier agents kept make a task cheaper:", "HOLDS" if own[2] < 1 and alike[0] < 1 and fewer <= len(whole) / 8 else "is REFUTED" if own[1] > 1 else "is NOT SHOWN")
 
 
 if __name__ == "__main__":
@@ -467,5 +472,6 @@ if __name__ == "__main__":
   given = parser.parse_args()
   if given.do == "prove": prove(int(given.what or PRACTICE + SEALED))
   elif given.do == "gather": gather(given.what.split(","))
-  elif given.do in ("take", "table"): globals()[given.do]()
+  elif given.do == "take": take()
+  elif given.do == "table": table(given.what == "over")
   else: play(given.do, [one for one in given.what.split(",") if one], [*map(int, given.first.split(","))], given.beside, given.bound, given.known)
