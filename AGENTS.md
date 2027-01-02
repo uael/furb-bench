@@ -37,6 +37,7 @@ The traps of a harness stand beside its function in `bench.py`, and what the hid
 - A program holds several steps, so it saves replies: 15 in place of 43 of Pi on Haiku, and none on Opus. On a strong model a shorter start, shorter results and a past that is cut earlier make furb cheaper: in long sessions the cut alone was three quarters of it.
 
 ## How two harnesses are compared
+- Judge no build by tasks that were chosen since it had solved them: the older build plays them anew too.
 - A program that is kept shows its gain on the second task. So measure pairs of tasks in one session that share code too, beside those that begin fresh.
 - Take tasks that are large enough to need a plan: many files, several rounds, a check that fails at first. A small one shows only the price of the start.
 - When furb solves less than another harness on the same model, or a round solves nearly nothing, stop it and find the cause before you pay for more. Look at each task that failed, and first at what the model got back, such as its thinking, or a turn that was cut: a model is to blame only once the harness is not. Repair each cause with no longer standing text, and play those tasks again.

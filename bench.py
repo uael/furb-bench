@@ -821,6 +821,7 @@ def online(held):
 
 def play(rounds, harnesses):
   names, tasks, cannot = harnesses.split(","), asked(), CANNOT.get(given["model"], {}); had = collections.Counter((row["harness"], row["task"]) for row in shown(tasks)); todo = [(name, task) for n in range(int(rounds)) for task in tasks for name in names if had[name, task] <= n]; cost, paid = dearest([name for name, _ in todo]), spent()
+  if not todo: sys.exit(f"nothing to play: {', '.join(names)} had {rounds} runs of each task already, with the label {given['label'] or 'of any'}. The number counts those too, so name a higher one")
   if never := [f"{name}: {cannot[name]}" for name in names if name in cannot]: sys.exit(f"no run on {given['model']} of " + "; ".join(never))
   if gone := [task for task in tasks if (python := BASE / (task.split("-")[0] + "-venv") / "bin/python").is_symlink() and not python.exists()]: sys.exit(f"the Python of {', '.join(gone)} is gone, so no test of them would run: `uv python install 3.13` brings it back")
   if given["model"] == "known": cost = 0
