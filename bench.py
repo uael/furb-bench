@@ -29,7 +29,7 @@ To play it yourself you need a Mac with git, uv, npm and go, an installed furb, 
 a folder in your home, which is ~/.cache/furb-bench/native.noindex when nothing names it:
   bench.py prepare furb,claude,pi && bench.py smoke furb,claude,pi --token <file> && bench.py play 1 furb,claude,pi --label mine --token <file>
 """
-import base64, collections, concurrent.futures, contextlib, datetime, fcntl, functools, gzip, http.client, http.server, importlib, itertools, json, math, os, pathlib, re, select, shutil, signal, socket, sqlite3, ssl, statistics, subprocess, sys, threading, time, tomllib, types, urllib.request
+import base64, collections, concurrent.futures, contextlib, datetime, fcntl, functools, gzip, hashlib, http.client, http.server, importlib, itertools, json, math, os, pathlib, re, select, shutil, signal, socket, sqlite3, ssl, statistics, subprocess, sys, threading, time, tomllib, types, urllib.request
 from compression import zstd
 
 HOME = pathlib.Path.home()
@@ -548,6 +548,13 @@ def walls(run):
     f'(allow file-read-data {under("subpath", run.room, *[STORE / part for part in ("base", "apps")])})(allow file-write* {under("subpath", run.room, BASE / "go")}){own}{HIDDEN}')
 
 
+@functools.cache
+def built():
+  """The folder of the furb that plays, and a hash of what of it a model reads: three builds that differed in their texts alone once wrote one version into their rows, and only their label told them apart."""
+  at = pathlib.Path(given["root"]); texts = sorted(path for part in ("crates/furb-agent/text", "kits") for path in (at / part).rglob("*") if path.is_file() and path.suffix in (".py", ".md", ".toml") and "__pycache__" not in path.parts)
+  return f"{at.name} {hashlib.sha256(b''.join(str(path.relative_to(at)).encode() + b'\0' + path.read_bytes() for path in texts)).hexdigest()[:12]}"
+
+
 class Run:
   def __init__(self, harness, task, model, port=0, name=""):
     with ONE:
@@ -568,7 +575,7 @@ class Run:
     clone(self.task, self.room / "app"); words, more = HARNESSES[self.harness](self)
     self.env = near(self.task, self.home, self.room / "tmp", self.room / "app") | more
     if self.model in CLAUDE: self.env |= {name: self.door for name in ("HTTPS_PROXY", "HTTP_PROXY", "https_proxy", "http_proxy")} | {"NO_PROXY": "localhost,127.0.0.1"} | ({"NODE_EXTRA_CA_CERTS": str(BASE / "lent.pem")} if given["lent"] else {})
-    row = {"run": self.id, "t": round(time.time()), "harness": self.harness, "task": self.task, "model": self.model, "label": given["label"], "version": given["versions"][self.harness]}; put(self.kept / "began.json", row); began = time.time()
+    row = {"run": self.id, "t": round(time.time()), "harness": self.harness, "task": self.task, "model": self.model, "label": given["label"], "version": given["versions"][self.harness]} | ({"build": built()} if self.harness == "furb" else {}); put(self.kept / "began.json", row); began = time.time()
     row["code"] = self.runs(words, "said.txt", SMOKED if self.task == "smoke" else LONGEST); row["s"] = round(time.time() - began, 1)
     if row["code"] in (126, 127): raise RuntimeError(f"it did not start: {(self.kept / 'said.txt').read_text(errors='replace')[-300:]}")
     return self.finish(row)
