@@ -5,7 +5,7 @@
   bench.py smoke <harness,..> [option]..         one tiny task in each harness: it reaches the model, works alone and ends. With --model known it costs nothing
   bench.py play <rounds> <harness,..> [option].. play each task in each harness until it has so many runs, side by side, and add a line for each to runs.jsonl
   bench.py finish <run>..                        judge a run whose harness ended while this program was stopped
-  bench.py table [option]..                      a row for each harness, as Markdown, what furb takes over what each other takes, and on what it loses. With --label it counts the runs of that label alone
+  bench.py table [option]..                      a row for each harness, as Markdown, what furb takes over what each other takes, and on what it loses. With --label it counts the runs of that label alone, or of several as round1,round2
   bench.py rejudge <n> <run>..                   the hidden tests again on what each run left, n times in turn. A test that held at one play counts as held, and the line of the run says so
   bench.py why <run>..                           how late the first request of a run of furb left, what each of its agents took, where its tokens went by cause, and what its agent said held it up
   bench.py clock <run>..                         each reply of a run by the seconds since its start, with what it read from the cache, wrote to it and said
@@ -850,7 +850,7 @@ def play(rounds, harnesses):
 # What the runs show
 
 
-def shown(tasks): return [row for row in lines(RUNS) if not row.get("broken") and row["task"] in tasks and row["model"] == given["model"] and (not given["label"] or row["label"] == given["label"])]
+def shown(tasks): return [row for row in lines(RUNS) if not row.get("broken") and row["task"] in tasks and row["model"] == given["model"] and (not given["label"] or row["label"] in given["label"].split(","))]
 
 
 def logs_of(run):

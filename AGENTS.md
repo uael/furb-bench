@@ -5,7 +5,7 @@ The traps of a harness stand beside its function in `bench.py`, and what the hid
 
 ## What must hold
 - **Each harness gets the same facts and no more**: the model, its effort, its window, its longest reply and that it sees images, by its own settings. Web search is off. All else stays as it ships.
-- **The room is closed**, as `walls` says: the solutions are public, and with an open network and disk three harnesses took one. Before you count a win, read in its log what it fetched and which files outside of its room it read.
+- **The room is closed**, as `walls` says: the solutions are public, and with an open network and disk three harnesses took one. Before you count a win, read in its log what it fetched and which files outside of its room it read. Pi with Sol keeps no log: its whole session stands in `bodies/RUN/last.json.gz` of the store.
 - **Play `smoke` for each harness of a round**, after a change of `walls` too, and read each line. For a long round do it in the environment of each repository, since one gave its older Node to a harness too. A round that begins with nobody there is tried the day before, each harness in its closed room: the program of one was gone.
 - **A run that the machine or the network ended is no run of its harness.** `broken` marks it. One that did not start, or whose judge gave no verdict, gets no line: repair its cause, and count the folders in `runs/` of the store that have none before you write that every run is recorded.
 - **Each run counts**: who shows one round alone chooses a result. `runs.jsonl` holds one release of furb, so the runs of a new one take the place of those before it, and README.md says that earlier builds had played these tasks.

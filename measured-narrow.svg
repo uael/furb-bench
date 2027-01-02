@@ -6,35 +6,35 @@
 <path d="M0 57H360" stroke="#d1d9e0"/>
 <text x="0" y="82" fill="#1f2328" font-weight="600" font-size="12">furb</text>
 <rect x="92" y="89" width="76.0" height="4" rx="2" fill="#d1d9e0"/>
-<rect x="92" y="89" width="58.5" height="4" rx="2" fill="#7c3aed"/>
-<text x="92" y="82" fill="#1f2328" font-weight="600" font-size="12">20 of 26</text>
-<rect x="188" y="89" width="55.7" height="4" rx="2" fill="#7c3aed"/>
-<text x="188" y="82" fill="#1f2328" font-weight="600" font-size="12">$0.45</text>
+<rect x="92" y="89" width="59.9" height="4" rx="2" fill="#7c3aed"/>
+<text x="92" y="82" fill="#1f2328" font-weight="600" font-size="12">41 of 52</text>
+<rect x="188" y="89" width="59.1" height="4" rx="2" fill="#7c3aed"/>
+<text x="188" y="82" fill="#1f2328" font-weight="600" font-size="12">$0.46</text>
 <rect x="284" y="89" width="23.0" height="4" rx="2" fill="#7c3aed"/>
 <text x="284" y="82" fill="#1f2328" font-weight="600" font-size="12">10</text>
 <text x="0" y="118" fill="#1f2328" font-weight="400" font-size="12">Pi</text>
 <rect x="92" y="125" width="76.0" height="4" rx="2" fill="#d1d9e0"/>
-<rect x="92" y="125" width="61.4" height="4" rx="2" fill="#818b98"/>
-<text x="92" y="118" fill="#1f2328" font-weight="400" font-size="12">21 of 26</text>
+<rect x="92" y="125" width="59.9" height="4" rx="2" fill="#818b98"/>
+<text x="92" y="118" fill="#1f2328" font-weight="400" font-size="12">41 of 52</text>
 <rect x="188" y="125" width="76.0" height="4" rx="2" fill="#818b98"/>
-<text x="188" y="118" fill="#1f2328" font-weight="400" font-size="12">$0.61</text>
-<rect x="284" y="125" width="27.6" height="4" rx="2" fill="#818b98"/>
-<text x="284" y="118" fill="#1f2328" font-weight="400" font-size="12">12</text>
+<text x="188" y="118" fill="#1f2328" font-weight="400" font-size="12">$0.59</text>
+<rect x="284" y="125" width="25.3" height="4" rx="2" fill="#818b98"/>
+<text x="284" y="118" fill="#1f2328" font-weight="400" font-size="12">11</text>
 <text x="0" y="160" fill="#1f2328" font-weight="600" font-size="12">GPT-6.2 Sol</text>
 <path d="M0 169H360" stroke="#d1d9e0"/>
 <text x="0" y="194" fill="#1f2328" font-weight="600" font-size="12">furb</text>
 <rect x="92" y="201" width="76.0" height="4" rx="2" fill="#d1d9e0"/>
-<rect x="92" y="201" width="55.5" height="4" rx="2" fill="#7c3aed"/>
-<text x="92" y="194" fill="#1f2328" font-weight="600" font-size="12">19 of 26</text>
-<rect x="188" y="201" width="39.7" height="4" rx="2" fill="#7c3aed"/>
-<text x="188" y="194" fill="#1f2328" font-weight="600" font-size="12">$0.32</text>
+<rect x="92" y="201" width="51.2" height="4" rx="2" fill="#7c3aed"/>
+<text x="92" y="194" fill="#1f2328" font-weight="600" font-size="12">35 of 52</text>
+<rect x="188" y="201" width="40.3" height="4" rx="2" fill="#7c3aed"/>
+<text x="188" y="194" fill="#1f2328" font-weight="600" font-size="12">$0.31</text>
 <rect x="284" y="201" width="41.5" height="4" rx="2" fill="#7c3aed"/>
 <text x="284" y="194" fill="#1f2328" font-weight="600" font-size="12">18</text>
 <text x="0" y="230" fill="#1f2328" font-weight="400" font-size="12">Pi</text>
 <rect x="92" y="237" width="76.0" height="4" rx="2" fill="#d1d9e0"/>
-<rect x="92" y="237" width="52.6" height="4" rx="2" fill="#818b98"/>
-<text x="92" y="230" fill="#1f2328" font-weight="400" font-size="12">18 of 26</text>
-<rect x="188" y="237" width="46.9" height="4" rx="2" fill="#818b98"/>
+<rect x="92" y="237" width="54.1" height="4" rx="2" fill="#818b98"/>
+<text x="92" y="230" fill="#1f2328" font-weight="400" font-size="12">37 of 52</text>
+<rect x="188" y="237" width="48.4" height="4" rx="2" fill="#818b98"/>
 <text x="188" y="230" fill="#1f2328" font-weight="400" font-size="12">$0.38</text>
 <rect x="284" y="237" width="76.0" height="4" rx="2" fill="#818b98"/>
 <text x="284" y="230" fill="#1f2328" font-weight="400" font-size="12">33</text>

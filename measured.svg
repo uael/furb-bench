@@ -6,36 +6,36 @@
 <path d="M0 57H840" stroke="#d1d9e0"/>
 <text x="0" y="79" fill="#1f2328" font-weight="600" font-size="14">furb 0.6.0</text>
 <rect x="176" y="68" width="140.0" height="12" rx="2" fill="#d1d9e0"/>
-<rect x="176" y="68" width="107.7" height="12" rx="2" fill="#7c3aed"/>
-<text x="323" y="79" fill="#1f2328" font-weight="600" font-size="14">20 of 26</text>
-<rect x="412" y="68" width="109.9" height="12" rx="2" fill="#7c3aed"/>
-<text x="528.888" y="79" fill="#1f2328" font-weight="600" font-size="14">$0.45</text>
+<rect x="176" y="68" width="110.4" height="12" rx="2" fill="#7c3aed"/>
+<text x="323" y="79" fill="#1f2328" font-weight="600" font-size="14">41 of 52</text>
+<rect x="412" y="68" width="116.7" height="12" rx="2" fill="#7c3aed"/>
+<text x="535.658" y="79" fill="#1f2328" font-weight="600" font-size="14">$0.46</text>
 <rect x="648" y="68" width="42.4" height="12" rx="2" fill="#7c3aed"/>
 <text x="697.424" y="79" fill="#1f2328" font-weight="600" font-size="14">10</text>
 <text x="0" y="105" fill="#1f2328" font-weight="400" font-size="14">Pi 1.10.0</text>
 <rect x="176" y="94" width="140.0" height="12" rx="2" fill="#d1d9e0"/>
-<rect x="176" y="94" width="113.1" height="12" rx="2" fill="#818b98"/>
-<text x="323" y="105" fill="#1f2328" font-weight="400" font-size="14">21 of 26</text>
+<rect x="176" y="94" width="110.4" height="12" rx="2" fill="#818b98"/>
+<text x="323" y="105" fill="#1f2328" font-weight="400" font-size="14">41 of 52</text>
 <rect x="412" y="94" width="150.0" height="12" rx="2" fill="#818b98"/>
-<text x="569" y="105" fill="#1f2328" font-weight="400" font-size="14">$0.61</text>
-<rect x="648" y="94" width="50.9" height="12" rx="2" fill="#818b98"/>
-<text x="705.909" y="105" fill="#1f2328" font-weight="400" font-size="14">12</text>
+<text x="569" y="105" fill="#1f2328" font-weight="400" font-size="14">$0.59</text>
+<rect x="648" y="94" width="46.7" height="12" rx="2" fill="#818b98"/>
+<text x="701.667" y="105" fill="#1f2328" font-weight="400" font-size="14">11</text>
 <text x="0" y="147" fill="#1f2328" font-weight="600" font-size="14">GPT-6.2 Sol</text>
 <path d="M0 156H840" stroke="#d1d9e0"/>
 <text x="0" y="178" fill="#1f2328" font-weight="600" font-size="14">furb 0.6.0</text>
 <rect x="176" y="167" width="140.0" height="12" rx="2" fill="#d1d9e0"/>
-<rect x="176" y="167" width="102.3" height="12" rx="2" fill="#7c3aed"/>
-<text x="323" y="178" fill="#1f2328" font-weight="600" font-size="14">19 of 26</text>
-<rect x="412" y="167" width="78.3" height="12" rx="2" fill="#7c3aed"/>
-<text x="497.277" y="178" fill="#1f2328" font-weight="600" font-size="14">$0.32</text>
+<rect x="176" y="167" width="94.2" height="12" rx="2" fill="#7c3aed"/>
+<text x="323" y="178" fill="#1f2328" font-weight="600" font-size="14">35 of 52</text>
+<rect x="412" y="167" width="79.5" height="12" rx="2" fill="#7c3aed"/>
+<text x="498.502" y="178" fill="#1f2328" font-weight="600" font-size="14">$0.31</text>
 <rect x="648" y="167" width="76.4" height="12" rx="2" fill="#7c3aed"/>
 <text x="731.364" y="178" fill="#1f2328" font-weight="600" font-size="14">18</text>
 <text x="0" y="204" fill="#1f2328" font-weight="400" font-size="14">Pi 1.10.0</text>
 <rect x="176" y="193" width="140.0" height="12" rx="2" fill="#d1d9e0"/>
-<rect x="176" y="193" width="96.9" height="12" rx="2" fill="#818b98"/>
-<text x="323" y="204" fill="#1f2328" font-weight="400" font-size="14">18 of 26</text>
-<rect x="412" y="193" width="92.5" height="12" rx="2" fill="#818b98"/>
-<text x="511.518" y="204" fill="#1f2328" font-weight="400" font-size="14">$0.38</text>
+<rect x="176" y="193" width="99.6" height="12" rx="2" fill="#818b98"/>
+<text x="323" y="204" fill="#1f2328" font-weight="400" font-size="14">37 of 52</text>
+<rect x="412" y="193" width="95.6" height="12" rx="2" fill="#818b98"/>
+<text x="514.575" y="204" fill="#1f2328" font-weight="400" font-size="14">$0.38</text>
 <rect x="648" y="193" width="140.0" height="12" rx="2" fill="#818b98"/>
 <text x="795" y="204" fill="#1f2328" font-weight="400" font-size="14">33</text>
 <text x="0" y="236" fill="#59636e" font-weight="400" font-size="12">Cost and replies are averages for each task, so a shorter bar is better.</text>

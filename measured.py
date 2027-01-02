@@ -9,8 +9,8 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-ROUNDS = {  # the start of the names of its charts, then each model: its name, the label of the runs that count, or none for each run, and who stands beside furb
-  "measured": {"sonnet": ("Claude Sonnet 5.6", "round1", "pi"), "sol": ("GPT-6.2 Sol", "round1", "pi")},
+ROUNDS = {  # the start of the names of its charts, then each model: its name, the labels of the runs that count, or none for each run, and who stands beside furb
+  "measured": {"sonnet": ("Claude Sonnet 5.6", "round1,round2", "pi"), "sol": ("GPT-6.2 Sol", "round1,round2", "pi")},
   "ten": {"sonnet": ("Claude Sonnet 5.6", "v0.5.0", "claude", "pi"), "opus": ("Claude Opus 5.6", "v0.5.0", "claude", "pi"), "astra": ("GPT-6.3 Astra", "", "codex")}}
 AGENTS = {"furb": "furb", "claude": "Claude Code", "pi": "Pi", "codex": "Codex"}
 MARKS = "<!-- {} by measured.py -->\n", "<!-- end of {} -->"
@@ -24,7 +24,7 @@ def measured(models):
   made, every = [], [json.loads(line) for line in (ROOT / "runs.jsonl").read_text().splitlines()]
   if twice := len(every) - len({row["run"] for row in every}): raise SystemExit(f"runs.jsonl holds {twice} runs twice")  # as when rows of another machine are added that stood here already
   for model, (name, label, *beside) in models.items():
-    version = lambda key: " and ".join(sorted({re.search(r"\d+(\.\d+)+", row["version"])[0] for row in every if (row["harness"], row["model"]) == (key, model) and label in ("", row["label"])}))
+    version = lambda key: " and ".join(sorted({re.search(r"\d+(\.\d+)+", row["version"])[0] for row in every if (row["harness"], row["model"]) == (key, model) and (not label or row["label"] in label.split(","))}))
     said = subprocess.run(["uv", "run", "-q", "--no-project", "-p", "3.14", "python", "-I", "bench.py", "table", "--model", model, "--label", label], cwd=ROOT, text=True, capture_output=True); said = said.stdout + said.stderr
     table = [[cell.strip() for cell in line.strip("| ").split("|")] for line in said.split("\n\n")[0].splitlines() if line.startswith("|")]
     found = {row[0]: dict(zip(table[0], row)) for row in table if len(row) == len(table[0]) and re.fullmatch(r"\d+ of \d+", row[1])}

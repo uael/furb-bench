@@ -4,35 +4,47 @@ The same real coding tasks in [furb](https://github.com/uael/furb), Claude Code,
 
 ## Measured
 
-Twenty-six feature requests in 26 open source repositories, from [DeepSWE](https://github.com/datacurve-ai/deep-swe), played by furb and Pi side by side on 2 January 2027. Ten of them are [the ten below](#ten-tasks-with-claude-code-and-codex). The other sixteen come next in the same order, by the same rule, and were chosen before any of them was played in this round. Each model works at medium effort, and each agent has one try for each task. Cost is at list price. Cost and replies are averages for each task:
+Twenty-six feature requests in 26 open source repositories, from [DeepSWE](https://github.com/datacurve-ai/deep-swe), played by furb and Pi side by side in two rounds on 2 January 2027. Ten of them are [the ten below](#ten-tasks-with-claude-code-and-codex). The other sixteen come next in the same order, by the same rule, and were chosen before any of them was played in these rounds. Each model works at medium effort, and each agent has one try for each task in each round, so 52 tries with each model. Cost is at list price. Cost and replies are averages for each task:
 
 <!-- measured by measured.py -->
-<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="measured-narrow-dark.svg"><source media="(max-width: 767px)" srcset="measured-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="measured-dark.svg"><img src="measured.svg" alt="Claude Sonnet 5.6: furb solved 20 of 26 for $0.45 and 10 replies, Pi solved 21 of 26 for $0.61 and 12 replies. GPT-6.2 Sol: furb solved 19 of 26 for $0.32 and 18 replies, Pi solved 18 of 26 for $0.38 and 33 replies."></picture>
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="measured-narrow-dark.svg"><source media="(max-width: 767px)" srcset="measured-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="measured-dark.svg"><img src="measured.svg" alt="Claude Sonnet 5.6: furb solved 41 of 52 for $0.46 and 10 replies, Pi solved 41 of 52 for $0.59 and 11 replies. GPT-6.2 Sol: furb solved 35 of 52 for $0.31 and 18 replies, Pi solved 37 of 52 for $0.38 and 33 replies."></picture>
 
 <details>
 <summary>The same numbers as a table</summary>
 
 | Model | Agent | Solved | Cost | Replies |
 |---|---|---|---|---|
-| Claude Sonnet 5.6 | furb 0.6.0 | 20 of 26 | $0.45 | 10 |
-|  | Pi 1.10.0 | 21 of 26 | $0.61 | 12 |
-| GPT-6.2 Sol | furb 0.6.0 | 19 of 26 | $0.32 | 18 |
-|  | Pi 1.10.0 | 18 of 26 | $0.38 | 33 |
+| Claude Sonnet 5.6 | furb 0.6.0 | 41 of 52 | $0.46 | 10 |
+|  | Pi 1.10.0 | 41 of 52 | $0.59 | 11 |
+| GPT-6.2 Sol | furb 0.6.0 | 35 of 52 | $0.31 | 18 |
+|  | Pi 1.10.0 | 37 of 52 | $0.38 | 33 |
 
 </details>
 <!-- end of measured -->
 
-**furb cost 27% less than Pi with Sonnet, and 15% less with Sol.** That compares the sums over all tasks, and the 95% intervals go from 21% to 33% and from 9% to 21%. furb was the cheaper one on 25 of the 26 tasks with Sonnet and on 22 with Sol. For each solved task furb cost $0.58 and Pi $0.75 with Sonnet, and $0.43 and $0.54 with Sol.
+**furb cost 22% less than Pi with Sonnet, and 17% less with Sol.** That compares the sums over both rounds, and the 95% intervals go from 18% to 26% and from 13% to 21%. furb was the cheaper one on 24 of the 26 tasks with Sonnet and on 23 with Sol. For each solved task furb cost $0.58 and Pi $0.75 with Sonnet, and $0.46 and $0.53 with Sol.
+
+Each round alone, with the average cost of a task:
+
+| Model | Agent | First round | Second round |
+|---|---|---|---|
+| Claude Sonnet 5.6 | furb | 20 of 26 for $0.45 | 21 of 26 for $0.47 |
+|  | Pi | 21 of 26 for $0.61 | 20 of 26 for $0.57 |
+| GPT-6.2 Sol | furb | 19 of 26 for $0.32 | 16 of 26 for $0.31 |
+|  | Pi | 18 of 26 for $0.38 | 19 of 26 for $0.38 |
+
+furb cost 27% less with Sonnet in the first round and 17% less in the second, and 15% and 18% less with Sol.
 
 What these numbers do not say:
 
-- **Who solves more.** The two are one task apart on each model. With Sol, Pi lost mashumaro by 3 of 66 hidden tests. With Sonnet, furb lost kombu by 1 of 85, and Pi solves that task more often: in all runs with Sonnet that count, before, in and after the round, Pi solved it in 7 of 7 and furb in 7 of 17, over several builds. furb passed 84 of the 85 tests each time that it lost.
-- **What furb cost to the cent.** furb stops some replies before they end, and then no provider says how much they wrote. That was 9 of its 258 requests with Sonnet and 58 of 458 with Sol, and none of Pi's. We count such a reply as if it had written at the fastest speed of its run, and with Sol we also have to reckon what it read. These replies are 6% of what furb cost here with Sonnet and 18% with Sol. `round1-requests.jsonl` holds every request, and `./counted.py round1-requests.jsonl` adds them up.
-- **That furb had never seen these tasks.** Earlier builds played the first ten, and anko and ts-pattern of the others, and what went wrong there changed furb. All 52 runs of furb that count here are of one build, 7236cfc25, which is a trial of 0.6.0 and not the release itself.
-- **That this was the first try.** Some hours earlier another build played seven of the first ten tasks beside Pi. furb solved 6 with Sonnet and 4 with Sol, Pi 7 and 5. We changed furb after that. Two more builds played four of these tasks with Sol, and solved 1 and 2 of them. Then we began anew with all 26 tasks and a fourth build. `runs.jsonl` holds those runs with the labels `r2`, `r2-kombu`, `sol-mend` and `sol-mend2`, and what we tried on furb after the round with labels that begin with `trial`. None of them counts in the table.
-- **That nothing was played again.** In that first try a connection was cut, so both agents played their seven tasks with Sonnet once more, and the earlier runs are marked as replaced. Each agent had solved 6 of 7 in them. In the round itself two runs of Pi on pebble with Sol broke off when their connection failed, and its third one counts. It began 19 minutes after that of furb. The judge of pebble leaves out three tests that build blocks of over 4 GB, for both agents.
+- **Who solves more.** With Sonnet both solved 41 of 52. With Sol Pi solved two more, which chance alone often brings. In 10 pairs of tries only one of the two solved the task: furb in 4, Pi in 6. Three of these losses say little about the code. In one of furb with Sonnet, on ytt, a safety check of Claude refused to go on, and furb delivered nothing. No run of Pi met such a refusal, and what furb itself sends may have caused it. In one of Pi with Sol, on etree, all 52 hidden tests passed, but the 15 older tests did not build: a test file of Pi uses helpers from another one of its own, which the judge had replaced by the hidden tests. In one of furb with Sol, on goreleaser, the hidden tests expect a plain value where furb had put a pointer, which the task does not say. All three count as lost. kombu is a real weakness of furb: in all judged runs with Sonnet that were not replaced, those outside the two rounds too, Pi solved it in 8 of 8 and furb in 8 of 19, over several builds. furb passed 84 of the 85 tests each time that it lost.
+- **What furb cost to the cent.** furb stops some replies before they end, and then no provider says how much they wrote. That was 17 of its 511 requests with Sonnet and 110 of 918 with Sol, and none of Pi's. We count such a reply as if it had written at the fastest speed of its run, and with Sol we also have to reckon what it read. These replies are 8% of what furb cost here with Sonnet and 16% with Sol. `round1-requests.jsonl` and `round2-requests.jsonl` hold every request, and `./counted.py round2-requests.jsonl` adds up those of a round. The intervals above leave this guess out: if the stopped replies wrote twice as much as we count, furb cost 18% less with Sonnet and 11% less with Sol.
+- **What a first session costs.** Runs followed each other within minutes, so the first request of a run could read from the cache what an earlier run had sent. That helps furb more, since it begins with a longer text. With nothing in the cache at the start, furb would have cost 20% less than Pi with Sonnet and 14% less with Sol.
+- **That furb had never seen these tasks.** Earlier builds played the first ten, and anko and ts-pattern of the others, and what went wrong there changed furb. By the second round furb had played all 26 in the first one. The runs of furb that count here are of two builds, 52 of each: 7236cfc25 in the first round and 5fc6e4d9a in the second. Both are trials of 0.6.0 and not the release itself. In the code that runs an agent, the second differs in how a new session waits for its setup to end.
+- **That this was the first try.** Some hours earlier another build played seven of the first ten tasks beside Pi. furb solved 6 with Sonnet and 4 with Sol, Pi 7 and 5. We changed furb after that. Two more builds played four of these tasks with Sol, and solved 1 and 2 of them. Then we began anew with all 26 tasks and a fourth build. `runs.jsonl` holds those runs with the labels `r2`, `r2-kombu`, `sol-mend` and `sol-mend2`, and what we tried on furb after the first round with labels that begin with `trial`. In those trials furb played tomlkit three more times, and kombu and others again. None of them counts in the table. Every run of the second round counts.
+- **That nothing was played again.** In that first try a connection was cut, so both agents played their seven tasks with Sonnet once more, and the earlier runs are marked as replaced. Each agent had solved 6 of 7 in them. In the first round two runs of Pi on pebble with Sol broke off when their connection failed, and its third one counts. It began 19 minutes after that of furb. For 33 of the 208 runs, 17 of furb and 16 of Pi, the judge played the hidden tests three times, and a test that passed once counts as passed. The judge of pebble leaves out three tests that build blocks of over 4 GB, for both agents.
 - **Which tasks were passed over.** Between the tenth task and the last one stand 13 that we did not play. testem-per-launcher-reports and obsidian-linter-link-format-conversion are from a repository that is there already. wasmi, fd and pest need Rust. drizzle-orm did not install, and the judge of mobly refused the known solution. For cliffy, igel, prometheus, gql, langchain and arcane we kept no note of the reason.
-- **What we asked furb afterwards.** Once a task is judged, we ask furb in the same session what held it up. Pi gets no such question, so its cost is left out here: $0.55 for all tasks with Sonnet and $0.26 with Sol.
+- **What we asked furb afterwards.** Once a task is judged, we ask furb in the same session what held it up. Pi gets no such question, so its cost is left out here: $1.05 for both rounds with Sonnet and $0.52 with Sol.
 
 ## Ten tasks, with Claude Code and Codex
 
