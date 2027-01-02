@@ -22,17 +22,23 @@ The plan, as it was written down before the first run that counts:
 - The first practice task of each repository is played once more, with nothing kept. It shows how far two equal runs lie apart. When the standard deviation of one run is above 0.20 in the log of its dollars, two more sealed tasks of each repository are played where it has them, and that is settled before the first sealed run.
 - A run that the machine, the network or the account ended is played again, for each way alike. One that met its clock, refused or ended by a fault of its session counts as it ended. A judge that failed judges the same patch again. All runs are of one release, one model and one effort, or the table says nothing. No task is taken out once an agent has played it. We look twice: after the practice, and at the end. If fewer than 15 or more than 52 of the 60 practice tasks are solved, other tasks are taken before any sealed one was played.
 - Changed on 2 January 2027, after the practice had begun and before the first sealed run: once furb cuts a reply, the meter closes its own connection too, so the host stops, and the cost of the part that came is asked of OpenRouter. Before, the meter read such a reply to its end, so the host wrote on for minutes for nobody and all of it was billed. What an agent reads and does is the same. The practice that had begun keeps the dollars of the older meter, so they are too high where a reply was cut, and so may be the spread of two equal runs. `cuts` of a row counts such replies by the new meter alone. By that waste getmoto/moto reached the bound of its machine in its fourth task: it goes on from there, and its broken run counts as spent and in no result.
+- Changed on 2 January 2027, after 59 of the 60 practice tasks and before the first sealed run, so none of it knows how the ways compare:
+  - Four sealed tasks of each repository are played and not six. Two equal runs lie 0.48 apart in the log of their dollars, above the 0.20 at which this plan adds two. We take four for money alone: six would go past what was given for this round. Four is final: no task is added once a sealed run was seen, also when the result is NOT SHOWN.
+  - The tasks stay, though the rule above for other ones was met: 54 of the 59 were solved, and its end was 52. The first question is the cost, for which solved runs are good, and other tasks would need a practice of their own. The price of it: where nearly all is solved with no function, the round can show that functions lose tasks and hardly that they win some.
+  - The dollars that are judged are `usd`, the tokens at the list price of the model. `billed` is what OpenRouter took. All replies came from one host, and yet it took from 0.6 to 1.7 times the list price for nine of ten replies, which no function changes, so it only says what the round cost.
+  - The bound of a machine ends no run any more. It had ended two in their middle, moto-8316 and pyccel-2200, which were played anew, and that takes out dear runs. Now a run begins only while a whole dollar is free for it and for each one beside it, more than any run of the practice took. What the bound still ends, since runs took more than that, stands beside the result.
+  - Two practice runs were ended by a fault of keeps() here and not by a machine: pyccel-2158, whose agent defined a plain function with an await in it, and cfn-lint-3593, where a function called one that the session had deleted again. Both were played anew, so the functions of these two repositories come from the second session. The first ones took 0.36 and 0.12 dollars and count in no result. Such a function now leaves with its reason. No sealed run calls keeps().
 - It says nothing of other models, of minutes, or of repositories that differ from these ten.
 
 The box of a run is the image of its task with no network at all, as its judge has it. A second container in the same network of one machine carries what it asks there to the meter of board.py, and nowhere else."""
-import argparse, ast, builtins, collections, concurrent.futures, datetime, json, math, os, pathlib, shlex, shutil, socketserver, sqlite3, statistics, subprocess, sys, symtable, tempfile, threading, time
+import argparse, ast, builtins, collections, concurrent.futures, contextlib, json, math, os, pathlib, shlex, shutil, socketserver, sqlite3, statistics, subprocess, sys, symtable, tempfile, threading, time
 import board, tokens
 
 TOP = pathlib.Path(__file__).resolve().parent
 STORE = pathlib.Path(os.environ.get("KEPT_STORE", TOP / "kept"))
 FURB = pathlib.Path(os.environ.get("KEPT_FURB") or os.path.dirname(os.path.realpath(shutil.which("furb") or "furb")))  # the folder of a release for Linux
 MAKERS, AT = ("https://github.com/SWE-rebench/SWE-rebench-V2.git", "5792b7851d20bb30b60bf5841834cacd6ce07582"), "hf://datasets/ibragim-bad/SWE-rebench-V2.1@26c0145ded93168b0d5d095420155901ad2d5a2f/**/*.parquet"  # each at one commit, so that all machines have the same tasks and the same judge
-PRACTICE, SEALED, TURN, ASKED = 6, 4, 3000, 900  # the seconds of a task are those of its makers, and then those of the message
+PRACTICE, SEALED, TURN, ASKED, FREE = 6, 4, 3000, 900, 1.0  # the seconds of a task are those of its makers, then those of the message, and the dollars that are free for a run when it begins
 WAYS = ("own", "none", "foreign", "own", "none")
 ON = ("providers", "rules", "images", "compact")  # the kits of furb that the board has on, too
 PORT = 8099
@@ -119,7 +125,7 @@ def prove(want):
 
 
 def take():
-  """The ten repositories with the most candidates of which ten hold, at most seven of one language, each with its twelve newest that hold, or as many as it has from ten on, in the order of their dates: six of practice, four sealed ones, and those that the plan adds when two equal runs lie far apart."""
+  """The ten repositories with the most candidates of which ten hold, at most seven of one language, each with its twelve newest that hold, or as many as it has from ten on, in the order of their dates: six of practice, four sealed ones, and up to two that nobody plays since the plan took four."""
   tasks, held, taken, spoken = json.loads((TOP / "kept_tasks.json").read_text()), collections.defaultdict(list), {}, collections.Counter()
   for row in sorted(lines(TOP / "kept_tries.jsonl"), key=lambda row: row["made"]): held[row["repo"]] += [row["id"]] * row["holds"]
   for name in sorted(tasks, key=lambda name: (-len(tasks[name]), name)):
@@ -189,10 +195,12 @@ def keeps(log, asked, before, after, verbs, loads):
     found, todo, why = {}, [name], "furb has a verb of this name" if name in verbs else f"an older function has a value named {name}" if name in held else "" if isinstance(mine.get(name), FUNCTIONS) else "its name holds something else at the end"
     while todo and not why:
       one = todo.pop(); found[one] = mine.get(one) or had[one]
-      for need in sorted(outside(found[one]) - found.keys()):
+      try: needs = outside(found[one])
+      except SyntaxError as fault: why = f"Python refuses {'it' if one == name else 'its ' + one}: {fault.msg}"; break  # ast takes a plain def with an await in it
+      for need in sorted(needs - found.keys()):
         own = mine.get(need)
         if need in mine and not own: why = f"only that session held {need}"
-        elif need in new or need not in known | kit.keys() and (own or need in had): todo.append(need)
+        elif own and need in new or need not in known | kit.keys() and (own or need in had): todo.append(need)  # what the session deleted again has no own
         elif need in known and isinstance(own, (ast.Import, ast.ImportFrom)): todo.append(need)
         elif need in known and own: why = f"its {need} hides a name of furb"
         elif other(need): why = f"its {need} is not the {need} of an older function"
@@ -229,7 +237,7 @@ def keeps(log, asked, before, after, verbs, loads):
 
 class Meter(board.Meter):
   """Does two things more than the meter of the board. It knows which trial still has a reply under way, since furb runs a program while its model writes it. And it notes what it refused since its bound or the credit was reached."""
-  flying = collections.Counter()
+  flying, runs, room = collections.Counter(), 0, threading.Condition()
   def do_POST(self):
     trial = self.path.split("/")[1]
     with LOCK: Meter.flying[trial] += 1
@@ -239,6 +247,18 @@ class Meter(board.Meter):
   def says(self, status, value):
     if status == 402: note(STORE / "calls.jsonl", {"trial": self.path.split("/")[1], "t": time.time(), "status": 402, "error": value["error"]["message"]})
     super().says(status, value)
+  @classmethod
+  @contextlib.contextmanager
+  def share(cls):
+    """Lets a run begin once a whole FREE is left for it and for each one beside it, so the bound ends none that stays below that."""
+    fits = lambda: cls.way.startswith("known") or cls.spent + FREE * (cls.runs + 1) <= cls.bound
+    with cls.room:
+      cls.room.wait_for(lambda: fits() or not cls.runs)
+      if not fits(): raise RuntimeError(f"no run begins: {cls.spent:.2f} of the {cls.bound:.2f} dollars of this machine are spent, and a run needs {FREE:.2f} free")
+      cls.runs += 1
+    try: yield
+    finally:
+      with cls.room: cls.runs -= 1; cls.room.notify_all()
   @classmethod
   def rests(cls, trial):
     until = time.time() + 600
@@ -346,7 +366,9 @@ def played(repo, id, phase, way, n, own, after=None):
     if (row := done().get(trial)) and (not after or after.exists()): return row
     last = [row for row in lines(STORE / "rows.jsonl") if row["trial"] == trial][-1:]
     if last and last[0].get("unjudged") and patch.exists(): row = {key: value for key, value in last[0].items() if key not in ("broken", "unjudged")}
-    else: row = {"trial": trial, "repo": repo, "task": id, "phase": phase, "way": way, "n": n, "t": round(time.time()), "furb": FURB.name, "model": f"{board.MODEL}/{board.EFFORT}"}; plays(trial, row, fact, own, after)
+    else:
+      row = {"trial": trial, "repo": repo, "task": id, "phase": phase, "way": way, "n": n, "t": round(time.time()), "furb": FURB.name, "model": f"{board.MODEL}/{board.EFFORT}"}
+      with Meter.share(): plays(trial, row, fact, own, after)
     if not row.get("broken"):
       try: row["judge"] = judged(fact, patch.read_bytes().decode()); row["solved"] = row["judge"]["ok"]
       except Exception as fault: row |= {"broken": f"the judge: {type(fault).__name__}: {fault}"[:600], "unjudged": True}
@@ -383,7 +405,7 @@ def play(phase, repos, first, beside, bound, free):
   tasks = json.loads((TOP / "kept.json").read_text()); repos = repos or [*tasks]
   if wrong := {*repos} - tasks.keys(): sys.exit(f"kept.json has no {', '.join(sorted(wrong))}")
   if not (FURB / "furb").exists() or b"\x7fELF" != (FURB / "furb").open("rb").read(4): sys.exit(f"{FURB} holds no furb for Linux: name the folder of a release by KEPT_FURB")
-  if not free and not bound: sys.exit("a real model needs --bound, the dollars that this machine may take in all")
+  if not free and bound < FREE: sys.exit(f"a real model needs --bound, the dollars that this machine may take in all: {FREE:.2f} at least, and as much more for each run beside another")
   (STORE / "door").mkdir(parents=True, exist_ok=True); (STORE / "door/meter").unlink(missing_ok=True); docker("pull", "-q", "python:3.13-slim")
   board.STORE, board.known = STORE, known; ruled = board.Meter; ruled.way, ruled.bound = "known-furb" if free else "furb", bound; ruled.key = None if free else board.paid(bound)
   ruled.spent = sum(call.get("billed") or call.get("usd") or 0 for call in lines(STORE / "calls.jsonl"))
@@ -418,8 +440,9 @@ def table():
   log = lambda some: statistics.mean(math.log(row["usd"]) for row in some); paid = lambda phase: sum(row.get("usd", 0) + row.get("keep_usd", 0) for row in ran if row["phase"] == phase); share = lambda some: statistics.mean(row["solved"] for row in some)
   practised = [row for row in ran if row["phase"] == "practice"]; twins = [math.log(of[repo, id, "practice"][0]["usd"]) - log(some) for (repo, id, way), some in [*of.items()] if way == "twin" and of.get((repo, id, "practice"))]
   print(*sorted(those)[0]); print(f"practice: {sum(row['solved'] for row in practised)} of {len(practised)} solved, ${paid('practice'):.2f}, of which the messages took ${sum(row.get('keep_usd', 0) for row in practised):.2f}. Broken runs cost ${sum(row.get('usd', 0) + row.get('keep_usd', 0) for row in lines(STORE / 'rows.jsonl') if row.get('broken')):.2f} more and count in no result")
-  moves = math.sqrt(statistics.mean(one * one for one in twins) / 2) if twins else 0; each = SEALED + 2 * (moves > 0.20); due = {(repo, id) for repo, some in tasks.items() for id in some[PRACTICE:PRACTICE + each]}
-  print(f"two equal runs: a standard deviation of {moves:.2f} in the log of the dollars of one run, by {len(twins)} pairs, so the plan takes up to {each} sealed tasks of each repository, {len(due)} in all")
+  moves = math.sqrt(statistics.mean(one * one for one in twins) / 2) if twins else 0; due = {(repo, id) for repo, some in tasks.items() for id in some[PRACTICE:PRACTICE + SEALED]}
+  print(f"two equal runs: a standard deviation of {moves:.2f} in the log of the dollars of one run, by {len(twins)} pairs. The plan takes {SEALED} sealed tasks of each repository, {len(due)} in all")
+  if ended := [row for row in lines(STORE / "rows.jsonl") if "is reached" in row.get("broken", "")]: print(f"the bound of a machine ended {len(ended)} runs in their middle, which were played anew: {', '.join(row['trial'] for row in ended)}")
   whole = sorted((repo, id) for repo, id in due if all(len(of.get((repo, id, way), ())) == WAYS.count(way) for way in {*WAYS})); repos = sorted({repo for repo, _ in whole})
   for way in dict.fromkeys(WAYS): some = [row for repo, id in whole for row in of[repo, id, way]]; some and print(f"{way}: {sum(row['solved'] for row in some)} of {len(some)} solved for ${sum(row['usd'] for row in some):.2f}, {statistics.mean(row.get('first_usd', 0) for row in some):.4f} of it for the first call of a run, {sum(bool(row.get('clock')) for row in some)} met the clock, {sum(row.get('cuts', 0) for row in some)} replies were cut, and {sum(bool(row.get('used')) for row in some)} used a kept function")
   if len(repos) < 2: return print("fewer than two repositories have a whole sealed task, so nothing is judged")

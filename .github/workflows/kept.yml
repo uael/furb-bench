@@ -11,7 +11,7 @@ on:
       first: {default: "6,4"}
       beside: {default: "2"}
       furb: {required: true, description: "a release of uael/furb, such as v0.5.0, and one for all runs"}
-      bound: {default: "0", description: "dollars for each machine"}
+      bound: {default: "0", description: "dollars for each machine, which it never passes: a run begins only while 1 is free for it and 1 for each beside it"}
 permissions: {contents: read, actions: read}
 jobs:
   play:
