@@ -128,7 +128,8 @@ def near(task, home, tmp, app=None):
   venv = BASE / (task.split("-")[0] + "-venv")
   paths = [venv / "bin"] * venv.exists() + [f"{app}/node_modules/.bin"] * (app is not None and (app / "node_modules/node").exists()) + [BASE / "bin", BASE / "go/bin", BASE / "npm/bin", "/opt/homebrew/bin", HOME / ".local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"]
   return {**({"PYTHONPATH": f"{app}/src:{app}"} if app and venv.exists() else {}), "PATH": ":".join(map(str, paths)), "HOME": str(home), "TMPDIR": str(tmp), "LANG": "en_US.UTF-8", "USER": os.environ["USER"], "LOGNAME": os.environ["USER"], "SHELL": "/bin/bash",
-    "GOPATH": str(BASE / "go"), "GOCACHE": str(app.parent / "gocache" if app else BASE / "gocache"), "GOFLAGS": "-modcacherw", "COREPACK_HOME": str(BASE / "corepack"), "pnpm_config_verify_deps_before_run": "false", **dict.fromkeys(("VITEST_MAX_WORKERS", "VITEST_MAX_FORKS", "VITEST_MAX_THREADS", "PYTEST_XDIST_AUTO_NUM_WORKERS"), "2"), "GOMAXPROCS": "4", "npm_config_update_notifier": "false", "GIT_AUTHOR_NAME": "dev", "GIT_AUTHOR_EMAIL": "dev@example.com", "GIT_COMMITTER_NAME": "dev", "GIT_COMMITTER_EMAIL": "dev@example.com"}
+    "GOPATH": str(BASE / "go"), "GOCACHE": str(app.parent / "gocache" if app else BASE / "gocache"), "GOFLAGS": "-modcacherw", "COREPACK_HOME": str(BASE / "corepack"), "pnpm_config_verify_deps_before_run": "false", **dict.fromkeys(("VITEST_MAX_WORKERS", "VITEST_MAX_FORKS", "VITEST_MAX_THREADS", "PYTEST_XDIST_AUTO_NUM_WORKERS"), "2"), "GOMAXPROCS": "4", "npm_config_update_notifier": "false", "GIT_AUTHOR_NAME": "dev", "GIT_AUTHOR_EMAIL": "dev@example.com", "GIT_COMMITTER_NAME": "dev", "GIT_COMMITTER_EMAIL": "dev@example.com",
+    **({"CI": "1"} if task == "pebble-durability-wait-apis" else {})}  # three of its tests build blocks of over 4 GB, and skip themselves by this word: one play of all held 19 GB
 
 
 def clone(task, to):
