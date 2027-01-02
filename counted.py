@@ -1,5 +1,6 @@
 #!/usr/bin/env -S uv run -q --no-project --python 3.14 --with tiktoken python -B
 """Shows what the dollars of a round are made of, a row for each request, with no text in it, so that a stranger adds up the same sums.
+It takes its prices from bench.py, so it needs Python 3.14. `./counted.py` begins it with the right one where uv is installed.
 
   counted.py of LABEL FILE    write the requests of the runs of a label, on the machine whose store holds them
   counted.py FILE             add them up by the list of prices, for each run and each harness: what the provider counted, and all of it

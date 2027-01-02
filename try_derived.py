@@ -2,23 +2,27 @@
 import collections, glob, gzip, importlib.util, io, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("bench", here + "/bench.py"); b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
-off, cache, cuts = collections.defaultdict(list), [], 0
+off, cache, cuts, left = collections.defaultdict(list), [], 0, collections.Counter()
 calls = collections.defaultdict(list)
 for c in b.lines(b.CALLS):
   if c.get("status") == 200: calls[c["trial"]].append(c)
 for run, its in sorted(calls.items()):
   path = b.STORE / "bodies" / run / "last.json.gz"; counts = [c.get("asked", {}).get("items", 0) for c in its]
   if "smoke" in run or not path.exists() or not re.match("(furb|pi)-.*-sol", run) or counts != sorted(counts): continue  # only the last request is kept, and it holds the earlier ones of one session alone
-  items, past = json.loads(gzip.open(path).read())["input"], []
+  items, past, behind = json.loads(gzip.open(path).read())["input"], [], False; replies = 0
+  ours = lambda one: one.get("role") == "assistant" or one.get("type") in ("reasoning", "function_call", "custom_tool_call")
   for c in its:
-    body = {"input": items[:c["asked"]["items"]]}
+    body = {"input": items[:c["asked"]["items"]]}; known = c.get("input") and not c.get("derived")
+    replies, had = sum(ours(one) and not (at and ours(items[at - 1])) for at, one in enumerate(body["input"])), replies; lost = replies > had + 1  # a second reply stands there whose call the meter never noted, so what it had thought is missing
     if past:
       whole, read = b.derived(body, past)
-      if c.get("input"): off[run.split("-")[0]].append(whole - c["input"]); cache.append(read - c["cached"])
-      else: cuts += 1
+      if not known: cuts += 1
+      elif behind or lost: left["behind a cut call, whose thoughts nobody counts" if behind else "behind a call that the meter lost"] += 1
+      else: off[run.split("-")[0]].append(whole - c["input"]); cache.append(read - c["cached"])
+    behind = not known
     if c.get("input") or past: past.append((body["input"], c.get("input") or whole, c.get("thought") or 0))
 for name, its in off.items(): print(name, len(its), "known calls, off by", min(its), "to", max(its), "tokens")
-if off: print("the cache is off by", min(cache), "to", max(cache), "in", len(cache), "|", cuts, "calls were cut")
+if off: print("the cache is off by", min(cache), "to", max(cache), "in", len(cache), "|", cuts, "calls were cut | left out:", dict(left))
 else: print("this store holds no known call, so the meter alone is played")
 assert all(-400 < n < 400 for its in off.values() for n in its)
 
